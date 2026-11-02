@@ -1,0 +1,19 @@
+# Generado por explore.py el 28/10/2026 13:29 a partir de Forces Of Fantasy - FAQ y Erratas.pdf.
+# No lo edites: las correcciones van en Forces Of Fantasy - FAQ y Erratas.override.yaml
+pdf: Forces Of Fantasy - FAQ y Erratas.pdf
+sha256: b2de73746c5b27729ff3e9268d883af2bd50abcdbeaf05886a3f9b8940f119ad
+cuerpo_pt: 9.0
+fuente_cuerpo: BriosoPro-Regular
+encabezados_pt:
+  1: 24.0
+  2: 12.0
+  3: 10.0
+banda_cabecera_pt: 78
+banda_pie_pt: 724
+alto_pagina_pt: 780
+ancho_pagina_pt: 567
+dos_columnas: true
+usar_marcadores: false
+desfase_pagina_impresa: 0
+paginas_sin_texto: []
+perfil: '319802'
