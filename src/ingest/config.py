@@ -1,9 +1,15 @@
 from pathlib import Path
+from typing import Any, Dict
 
 import yaml
 
 def ruta_config(pdf, carpeta="config/ingest"):
-    return Path(carpeta) / f"{Path(pdf).stem}.yaml"
+    return ruta_raiz() / carpeta / f"{Path(pdf).stem}.yaml"
+
+
+def ruta_raiz():
+    """Devuelve la ruta raíz del proyecto."""
+    return Path(__file__).resolve().parents[2]
 
 
 def fusionar(base, cambios):
@@ -35,3 +41,11 @@ def cargar_config(pdf, carpeta="config/ingest"):
         config["override"] = str(override)
 
     return config
+
+
+def cargar_documento(pdf: Path, archivo: str = "config/documentos.yaml") -> Dict[str, Any]:
+    ruta = ruta_raiz() / archivo
+    if not ruta.exists():
+        return {}
+    datos = yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}
+    return datos.get(Path(pdf).name, {})

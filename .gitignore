@@ -1,1 +1,15 @@
+# Datos: PDF con copyright, exploraciones y salidas regenerables
 data/
+output_*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secretos (QDRANT_API_KEY del compose)
+.env
+
+# Editores
+.vscode/
+.idea/

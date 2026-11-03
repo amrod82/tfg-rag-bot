@@ -1,4 +1,4 @@
-# Generado por explore.py el 28/10/2026 13:29 a partir de Forces Of Fantasy - FAQ y Erratas.pdf.
+# Generado por explore.py el 02/11/2026 22:40 a partir de Forces Of Fantasy - FAQ y Erratas.pdf.
 # No lo edites: las correcciones van en Forces Of Fantasy - FAQ y Erratas.override.yaml
 pdf: Forces Of Fantasy - FAQ y Erratas.pdf
 sha256: b2de73746c5b27729ff3e9268d883af2bd50abcdbeaf05886a3f9b8940f119ad
@@ -17,3 +17,7 @@ usar_marcadores: false
 desfase_pagina_impresa: 0
 paginas_sin_texto: []
 perfil: '319802'
+meta: {}
+paginas_incluidas:
+- 1
+- 8

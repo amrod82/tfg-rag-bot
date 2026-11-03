@@ -1,19 +1,18 @@
-import argparse
 import hashlib
 import json
 import logging
 import re
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Set, Tuple
-from resumen import escribir_resumen, escribir_resumen_general
+from typing import Any, Dict, Iterator, List, Set, Tuple
+from ingest.config import ruta_raiz, ruta_config, cargar_documento
+from ingest.resumen import escribir_resumen, escribir_resumen_general
 
 import pymupdf
 import yaml
 
-# Configuración de Telemetría
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -44,11 +43,12 @@ def es_negrita(span: Dict[str, Any], config: LayoutConfig) -> bool:
 def es_cursiva(span: Dict[str, Any], config: LayoutConfig) -> bool:
     return bool(span["flags"] & config.cursiva_flag) or "italic" in span["font"].lower()
 
-def _niveles_encabezado(caracteres: Counter, cuerpo: float) -> List[float]:
+
+def _niveles_encabezado(titulos: Counter, paginas: Dict, cuerpo: float) -> List[float]:
     """Tamaños mayores que el cuerpo (con margen) y con presencia mínima, de mayor a menor."""
-    max_niveles = 4
-    tamanos = {t for (t, _), n in caracteres.items() if t > cuerpo + 0.4 and n >= 5}
-    return sorted(tamanos, reverse=True)[:max_niveles]
+    tamanos = {t for (t, negrita), n in titulos.items()
+               if negrita and t > cuerpo + 0.4 and n >= 5}
+    return sorted(tamanos, reverse=True)[:4]
 
 
 def _es_dos_columnas(bloques_x0: List[Tuple[float, float]]) -> bool:
@@ -84,7 +84,19 @@ def extraer_lineas(pagina: pymupdf.Page) -> Iterator[Dict[str, Any]]:
                 }
 
 
-def analizar_documento(doc: pymupdf.Document, config: LayoutConfig) -> Dict[str, Any]:
+def _rango_paginas(toc: List[list], n_paginas: int, meta: Dict[str, Any]) -> Tuple[int, int]:
+    if "paginas" in meta:
+        return tuple(meta["paginas"])
+    if "desde_marcador" in meta:
+        buscado = meta["desde_marcador"].strip().lower()
+        inicio = next((p for _, t, p in toc if t.strip().lower() == buscado), None)
+        if inicio is None:
+            raise ValueError(f"marcador no encontrado: {meta['desde_marcador']}")
+        return inicio, n_paginas
+    return 1, n_paginas
+
+
+def analizar_documento(doc: pymupdf.Document, config: LayoutConfig, inicio: int, fin: int) -> Dict[str, Any]:
     """Analiza métricas de fuentes y disposición espacial para perfilar la maqueta."""
     caracteres: Counter = Counter()
     fuentes: Counter = Counter()
@@ -96,8 +108,10 @@ def analizar_documento(doc: pymupdf.Document, config: LayoutConfig) -> Dict[str,
     numeros_pie: Dict[int, int] = {}
     bloques_x0: List[Tuple[float, float]] = []
     paginas_sin_texto: List[int] = []
+    titulos: Counter = Counter()
+    paginas_titulo: Dict[Tuple[float, bool], Set[int]] = defaultdict(set)
 
-    for pagina in doc:
+    for pagina in doc.pages(inicio -1, fin):
         alto, ancho = pagina.rect.height, pagina.rect.width
         hay_texto = False
         vistos: Set[Tuple[float, ...]] = set()
@@ -112,6 +126,12 @@ def analizar_documento(doc: pymupdf.Document, config: LayoutConfig) -> Dict[str,
                 
                 if len(ejemplos[clave]) < 6 and ln["texto"] not in ejemplos[clave]:
                     ejemplos[clave].append(ln["texto"][:70])
+
+            if len(ln["texto"]) >= 3:
+                mayor = max(ln["spans"], key=lambda s: s["size"])
+                clave_ln = (round(mayor["size"] * 2) / 2, es_negrita(mayor, config))
+                titulos[clave_ln] += len(ln["texto"])
+                paginas_titulo[clave_ln].add(pagina.number)
             
             x0, y0, _, y1 = ln["bbox"]
             norm = normalizar(ln["texto"])
@@ -133,7 +153,7 @@ def analizar_documento(doc: pymupdf.Document, config: LayoutConfig) -> Dict[str,
         if not hay_texto:
             paginas_sin_texto.append(pagina.number + 1)
 
-    n_paginas = len(doc)
+    n_paginas = fin - inicio + 1
     repetidas_arriba = {t: len(p) for t, p in arriba.items() if len(p) >= max(2, n_paginas * config.repeticion_min)}
     repetidas_abajo = {t: len(p) for t, p in abajo.items() if len(p) >= max(2, n_paginas * config.repeticion_min)}
     
@@ -151,6 +171,8 @@ def analizar_documento(doc: pymupdf.Document, config: LayoutConfig) -> Dict[str,
         "numeros_pie": numeros_pie,
         "bloques_x0": bloques_x0,
         "paginas_sin_texto": paginas_sin_texto,
+        "titulos": titulos,
+        "paginas_titulo": {k: sorted(v) for k, v in paginas_titulo.items()},
     }
 
 
@@ -172,7 +194,7 @@ def calcular_config(doc: pymupdf.Document, analisis: Dict[str, Any]) -> Dict[str
         raise ValueError("el documento no tiene texto extraíble")
  
     cuerpo = max(caracteres, key=caracteres.get)[0]
-    niveles = _niveles_encabezado(caracteres, cuerpo)
+    niveles = _niveles_encabezado(analisis["titulos"], analisis["paginas_titulo"], cuerpo)
     banda_cabecera = analisis["banda_cabecera"]
     banda_pie = analisis["banda_pie"]
  
@@ -225,32 +247,44 @@ def procesar_pdf(ruta: Path, directorio_salida: Path, layout_config: LayoutConfi
     """Flujo principal por documento con trazas integradas."""
     logger.info(f"Analizando documento: {ruta.name}")
 
-    directorio_config = "config/ingest"
-    config_path = (
-    Path(__file__).resolve().parent.parent
-        / directorio_config
-    )
+    meta = cargar_documento(ruta)
+    destino_yaml = ruta_config(ruta)
+    if destino_yaml.exists() and not layout_config.forzar:
+        previo = yaml.safe_load(destino_yaml.read_text(encoding="utf-8")) or {}
+        if previo.get("sha256") == calcular_sha256(ruta) and previo.get("meta", {}) == meta:
+            logger.info(f"Configuración previa válida en {destino_yaml}, omitiendo análisis.")
+            inicio, fin = previo.get("paginas_incluidas", [1, None])
+            paginas = fin - inicio + 1 if fin else "–"
+            return {"estado": "omitido", "paginas": paginas, **previo}
 
     try:
         with pymupdf.open(ruta) as doc:
             toc = doc.get_toc()  
             n_paginas = len(doc)
-            analisis = analizar_documento(doc, layout_config)
-            config_datos = calcular_config(doc, analisis)
-            escribir_resumen(ruta, toc, n_paginas, analisis, config_datos, directorio_salida, layout_config.repeticion_min)
-        escribir_yaml(ruta, config_datos, config_path / f"{ruta.stem}.yaml")
 
-        logger.info(f"Éxito: {ruta.name} procesado correctamente ({n_paginas} páginas).")
-        return {"pdf": ruta.name, "estado": "generado", "paginas": n_paginas}
+            inicio, fin = _rango_paginas(toc, n_paginas, meta)
+
+            analisis = analizar_documento(doc, layout_config, inicio, fin)
+            
+            config_datos = calcular_config(doc, analisis)
+            config_datos["meta"] = meta
+            config_datos["paginas_incluidas"] = [inicio, fin]
+            if "desfase_pagina_impresa" in meta:
+                config_datos["desfase_pagina_impresa"] = meta["desfase_pagina_impresa"]
+                
+            escribir_resumen(ruta, toc, n_paginas, analisis, config_datos, directorio_salida, layout_config.repeticion_min)
+        escribir_yaml(ruta, config_datos, destino_yaml)
+
+        logger.info(f"Éxito: {ruta.name} procesado correctamente ({fin - inicio + 1} páginas).")
+        return {"pdf": ruta.name, "estado": "generado", "paginas": fin - inicio + 1, **config_datos}    
     except Exception as e:
         logger.error(f"Error procesando {ruta.name}: {str(e)}", exc_info=True)
         return {"pdf": ruta.name, "estado": f"error: {str(e)}"}
 
 
 def main() -> None:
-    # Idealmente, la ruta de entrada se parametriza por CLI.
-    entrada = Path(__file__).resolve().parent.parent.parent / "data"
-    salida = Path("data/exploracion")
+    entrada = ruta_raiz() / "data/pdf"
+    salida = ruta_raiz() / "data/exploracion"
     
     if not entrada.exists():
         logger.error(f"El directorio de entrada no existe: {entrada}")
@@ -261,11 +295,9 @@ def main() -> None:
         logger.warning(f"No se encontraron PDFs en {entrada}")
         return
         
-    config = LayoutConfig()
-    resultados = [procesar_pdf(ruta, salida, config) for ruta in pdfs]
+    layout_config = LayoutConfig()
+    resultados = [procesar_pdf(ruta, salida, layout_config) for ruta in pdfs]
     escribir_resumen_general(resultados, salida)
-    
-    logger.info("Exploración finalizada de forma estructural.")
 
 
 if __name__ == "__main__":

@@ -1,19 +1,21 @@
+from ingest.config import cargar_config, ruta_raiz
+
 import pymupdf
-from pathlib import Path
 
-pdf_path = (
-    Path(__file__).resolve().parent.parent
-    / "data"
-    / "Warhammer The Old World - Rulebook.pdf"
-)
+for file in ruta_raiz().glob("data/pdf/*.pdf"):
+    pdf = file.stem
+    config = cargar_config(pdf)
+    print(f"Configuración para {pdf}:")
+    print(config)
 
-doc = pymupdf.open(pdf_path)
-page = doc[0]
+    inicio, fin = config["paginas_incluidas"]
+    print(f"Extrayendo páginas {inicio} a {fin} del PDF {pdf}...")
 
-blocks = page.get_text("dict")["blocks"]
-for block in blocks:
-    if block["type"] == 0:  # text block
-        for line in block["lines"]:
-            for span in line["spans"]:
-                print(f"{span['text']!r}  font={span['font']}  size={span['size']:.1f}")
-
+    doc = pymupdf.open(file) # open a document
+    out = open(f"output_{pdf}.txt", "wb") # create a text output
+    for page in doc: # iterate the document pages
+        text = page.get_text().encode("utf8") # get plain text (is in UTF-8)
+        out.write(text) # write text of page
+        out.write(bytes((12,))) # write page delimiter (form feed 0x0C)
+    out.close()
+    doc.close()

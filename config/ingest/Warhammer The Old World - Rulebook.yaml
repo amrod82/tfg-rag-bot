@@ -1,36 +1,21 @@
-# Generado por explore.py el 28/10/2026 13:29 a partir de Warhammer The Old World - Rulebook.pdf.
+# Generado por explore.py el 02/11/2026 22:40 a partir de Warhammer The Old World - Rulebook.pdf.
 # No lo edites: las correcciones van en Warhammer The Old World - Rulebook.override.yaml
 pdf: Warhammer The Old World - Rulebook.pdf
 sha256: 240257b3cc94eb9e52e8b347e8b7ae0ff7878d225cb0d3c7cae22db86201a91e
 cuerpo_pt: 9.0
 fuente_cuerpo: BriosoPro-Regular
 encabezados_pt:
-  1: 50.0
-  2: 26.0
-  3: 25.0
-  4: 24.5
+  1: 24.0
+  2: 12.0
+  3: 10.0
 banda_cabecera_pt: null
 banda_pie_pt: null
 alto_pagina_pt: 780
 ancho_pagina_pt: 567
 dos_columnas: true
 usar_marcadores: true
-desfase_pagina_impresa: 0
+desfase_pagina_impresa: -1
 paginas_sin_texto:
-- 1
-- 10
-- 22
-- 31
-- 40
-- 47
-- 57
-- 61
-- 65
-- 69
-- 73
-- 77
-- 89
-- 90
 - 113
 - 114
 - 163
@@ -46,4 +31,10 @@ paginas_sin_texto:
 - 260
 - 315
 - 316
-perfil: 19cec7
+perfil: '319802'
+meta:
+  desde_marcador: The Rules
+  desfase_pagina_impresa: -1
+paginas_incluidas:
+- 91
+- 353
