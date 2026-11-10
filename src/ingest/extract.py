@@ -1,0 +1,459 @@
+"""
+Extracción del texto de los PDF en orden de lectura (T6, paso 2).
+ 
+Para cada PDF de data/pdf lee su configuración (config/ingest/<pdf>.yaml, generada
+por explore.py) y escribe data/bloques/<pdf>.jsonl con un registro por línea:
+encabezados, párrafos y citas, ya limpios y ordenados.
+"""
+import json
+import logging
+from pathlib import Path
+from ingest.config import ruta_raiz, cargar_config
+from ingest.explore import es_negrita, es_cursiva, LayoutConfig
+from typing import Any, Dict, Iterator, Optional, List, Tuple
+import re
+ 
+import pymupdf
+ 
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S"
+)
+logger = logging.getLogger(__name__)
+
+ 
+def nivel_linea(linea: Dict[str, Any], niveles: Dict[float, int]) -> Optional[int]:
+    """
+    Nivel de encabezado de una línea, o None si es texto normal.
+ 
+    Una línea es encabezado solo si va en negrita y su tamaño está en el mapa de
+    niveles. Así, un término resaltado en negrita de 9 pt, como "Rolls of a Natural 1:",
+    no se confunde con un título.
+ 
+    Args:
+        linea (Dict[str, Any]): Línea con, al menos, "tamano" y "negrita".
+        niveles (Dict[float, int]): Mapa tamaño en puntos -> nivel (24.0 -> 1, ...).
+    """
+    tamano = linea.get("tamano")
+    if tamano is None or not linea.get("negrita", False):
+        return None
+
+    # dict.get devuelve None si el tamaño no corresponde a ningún nivel.
+    return niveles.get(tamano)
+ 
+ 
+def marcar_citas(registros_pagina: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Marca como "cita" las citas de ambientación y su autor.
+ 
+    Regla: un párrafo que empieza por comillas, '“', y cuya primera línea no va en
+    negrita, seguido de un párrafo entero en cursiva, es decir, el autor. 
+    La condición de la negrita evita marcar reglas cuyo nombre va entrecomillado,
+    como "“We’re Not Paid to Fight”: ...".
+ 
+    Los registros deben venir ya en orden de lectura, porque la regla mira cada
+    registro junto con el siguiente. Modifica la lista recibida.
+ 
+    Args:
+        registros_pagina (List[Dict[str, Any]]): Registros de una página.
+    """
+    # zip(lista, lista[1:]) recorre las parejas de registros consecutivos.
+    for actual, siguiente in zip(registros_pagina, registros_pagina[1:]):
+        if (actual["tipo"] == "parrafo" and actual["texto"].startswith("“")
+            and not actual["negrita_inicial"]
+            and siguiente["tipo"] == "parrafo" and siguiente["cursiva"]):
+ 
+            actual["tipo"] = siguiente["tipo"] = "cita"
+            logger.debug(f"Marcando cita: {actual['texto'][:30]}... y {siguiente['texto'][:30]}...")
+ 
+    return registros_pagina
+
+
+def unir_capitulares(registros_pagina: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Une las capitulares con su párrafo, para que no queden como registros separados.
+    La capitular es la primera letra de un párrafo, con fuente Cabazon. Se pega al
+    párrafo siguiente y se elimina el registro de la capitular.
+ 
+    Args:
+        registros_pagina (List[Dict[str, Any]]): Registros de una página.
+    """
+    resultado = []
+    i = 0
+    while i < len(registros_pagina):
+        reg = registros_pagina[i]
+        siguiente = registros_pagina[i + 1] if i + 1 < len(registros_pagina) else None
+
+        if reg["tipo"] == "capitular" and siguiente and siguiente["tipo"] == "parrafo":
+            siguiente["texto"] = reg["texto"] + siguiente["texto"]
+        else:
+            if reg["tipo"] == "capitular":
+                logger.warning("Capitular sin párrafo: %s", reg["texto"])
+            resultado.append(reg)
+            
+        i += 1
+    return resultado
+
+ 
+def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> None:
+    """
+    Procesa un archivo PDF y guarda los bloques de texto en el directorio de salida.
+ 
+    Por cada página: extrae los bloques, descarta los que caen en una tabla, los
+    clasifica, los ordena en orden de lectura y marca las citas. Después escribe
+    un registro JSON por línea.
+ 
+    Args:
+        ruta (Path): Ruta del archivo PDF a procesar.
+        output_dir (Path): Directorio donde se guardarán los bloques de texto.
+        layout_config (LayoutConfig): Parámetros para detectar negrita y cursiva.
+    """
+    config = cargar_config(ruta)
+ 
+    # El YAML guarda nivel -> tamaño ({1: 24.0, 2: 12.0, 3: 10.0}). Aquí hace falta
+    # al revés, tamaño -> nivel, porque lo que se conoce de cada línea es su tamaño.
+    # Un nivel anulado en un override (valor null) se ignora.
+    niveles = {float(tam): int(nivel)
+        for nivel, tam in config.get("encabezados_pt", {}).items()
+        if tam is not None}
+ 
+    output_dir.mkdir(parents=True, exist_ok=True)
+    destino = output_dir / f"{ruta.stem}.jsonl"
+ 
+    with pymupdf.open(ruta) as doc, open(destino, "w", encoding="utf-8") as f:
+        # Rango de páginas del PDF (empezando en 1) fijado por el explorador.
+        inicio, fin = config.get("paginas_incluidas", [1, None])
+        fin = fin or len(doc)
+        orden = 0  # Posición del registro en todo el documento, no en la página.
+
+        for pagina in doc.pages(inicio - 1, fin):
+            # Zonas ocupadas por tablas. Su contenido sale como números sueltos,
+            # así que se excluye del texto normal (se tratará aparte).
+            zonas = [pymupdf.Rect(t.bbox) for t in pagina.find_tables().tables]
+ 
+            # Se acumula la página entera antes de escribir. A continuación, se ordena
+            # y marcan las citas. Se necesitan ver todos los registros de la página a la vez.
+            registros_pagina = []
+ 
+            for bloque in extraer_bloques(pagina, layout_config):
+                # intersects y no "contenido en" la zona detectada a veces se
+                # queda corta y deja fuera parte de la tabla.
+                if any(pymupdf.Rect(bloque["bbox"]).intersects(z) for z in zonas): continue
+ 
+                # Un bloque puede dar varios registros (encabezado + párrafo...).
+                registros_pagina.extend(clasificar_bloque(bloque, niveles))
+ 
+            # Primero se ordena y después se marcan. La cita y su autor tienen que
+            # quedar contiguos para que la regla los encuentre.
+            registros_pagina = ordenar_registros(registros_pagina, pagina.rect.width, config.get("dos_columnas", True))
+
+            # Unir capitulares con su párrafo
+            registros_pagina = unir_capitulares(registros_pagina)
+
+            marcar_citas(registros_pagina)
+ 
+            for reg in registros_pagina:
+                reg["texto"] = limpiar_texto(reg["texto"])
+                registro = {"pdf": ruta.name, "orden": orden, "pagina_pdf": pagina.number + 1, **reg}
+                # ensure_ascii=False conserva “ ’ – tal cual, en vez de “...
+                f.write(json.dumps(registro, ensure_ascii=False) + "\n")
+                orden += 1
+ 
+    logger.info("%s: %d bloques en %s", ruta.name, orden, destino)
+
+
+def limpiar_texto(texto: str) -> str:
+    """
+    Deja el texto de un párrafo en líneas lógicas en lugar de líneas de maqueta.
+
+    Los saltos de línea de un párrafo son solo un artefacto del PDF y se
+    sustituyen por un espacio, con dos excepciones:
+
+    - Si la línea termina en letra seguida de guion, se une sin espacio y se
+      conserva el guion ("sub-" + "phase" da "sub-phase"). En el reglamento los
+      guiones de fin de línea son siempre de palabras compuestas.
+    - Una línea que solo contiene "•" abre un elemento de lista. Cada elemento
+      queda en su propia línea, precedido de "• ".
+
+    Args:
+        texto (str): Texto del registro, con las líneas separadas por "\\n".
+
+    Returns:
+        str: Texto limpio. Solo contiene "\\n" entre elementos de una lista.
+    """
+    # La letra delante evita pegar las celdas "-" de una tabla sin detectar.
+    texto = re.sub(r"(?<=[A-Za-z])-\n", "-", texto)
+
+    # partes[0] es lo que hay antes de la primera viñeta (casi siempre vacío),
+    # y el resto son los elementos de la lista.
+    partes = re.split(r"(?m)^•$\n?", texto)
+
+    # split() sin argumentos corta por cualquier espacio o salto de línea y
+    # descarta los vacíos, así que une las líneas y quita los espacios sobrantes.
+    partes = [" ".join(parte.split()) for parte in partes]
+
+    lineas = [partes[0]] if partes[0] else []
+    lineas.extend(f"• {elemento}" for elemento in partes[1:])
+
+    return "\n".join(lineas)
+    
+ 
+def extraer_bloques(pagina: pymupdf.Page, layout_config: LayoutConfig) -> Iterator[Dict[str, Any]]:
+    """
+    Extrae los bloques de texto visibles de una página, con sus líneas y formato.
+ 
+    Descarta las imágenes, el texto oculto bajo la imagen de fondo y las líneas
+    que no son horizontales.
+ 
+    Args:
+        pagina (pymupdf.Page): Página del PDF de la cual extraer los bloques.
+        layout_config (LayoutConfig): Parámetros para detectar negrita y cursiva.
+ 
+    Yields:
+        Iterator[Dict[str, Any]]: Bloque con "bbox" y "lineas"; cada línea lleva
+            "texto", "tamano", "negrita", "cursiva" y "fuente".
+    """
+    # Estructura de get_text("dict"): bloques -> líneas -> spans 
+    # trozos de texto con la misma fuente y tamaño.
+    bloques = pagina.get_text("dict")["blocks"]
+ 
+    # Texto oculto. Un PDF se pinta en orden, es decir, lo que va antes en la lista queda
+    # debajo. Las etiquetas de los marcadores están escritas antes que la imagen
+    # de fondo a página completa, que las tapa. Se busca la posición de esa imagen
+    # y se descarta todo lo anterior.
+    area_pagina = pagina.rect.width * pagina.rect.height
+    fondo = -1  # -1: página sin imagen de fondo, no se descarta nada.
+    for i, bloque in enumerate(bloques):
+        x0, y0, x1, y1 = bloque["bbox"]
+        # type == 1 es imagen. El 90 % del área distingue el fondo de una ilustración.
+        if bloque["type"] == 1 and (x1 - x0) * (y1 - y0) > 0.9 * area_pagina:
+            fondo = i
+ 
+    for i, bloque in enumerate(bloques):
+        if i < fondo: continue
+ 
+        if bloque["type"] == 0:  # Texto
+            lineas = []
+ 
+            for linea in bloque.get("lines", []):
+                # dir es la dirección de escritura. El valor (1, 0) es horizontal. 
+                # Se descarta el texto girado que hace referencia a los
+                # rótulos verticales de las tablas.
+                if abs(linea["dir"][0] - 1) > 0.01: continue
+ 
+                # El formato de la línea lo decide su span mayor, buscado solo
+                # entre los que tienen texto.
+                spans_con_texto = [s for s in linea["spans"] if s["text"].strip()]
+                if not spans_con_texto: continue
+ 
+                mayor = max(spans_con_texto, key=lambda s: s["size"])
+                lineas.append({
+                    # El texto se une con TODOS los spans, en los títulos en
+                    # versalitas los espacios son spans propios y, si se filtran,
+                    # sale "MODELPROFILES".
+                    "texto": "".join(s["text"] for s in linea["spans"]).strip(),  # todos, con espacios
+
+                    # Redondeo a 0,5 pt para que 17,3 y 17,5 sean el mismo tamaño.
+                    "tamano": round(mayor["size"] * 2) / 2,
+                    "negrita": es_negrita(mayor, layout_config),
+                    "cursiva": es_cursiva(mayor, layout_config),
+                    "fuente": mayor["font"],
+                })
+            
+            # Bloque sin líneas válidas, por ejemplo, solo texto girado.
+            if not lineas: continue
+ 
+            yield {
+                "bbox": [round(v, 1) for v in bloque["bbox"]],
+                "lineas": lineas,
+            }
+ 
+ 
+def clasificar_bloque(bloque: Dict[str, Any], niveles: Dict[float, int]) -> List[Dict[str, Any]]:
+    """
+    Divide un bloque en registros con un solo papel cada uno.
+ 
+    PyMuPDF agrupa por cercanía visual, así que un bloque puede traer un título,
+    su capitular y el párrafo. Devuelve, en orden de lectura: el encabezado (si
+    el bloque empieza por uno), las capitulares y el párrafo con el resto.
+ 
+    Args:
+        bloque (Dict[str, Any]): Bloque de extraer_bloques, con "bbox" y "lineas".
+        niveles (Dict[float, int]): Mapa tamaño en puntos -> nivel de encabezado.
+    """
+    registros = []
+    bbox = bloque["bbox"]
+ 
+    # La capitular, con fuente Cabazon, no es título ni párrafo, es la primera letra
+    # del párrafo siguiente. Se aparta para pegarla en su sitio más adelante.
+    capitulares = [l for l in bloque["lineas"] if l["fuente"] == "Cabazon"]
+    resto = [l for l in bloque["lineas"] if l["fuente"] != "Cabazon"]
+ 
+    # i = cuántas líneas iniciales forman el encabezado. Solo cuentan las del
+    # principio y con el mismo nivel. Un título largo ocupa varias líneas del
+    # mismo tamaño ("OVERVIEW" / "OF THE GAME").
+    i = 0
+    nivel = nivel_linea(resto[0], niveles) if resto else None
+    if nivel is not None:
+        while i < len(resto) and nivel_linea(resto[i], niveles) == nivel:
+            i += 1
+ 
+    if i > 0:
+        registros.append({
+            "tipo": "encabezado",
+            "nivel": nivel,            
+            "texto": " ".join(l["texto"] for l in resto[:i]),
+            "bbox": bbox,
+            "cursiva": all(l["cursiva"] for l in resto),
+            "negrita_inicial": resto[0]["negrita"],
+        })
+ 
+    for cap in capitulares:
+        registros.append({"tipo": "capitular", "nivel": None, "texto": cap["texto"], "bbox": bbox})
+ 
+    # Lo que queda tras el encabezado es el párrafo.
+    resto = resto[i:]
+    if resto:
+        registros.append({
+            "tipo": "parrafo",
+            "nivel": None,
+            "texto": "\n".join(l["texto"] for l in resto),
+            "bbox": bbox,
+            "cursiva": all(l["cursiva"] for l in resto),
+            "negrita_inicial": resto[0]["negrita"],
+        })
+ 
+    return registros
+
+
+def solape(tramo: Tuple[float, float], columna: List[float]) -> float:
+    """Puntos de solape horizontal entre dos tramos (x0, x1). Negativo si no se tocan."""
+    return min(tramo[1], columna[1]) - max(tramo[0], columna[0])
+
+
+def detectar_columnas(
+    registros: List[Dict[str, Any]],
+    ancho_pagina: float,
+    umbral_ancho: float = 0.65,
+    margen: float = 20.0,
+    min_caracteres: int = 80,
+) -> List[List[float]]:
+    """Tramos [x0, x1] de las columnas de texto de la página, de izquierda a derecha."""
+    tramos = {
+        (r["bbox"][0], r["bbox"][2])
+        for r in registros
+        if r["tipo"] == "parrafo"
+        and len(r["texto"]) >= min_caracteres
+        and (r["bbox"][2] - r["bbox"][0]) / ancho_pagina <= umbral_ancho
+    }
+
+    columnas: List[List[float]] = []
+
+    # De estrecho a ancho: los párrafos normales fijan las columnas antes de que
+    # llegue un bloque que pisa dos, y así ese bloque no las fusiona.
+    for tramo in sorted(tramos, key=lambda t: t[1] - t[0]):
+        tocadas = [c for c in columnas if solape(tramo, c) > margen]
+
+        if not tocadas:
+            columnas.append(list(tramo))
+        elif len(tocadas) == 1:
+            tocadas[0][0] = min(tocadas[0][0], tramo[0])
+            tocadas[0][1] = max(tocadas[0][1], tramo[1])
+        # Si toca dos o más es un bloque puente y se descarta.
+
+    return sorted(columnas)
+ 
+ 
+def ordenar_registros(
+    registros: List[Dict[str, Any]],
+    ancho_pagina: float,
+    dos_columnas: bool = True,
+    umbral_ancho: float = 0.65,
+    margen: float = 20.0
+) -> List[Dict[str, Any]]:
+    """
+    Devuelve los registros de una página en orden de lectura.
+ 
+    Los bloques anchos, como los títulos, introducciones a todo el ancho, etc.,
+    cortan la página en franjas. Dentro de cada franja se lee la columna izquierda,
+    luego de arriba abajo y después la derecha.
+ 
+    Args:
+        registros (List[Dict[str, Any]]): Registros de una página, con su "bbox".
+        ancho_pagina (float): Ancho de la página en puntos.
+        dos_columnas (bool): False si la maqueta es de una sola columna.
+        umbral_ancho (float): Fracción del ancho de página a partir de la cual un
+            bloque se considera ancho (una columna ocupa alrededor del 40 %).
+        margen (float): Distancia mínima para considerar que un bloque toca una columna.
+    """
+    # Si es una sola columna basta con ordenar de arriba abajo (bbox[1] es y0).
+    if not dos_columnas:
+        return sorted(registros, key=lambda r: r["bbox"][1])
+ 
+    columnas = detectar_columnas(registros, ancho_pagina, umbral_ancho, margen)
+
+    def es_ancho(registro: Dict[str, Any]) -> bool:
+        x0, _, x1, _ = registro["bbox"]
+
+        # Ocupa más del 65 % del ancho de página.
+        if (x1 - x0) / ancho_pagina > umbral_ancho:
+            return True
+
+        # No supera el umbral, pero pisa dos o más columnas, por ejemplo, un título que cruza la página.
+        return sum(1 for c in columnas if solape((x0, x1), c) > margen) >= 2
+
+        
+    # Bloques anchos de arriba abajo. Encabezado, capitular y
+    # párrafo de un mismo bloque comparten bbox.
+    anchos = sorted({tuple(r["bbox"]) for r in registros if es_ancho(r)}, key=lambda b: b[1])
+ 
+    def clave(registro: Dict[str, Any]) -> Tuple[int, int, float, float]:
+        # Python compara las tuplas elemento a elemento, 
+        # así que ordenar por ella da el orden de lectura.
+        bbox = tuple(registro["bbox"])
+        x0, y0 = bbox[0], bbox[1]
+ 
+        if bbox in anchos:
+            # El bloque ancho número k abre la franja k + 1 y va el primero.
+            return (anchos.index(bbox) + 1, 0, 0, y0)
+ 
+        # Un bloque estrecho pertenece a la franja que indica el número de
+        # bloques anchos que tiene por encima.
+        franja = sum(1 for ancho in anchos if ancho[1] < y0)
+        
+        if columnas:
+            tramo = (bbox[0], bbox[2])
+            columna = max(range(len(columnas)), key=lambda i: solape(tramo, columnas[i]))
+            if solape(tramo, columnas[columna]) <= 0:
+                # No toca ninguna columna y va detrás de las que tiene a su izquierda.
+                columna = sum(1 for c in columnas if c[0] <= x0) - 0.5
+        else:
+            columna = 0 if x0 < ancho_pagina / 2 else 1   # página sin párrafos largos
+
+        return (franja, 1, columna, y0)
+ 
+    # Los registros con el mismo bbox conservan su orden.
+    return sorted(registros, key=clave)
+ 
+ 
+ 
+def main() -> None:
+    """Procesa todos los PDF de data/pdf y deja los JSONL en data/bloques."""
+    entrada = ruta_raiz() / "data/pdf"
+    salida = ruta_raiz() / "data/bloques"
+ 
+    layout_config = LayoutConfig()
+ 
+    for file in sorted(entrada.glob("*.pdf")):
+        logger.info(f"Procesando archivo: {file.name}")
+        try:
+            procesar_pdf(file, salida, layout_config)
+        except Exception as e:
+            # Un PDF que falla no detiene el resto.
+            logger.error(f"Error al procesar el archivo {file.name}: {e}")
+ 
+ 
+if __name__ == "__main__":
+    main()
+ 
