@@ -164,21 +164,31 @@ def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> N
         ruta_actual: Dict[int, str] = {}
 
         for pagina in doc.pages(inicio - 1, fin):
-            # Zonas ocupadas por tablas. Su contenido sale como números sueltos,
-            # así que se excluye del texto normal (se tratará aparte).
-            zonas = [pymupdf.Rect(t.bbox) for t in pagina.find_tables().tables]
+            # Extraer todos los bloques de la página en una lista.
+            bloques = list(extraer_bloques(pagina, layout_config))
+
+
+            # Zonas ocupadas por tablas. Su contenido sale como números sueltos.
+            zonas = [list(t.bbox) for t in pagina.find_tables().tables]
+            zonas += [bloque["bbox"] for bloque in bloques if es_tabla(bloque["lineas"])]
+            zonas = fusionar_zonas(zonas)
  
             # Se acumula la página entera antes de escribir. A continuación, se ordena
             # y marcan las citas. Se necesitan ver todos los registros de la página a la vez.
+            lineas_zona: List[List[Dict[str, Any]]] = [[] for _ in zonas]
             registros_pagina = []
- 
-            for bloque in extraer_bloques(pagina, layout_config):
-                # intersects y no "contenido en" la zona detectada a veces se
-                # queda corta y deja fuera parte de la tabla.
-                if any(pymupdf.Rect(bloque["bbox"]).intersects(z) for z in zonas): continue
- 
-                # Un bloque puede dar varios registros (encabezado + párrafo...).
-                registros_pagina.extend(clasificar_bloque(bloque, niveles))
+
+            for bloque in bloques:
+                indice = next((i for i, z in enumerate(zonas) if se_tocan(bloque["bbox"], z, 0)), None)
+                if indice is None:
+                    registros_pagina.extend(clasificar_bloque(bloque, niveles))
+                else:
+                    lineas_zona[indice].extend(bloque["lineas"])
+
+            # 4. Un registro por zona.
+            for zona, lineas in zip(zonas, lineas_zona):
+                if lineas:
+                    registros_pagina.append(registro_tabla(zona, lineas))
  
             # Primero se ordena y después se marcan. La cita y su autor tienen que
             # quedar contiguos para que la regla los encuentre.
@@ -318,6 +328,7 @@ def extraer_bloques(pagina: pymupdf.Page, layout_config: LayoutConfig) -> Iterat
                     "negrita": es_negrita(mayor, layout_config),
                     "cursiva": es_cursiva(mayor, layout_config),
                     "fuente": mayor["font"],
+                    "bbox": linea["bbox"],
                 })
             
             # Bloque sin líneas válidas, por ejemplo, solo texto girado.
@@ -384,6 +395,90 @@ def clasificar_bloque(bloque: Dict[str, Any], niveles: Dict[float, int]) -> List
         })
  
     return registros
+
+
+def agrupar_filas(lineas: List[Dict[str, Any]], tolerancia: float = 2.0) -> List[List[str]]:
+    ordenadas = sorted(lineas, key=lambda l: (l["bbox"][3], l["bbox"][0]))
+
+    filas: List[List[Dict[str, Any]]] = []   # cada fila es una lista de líneas
+    base_fila = None                          # y1 de la fila abierta
+
+    for linea in ordenadas:
+        base = linea["bbox"][3]
+        if base_fila is not None and abs(base - base_fila) <= tolerancia:
+            filas[-1].append(linea) # añadir la línea a la última fila
+        else:
+            filas.append([linea]) # abrir fila nueva con esta línea y actualizar
+            base_fila = base
+
+    return [[l["texto"] for l in sorted(fila, key=lambda l: l["bbox"][0])] for fila in filas]
+
+
+def es_tabla(lineas: List[Dict[str, Any]], tolerancia: float = 2.0) -> bool:
+    """
+    Decide si un bloque de líneas es una tabla, en lugar de un párrafo normal.
+
+    Regla: un bloque es tabla si tiene una fila de 3 celdas o más, o 3 filas de 2 celdas.
+
+    Args:
+        lineas (List[Dict[str, Any]]): Líneas del bloque.
+        tolerancia (float): Diferencia máxima de altura para considerar que dos
+            líneas están en la misma fila.
+    """
+    filas = [[c for c in fila if c != "•"] for fila in agrupar_filas(lineas, tolerancia)]
+
+    return (len(filas) > 1 and any(len(fila) >= 3 for fila in filas)) or sum(1 for fila in filas if len(fila) >= 2) >= 3
+
+
+def registro_tabla(zona: List[float], lineas: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Construye el registro de una tabla a partir de las líneas que caen en su zona.
+
+    El texto lleva una fila por línea y las celdas separadas por " | ".
+
+    Args:
+        zona (List[float]): Rectángulo [x0, y0, x1, y1] de la tabla.
+        lineas (List[Dict[str, Any]]): Líneas de todos los bloques de la zona.
+    """
+    # Las viñetas no son celdas; una fila que se queda vacía se descarta.
+    filas = [[c for c in fila if c != "•"] for fila in agrupar_filas(lineas)]
+
+    return {
+        "tipo": "tabla",
+        "nivel": None,
+        "texto": "\n".join(" | ".join(fila) for fila in filas if fila),
+        "bbox": [round(v, 1) for v in zona],
+        "cursiva": False,
+        "negrita_inicial": False,
+    }
+
+
+def se_tocan(a: List[float], b: List[float], margen: float = 6.0) -> bool:
+    horizontal = a[0] < b[2] and b[0] < a[2]
+    vertical = a[1] - margen < b[3] and b[1] - margen < a[3]
+    return horizontal and vertical
+
+
+def fusionar_zonas(zonas: List[List[float]], margen: float = 6.0) -> List[List[float]]:
+    zonas = [list(z) for z in zonas]      # copia, para no modificar la lista recibida
+    cambio = True
+
+    while cambio:
+        cambio = False
+        for i in range(len(zonas)):
+            for j in range(i + 1, len(zonas)):
+                if se_tocan(zonas[i], zonas[j], margen):
+                    zonas[i] = [min(zonas[i][0], zonas[j][0]), 
+                        min(zonas[i][1], zonas[j][1]), 
+                        max(zonas[i][2], zonas[j][2]), 
+                        max(zonas[i][3], zonas[j][3])]
+                    zonas.pop(j)
+                    cambio = True
+                    break
+            if cambio:
+                break
+
+    return zonas
 
 
 def solape(tramo: Tuple[float, float], columna: List[float]) -> float:
