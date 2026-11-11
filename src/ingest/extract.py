@@ -70,6 +70,41 @@ def marcar_citas(registros_pagina: List[Dict[str, Any]]) -> List[Dict[str, Any]]
     return registros_pagina
 
 
+def unir_titulos_partidos(registros_pagina: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Une los títulos de capítulo que el PDF trae partidos en dos bloques.
+
+    En los escenarios, el título y su subtítulo son dos encabezados de nivel 1
+    seguidos ("THE PLAIN OF L’ANGUILLE" y "– OPEN BATTLE –"). Sin unirlos, el
+    segundo sustituiría al primero en la ruta de secciones. El texto del segundo
+    se añade al primero y su registro se elimina.
+
+    Los registros deben venir ya en orden de lectura.
+
+    Args:
+        registros_pagina (List[Dict[str, Any]]): Registros de una página.
+
+    Returns:
+        List[Dict[str, Any]]: Lista nueva, sin los encabezados absorbidos.
+    """
+    resultado: List[Dict[str, Any]] = []
+
+    for reg in registros_pagina:
+        # Se mira hacia atrás, hacia el último registro ya guardado.
+        anterior = resultado[-1] if resultado else None
+
+        if (anterior is not None
+            and anterior["tipo"] == "encabezado" and anterior["nivel"] == 1
+            and reg["tipo"] == "encabezado" and reg["nivel"] == 1):
+
+            anterior["texto"] += " " + reg["texto"]
+            logger.debug("Título unido: %s", anterior["texto"])
+        else:
+            resultado.append(reg)
+
+    return resultado
+
+
 def unir_capitulares(registros_pagina: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
     Une las capitulares con su párrafo, para que no queden como registros separados.
@@ -126,6 +161,7 @@ def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> N
         inicio, fin = config.get("paginas_incluidas", [1, None])
         fin = fin or len(doc)
         orden = 0  # Posición del registro en todo el documento, no en la página.
+        ruta_actual: Dict[int, str] = {}
 
         for pagina in doc.pages(inicio - 1, fin):
             # Zonas ocupadas por tablas. Su contenido sale como números sueltos,
@@ -148,19 +184,42 @@ def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> N
             # quedar contiguos para que la regla los encuentre.
             registros_pagina = ordenar_registros(registros_pagina, pagina.rect.width, config.get("dos_columnas", True))
 
-            # Unir capitulares con su párrafo
+            # Unir capitulares con su párrafo y unir titulos separados
             registros_pagina = unir_capitulares(registros_pagina)
+            registros_pagina = unir_titulos_partidos(registros_pagina)
 
             marcar_citas(registros_pagina)
  
             for reg in registros_pagina:
-                reg["texto"] = limpiar_texto(reg["texto"])
-                registro = {"pdf": ruta.name, "orden": orden, "pagina_pdf": pagina.number + 1, **reg}
+                if reg["tipo"] in ("parrafo", "cita"):
+                    reg["texto"] = limpiar_texto(reg["texto"])
+
+                reg["ruta"] = actualizar_ruta(ruta_actual, reg)
+
+                registro = {
+                    "pdf": ruta.name, 
+                    "orden": orden, 
+                    "pagina_pdf": pagina.number + 1, 
+                    "pagina_impresa": pagina.number + 1 + config.get("desfase_pagina_impresa", 0),
+                    **reg}
+
                 # ensure_ascii=False conserva “ ’ – tal cual, en vez de “...
                 f.write(json.dumps(registro, ensure_ascii=False) + "\n")
                 orden += 1
  
     logger.info("%s: %d bloques en %s", ruta.name, orden, destino)
+
+
+def actualizar_ruta(ruta_actual: Dict[int, str], registro: Dict[str, Any]) -> List[str]:
+    if registro["tipo"] == "encabezado":
+        nivel = registro["nivel"]
+        ruta_actual[nivel] = registro["texto"]
+
+        # Borrar los niveles más profundos que este.
+        for n in [n for n in ruta_actual if n > nivel]:
+            del ruta_actual[n]
+
+    return [ruta_actual[n] for n in sorted(ruta_actual)]
 
 
 def limpiar_texto(texto: str) -> str:
@@ -436,8 +495,7 @@ def ordenar_registros(
     # Los registros con el mismo bbox conservan su orden.
     return sorted(registros, key=clave)
  
- 
- 
+
 def main() -> None:
     """Procesa todos los PDF de data/pdf y deja los JSONL en data/bloques."""
     entrada = ruta_raiz() / "data/pdf"
