@@ -1,19 +1,14 @@
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List
 from pathlib import Path
 import yaml
 import logging
 from collections import Counter
 from datetime import datetime
 
+from ingest.utils import contar_bloques
+
 logger = logging.getLogger(__name__)
 
-def _contar_bloques(bloques_x0: List[Tuple[float, float]]) -> Tuple[int, int, int]:
-    """Bloques estrechos a la izquierda, a la derecha y bloques a todo el ancho."""
-    estrechos = [x0 for x0, ancho in bloques_x0 if ancho < 0.55]
-    izq = sum(1 for x0 in estrechos if x0 < 0.45)
-    return izq, len(estrechos) - izq, len(bloques_x0) - len(estrechos)
- 
- 
 def _propuesta_tamano(tam: float, negrita: bool, cuerpo: float, niveles: List[float]) -> str:
     """Interpretación de un tamaño de letra para la tabla del resumen."""
     if tam in niveles:
@@ -39,11 +34,12 @@ def escribir_resumen(
     total = sum(caracteres.values()) or 1
     cuerpo = config_datos["cuerpo_pt"]
     niveles = list(config_datos["encabezados_pt"].values())
-    izq, der, anchos = _contar_bloques(analisis["bloques_x0"])
+    izq, der, anchos = contar_bloques(analisis["bloques_x0"])
  
     lineas: List[str] = [
         f"# Exploración de {ruta.name}",
         "",
+        f"- Versión del documento: {analisis.get('version', 'desconocida')}",
         f"- Páginas: {n_paginas} · tamaño {config_datos['ancho_pagina_pt']} x {config_datos['alto_pagina_pt']} pt",
         f"- Perfil de maquetación: `{config_datos['perfil']}`",
         f"- Páginas sin texto (¿escaneadas?): {config_datos['paginas_sin_texto'] or 'ninguna'}",

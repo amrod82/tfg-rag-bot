@@ -1,7 +1,20 @@
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict
 
 import yaml
+
+
+@dataclass
+class LayoutConfig:
+    zona_margen: float = 0.12
+    repeticion_min: float = 0.3
+    paginas_muestra: int = 15
+    forzar: bool = False
+    volcar_imagenes: bool = False
+    negrita_flag: int = 1 << 4
+    cursiva_flag: int = 1 << 1
+
 
 def ruta_config(pdf, carpeta="config/ingest"):
     return ruta_raiz() / carpeta / f"{Path(pdf).stem}.yaml"

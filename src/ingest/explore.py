@@ -3,45 +3,20 @@ import json
 import logging
 import re
 from collections import Counter, defaultdict
-from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Set, Tuple
-from ingest.config import ruta_raiz, ruta_config, cargar_documento
+from ingest.config import LayoutConfig, ruta_raiz, ruta_config, cargar_documento
 from ingest.resumen import escribir_resumen, escribir_resumen_general
+from ingest.utils import (
+    calcular_sha256, configurar_logging, contar_bloques, es_negrita, normalizar,
+)
 
 import pymupdf
 import yaml
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S"
-)
+configurar_logging()
 logger = logging.getLogger(__name__)
-
-@dataclass
-class LayoutConfig:
-    zona_margen: float = 0.12
-    repeticion_min: float = 0.3
-    paginas_muestra: int = 15
-    forzar: bool = False
-    volcar_imagenes: bool = False
-    negrita_flag: int = 1 << 4
-    cursiva_flag: int = 1 << 1
-
-
-def normalizar(texto: str) -> str:
-    """Sustituye números por '#' para agrupar cabeceras numéricas dinámicas."""
-    return re.sub(r"\d+", "#", texto.strip().lower())
-
-
-def es_negrita(span: Dict[str, Any], config: LayoutConfig) -> bool:
-    return bool(span["flags"] & config.negrita_flag) or "bold" in span["font"].lower()
-
-
-def es_cursiva(span: Dict[str, Any], config: LayoutConfig) -> bool:
-    return bool(span["flags"] & config.cursiva_flag) or "italic" in span["font"].lower()
 
 
 def _niveles_encabezado(titulos: Counter, paginas: Dict, cuerpo: float) -> List[float]:
@@ -53,9 +28,7 @@ def _niveles_encabezado(titulos: Counter, paginas: Dict, cuerpo: float) -> List[
 
 def _es_dos_columnas(bloques_x0: List[Tuple[float, float]]) -> bool:
     """Dos columnas si los bloques estrechos se reparten a ambos lados de la página."""
-    estrechos = [x0 for x0, ancho in bloques_x0 if ancho < 0.55]
-    izq = sum(1 for x0 in estrechos if x0 < 0.45)
-    der = len(estrechos) - izq
+    izq, der, _ = contar_bloques(bloques_x0)
     total = len(bloques_x0) or 1
     return izq > 0.2 * total and der > 0.2 * total
  
@@ -110,6 +83,7 @@ def analizar_documento(doc: pymupdf.Document, config: LayoutConfig, inicio: int,
     paginas_sin_texto: List[int] = []
     titulos: Counter = Counter()
     paginas_titulo: Dict[Tuple[float, bool], Set[int]] = defaultdict(set)
+    version: str = "1.0.0"
 
     for pagina in doc.pages(inicio -1, fin):
         alto, ancho = pagina.rect.height, pagina.rect.width
@@ -132,6 +106,18 @@ def analizar_documento(doc: pymupdf.Document, config: LayoutConfig, inicio: int,
                 clave_ln = (round(mayor["size"] * 2) / 2, es_negrita(mayor, config))
                 titulos[clave_ln] += len(ln["texto"])
                 paginas_titulo[clave_ln].add(pagina.number)
+                version_detected = ""
+
+                # detectar version del documento. Si no detecta ninguna asumir version 1.0.0
+                if pagina.number == 0:
+                    print(f"linea: {ln['texto']}")
+                    m = re.search(r"version\s?(?P<w1>\d+).(?P<w2>\d+).(?P<w3>\d+)", ln["texto"], re.IGNORECASE)
+
+                    if m:
+                        for i in m.groups():
+                            version_detected += i + "."
+                            print(f"version detectada: {version_detected}")
+                        version = version_detected[:-1]
             
             x0, y0, _, y1 = ln["bbox"]
             norm = normalizar(ln["texto"])
@@ -173,6 +159,7 @@ def analizar_documento(doc: pymupdf.Document, config: LayoutConfig, inicio: int,
         "paginas_sin_texto": paginas_sin_texto,
         "titulos": titulos,
         "paginas_titulo": {k: sorted(v) for k, v in paginas_titulo.items()},
+        "version": version
     }
 
 
@@ -199,6 +186,7 @@ def calcular_config(doc: pymupdf.Document, analisis: Dict[str, Any]) -> Dict[str
     banda_pie = analisis["banda_pie"]
  
     config_datos: Dict[str, Any] = {
+        "version": analisis.get("version", "1.0.0"),
         "cuerpo_pt": cuerpo,
         "fuente_cuerpo": analisis["fuentes"].most_common(1)[0][0][0],
         "encabezados_pt": {nivel: tam for nivel, tam in enumerate(niveles, start=1)},
@@ -219,15 +207,6 @@ def calcular_config(doc: pymupdf.Document, analisis: Dict[str, Any]) -> Dict[str
     return config_datos
 
 
-def calcular_sha256(ruta: Path) -> str:
-    """Huella del PDF, leída por bloques de 1 MiB para no cargarlo entero en memoria."""
-    h = hashlib.sha256()
-    with open(ruta, "rb") as f:
-        for bloque in iter(lambda: f.read(1 << 20), b""):
-            h.update(bloque)
-    return h.hexdigest()
- 
- 
 def escribir_yaml(ruta: Path, datos: Dict[str, Any], destino: Path) -> None:
     """Guarda la configuración de un PDF con su huella, para no regenerarla si no cambia."""
     cabecera = (

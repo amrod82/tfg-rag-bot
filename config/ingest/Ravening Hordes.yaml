@@ -1,0 +1,38 @@
+# Generado por explore.py el 14/11/2026 10:48 a partir de Ravening Hordes.pdf.
+# No lo edites: las correcciones van en Ravening Hordes.override.yaml
+pdf: Ravening Hordes.pdf
+sha256: 8ce24be34a6f51438df666a644befc6a4ea9d5fb7b2287fc6445d8d05d8dd248
+version: 1.0.0
+cuerpo_pt: 9.0
+fuente_cuerpo: BriosoPro-Regular
+encabezados_pt:
+  1: 24.0
+  2: 12.0
+  3: 10.0
+banda_cabecera_pt: null
+banda_pie_pt: 726
+alto_pagina_pt: 780
+ancho_pagina_pt: 567
+dos_columnas: true
+usar_marcadores: true
+desfase_pagina_impresa: -1
+paginas_sin_texto:
+- 1
+- 9
+- 49
+- 50
+- 53
+- 85
+- 86
+- 89
+- 119
+- 120
+- 123
+- 157
+- 158
+- 161
+perfil: '319802'
+meta: {}
+paginas_incluidas:
+- 1
+- 161

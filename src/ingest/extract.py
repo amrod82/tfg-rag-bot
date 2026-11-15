@@ -8,18 +8,16 @@ encabezados, párrafos y citas, ya limpios y ordenados.
 import json
 import logging
 from pathlib import Path
-from ingest.config import ruta_raiz, cargar_config
-from ingest.explore import es_negrita, es_cursiva, LayoutConfig
+from ingest.config import LayoutConfig, ruta_raiz, cargar_config
+from ingest.utils import (
+    bloque_en_zona, configurar_logging, es_cursiva, es_negrita, fusionar_zonas, solape,
+)
 from typing import Any, Dict, Iterator, Optional, List, Tuple
 import re
  
 import pymupdf
  
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S"
-)
+configurar_logging()
 logger = logging.getLogger(__name__)
 
  
@@ -62,7 +60,8 @@ def marcar_citas(registros_pagina: List[Dict[str, Any]]) -> List[Dict[str, Any]]
     for actual, siguiente in zip(registros_pagina, registros_pagina[1:]):
         if (actual["tipo"] == "parrafo" and actual["texto"].startswith("“")
             and not actual["negrita_inicial"]
-            and siguiente["tipo"] == "parrafo" and siguiente["cursiva"]):
+            and siguiente["tipo"] == "parrafo" and siguiente["cursiva"]
+            or actual["tipo"] == "cita" and siguiente["tipo"] == "parrafo" and siguiente["cursiva"]):
  
             actual["tipo"] = siguiente["tipo"] = "cita"
             logger.debug(f"Marcando cita: {actual['texto'][:30]}... y {siguiente['texto'][:30]}...")
@@ -170,7 +169,7 @@ def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> N
 
             # Zonas ocupadas por tablas. Su contenido sale como números sueltos.
             zonas = [list(t.bbox) for t in pagina.find_tables().tables]
-            zonas += [bloque["bbox"] for bloque in bloques if es_tabla(bloque["lineas"])]
+            zonas += [bloque["bbox"] for bloque in bloques if es_tabla(bloque["lineas"], niveles)]
             zonas = fusionar_zonas(zonas)
  
             # Se acumula la página entera antes de escribir. A continuación, se ordena
@@ -179,7 +178,8 @@ def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> N
             registros_pagina = []
 
             for bloque in bloques:
-                indice = next((i for i, z in enumerate(zonas) if se_tocan(bloque["bbox"], z, 0)), None)
+                # No basta con que el bloque roce la zona: debe tener dentro la mitad de sus líneas.
+                indice = bloque_en_zona(bloque, zonas)
                 if indice is None:
                     registros_pagina.extend(clasificar_bloque(bloque, niveles))
                 else:
@@ -281,7 +281,7 @@ def extraer_bloques(pagina: pymupdf.Page, layout_config: LayoutConfig) -> Iterat
  
     Yields:
         Iterator[Dict[str, Any]]: Bloque con "bbox" y "lineas"; cada línea lleva
-            "texto", "tamano", "negrita", "cursiva" y "fuente".
+            "texto", "tamano", "negrita", "cursiva", "fuente", "bbox" y "celdas".
     """
     # Estructura de get_text("dict"): bloques -> líneas -> spans 
     # trozos de texto con la misma fuente y tamaño.
@@ -329,6 +329,8 @@ def extraer_bloques(pagina: pymupdf.Page, layout_config: LayoutConfig) -> Iterat
                     "cursiva": es_cursiva(mayor, layout_config),
                     "fuente": mayor["font"],
                     "bbox": linea["bbox"],
+                    # Solo se usan si la línea acaba dentro de una tabla.
+                    "celdas": partir_en_celdas(linea),
                 })
             
             # Bloque sin líneas válidas, por ejemplo, solo texto girado.
@@ -373,7 +375,7 @@ def clasificar_bloque(bloque: Dict[str, Any], niveles: Dict[float, int]) -> List
         registros.append({
             "tipo": "encabezado",
             "nivel": nivel,            
-            "texto": " ".join(l["texto"] for l in resto[:i]),
+            "texto": " ".join(re.sub(r"\s*\.{4,}\s*", " – ", l["texto"]) for l in resto[:i]),
             "bbox": bbox,
             "cursiva": all(l["cursiva"] for l in resto),
             "negrita_inicial": resto[0]["negrita"],
@@ -388,7 +390,7 @@ def clasificar_bloque(bloque: Dict[str, Any], niveles: Dict[float, int]) -> List
         registros.append({
             "tipo": "parrafo",
             "nivel": None,
-            "texto": "\n".join(l["texto"] for l in resto),
+            "texto": "\n".join(re.sub(r"\bTo(Hit|Wound)\b", r"To \1", l["texto"]) for l in resto),
             "bbox": bbox,
             "cursiva": all(l["cursiva"] for l in resto),
             "negrita_inicial": resto[0]["negrita"],
@@ -397,93 +399,210 @@ def clasificar_bloque(bloque: Dict[str, Any], niveles: Dict[float, int]) -> List
     return registros
 
 
-def agrupar_filas(lineas: List[Dict[str, Any]], tolerancia: float = 2.0) -> List[List[str]]:
-    ordenadas = sorted(lineas, key=lambda l: (l["bbox"][3], l["bbox"][0]))
+def partir_en_celdas(linea: Dict[str, Any], hueco: float = 4.0) -> List[Dict[str, Any]]:
+    """
+    Parte una línea del PDF en celdas, cortando por los espacios anormalmente anchos.
 
-    filas: List[List[Dict[str, Any]]] = []   # cada fila es una lista de líneas
-    base_fila = None                          # y1 de la fila abierta
+    En una tabla, dos celdas vecinas pueden llegar como una sola línea
+    ("Combat S+1"). Entre ellas el PDF pone un span que solo contiene espacios y
+    mide unos 7 pt, cuando un espacio normal mide unos 2 pt.
 
-    for linea in ordenadas:
-        base = linea["bbox"][3]
-        if base_fila is not None and abs(base - base_fila) <= tolerancia:
-            filas[-1].append(linea) # añadir la línea a la última fila
+    Args:
+        linea (Dict[str, Any]): Línea tal como la da get_text("dict"), con "spans" y "bbox".
+        hueco (float): Anchura en puntos a partir de la cual un span de espacios separa celdas.
+
+    Returns:
+        List[Dict[str, Any]]: Celdas con "texto" y "bbox". Una línea normal da una sola celda.
+    """
+    grupos: List[List[Dict[str, Any]]] = [[]]
+
+    for span in linea["spans"]:
+        ancho = span["bbox"][2] - span["bbox"][0]
+        if not span["text"].strip() and ancho > hueco:
+            grupos.append([])       # Espacio ancho: empieza una celda nueva.
         else:
-            filas.append([linea]) # abrir fila nueva con esta línea y actualizar
+            grupos[-1].append(span)
+
+    celdas = []
+    for grupo in grupos:
+        con_texto = [s for s in grupo if s["text"].strip()]
+        if not con_texto: continue
+
+        celdas.append({
+            "texto": "".join(s["text"] for s in grupo).strip(),
+            # x del primer y del último span con texto; y de la línea entera.
+            "bbox": (con_texto[0]["bbox"][0], linea["bbox"][1], con_texto[-1]["bbox"][2], linea["bbox"][3]),
+        })
+
+    return celdas
+
+
+def agrupar_filas(elementos: List[Dict[str, Any]], tolerancia: float = 2.0) -> List[List[Dict[str, Any]]]:
+    """
+    Agrupa en filas los elementos (líneas o celdas) que están a la misma altura.
+
+    Se compara la base, bbox[3], y no el borde superior: celdas con distinto
+    tamaño de letra comparten la base.
+
+    Args:
+        elementos (List[Dict[str, Any]]): Líneas o celdas, con "texto" y "bbox".
+        tolerancia (float): Diferencia máxima de base, en puntos, dentro de una fila.
+
+    Returns:
+        List[List[Dict[str, Any]]]: Filas de arriba abajo; cada fila, de izquierda a derecha.
+    """
+    ordenados = sorted(elementos, key=lambda e: (e["bbox"][3], e["bbox"][0]))
+
+    filas: List[List[Dict[str, Any]]] = []
+    base_fila = None  # Base de la fila abierta.
+
+    for elemento in ordenados:
+        base = elemento["bbox"][3]
+        if base_fila is not None and abs(base - base_fila) <= tolerancia:
+            filas[-1].append(elemento)
+        else:
+            filas.append([elemento])
             base_fila = base
 
-    return [[l["texto"] for l in sorted(fila, key=lambda l: l["bbox"][0])] for fila in filas]
+    # Dentro de la fila las bases difieren en décimas, así que se reordena por x.
+    return [sorted(fila, key=lambda e: e["bbox"][0]) for fila in filas]
 
 
-def es_tabla(lineas: List[Dict[str, Any]], tolerancia: float = 2.0) -> bool:
+def es_tabla(lineas: List[Dict[str, Any]], niveles: Dict[float, int], tolerancia: float = 2.0) -> bool:
     """
-    Decide si un bloque de líneas es una tabla, en lugar de un párrafo normal.
+    Decide si las líneas de un bloque forman una tabla en lugar de un párrafo.
 
-    Regla: un bloque es tabla si tiene una fila de 3 celdas o más, o 3 filas de 2 celdas.
+    Regla: el bloque tiene más de una fila y alguna con 3 celdas o más, o bien
+    tiene 3 filas o más con 2 celdas. Las viñetas no cuentan como celda.
+
+    Un bloque con alguna línea de encabezado nunca es tabla: los títulos en
+    versalitas llegan partidos en trozos a la misma altura y cumplirían la regla
+    ("THE LONELY TOWER – COMMAND & CONTROL –").
 
     Args:
         lineas (List[Dict[str, Any]]): Líneas del bloque.
-        tolerancia (float): Diferencia máxima de altura para considerar que dos
-            líneas están en la misma fila.
+        niveles (Dict[float, int]): Mapa tamaño en puntos -> nivel de encabezado.
+        tolerancia (float): Diferencia máxima de base dentro de una fila.
     """
-    filas = [[c for c in fila if c != "•"] for fila in agrupar_filas(lineas, tolerancia)]
+    if any(nivel_linea(linea, niveles) is not None for linea in lineas):
+        return False
 
-    return (len(filas) > 1 and any(len(fila) >= 3 for fila in filas)) or sum(1 for fila in filas if len(fila) >= 2) >= 3
+    filas = [[e for e in fila if e["texto"] != "•"] for fila in agrupar_filas(lineas, tolerancia)]
+
+    con_tres_celdas = len(filas) > 1 and any(len(fila) >= 3 for fila in filas)
+    tres_filas_de_dos = sum(1 for fila in filas if len(fila) >= 2) >= 3
+
+    return con_tres_celdas or tres_filas_de_dos
+
+
+def columnas_tabla(celdas: List[Dict[str, Any]], margen: float = 1.0) -> List[List[float]]:
+    """
+    Tramos [x0, x1] de las columnas de una tabla, de izquierda a derecha.
+
+    Es el mismo método que detectar_columnas: de la celda más estrecha a la más
+    ancha, cada una abre columna, amplía la única que toca o, si toca varias (una
+    nota que cruza la tabla), se ignora.
+
+    Args:
+        celdas (List[Dict[str, Any]]): Todas las celdas de la tabla, con "bbox".
+        margen (float): Solape mínimo, en puntos, para considerar que una celda toca una columna.
+    """
+    columnas: List[List[float]] = []
+
+    for celda in sorted(celdas, key=lambda c: c["bbox"][2] - c["bbox"][0]):
+        tramo = (celda["bbox"][0], celda["bbox"][2])
+        tocadas = [c for c in columnas if solape(tramo, c) > margen]
+
+        if not tocadas:
+            columnas.append(list(tramo))
+        elif len(tocadas) == 1:
+            tocadas[0][0] = min(tocadas[0][0], tramo[0])
+            tocadas[0][1] = max(tocadas[0][1], tramo[1])
+
+    return sorted(columnas)
+
+
+def alinear_filas(
+    filas: List[List[Dict[str, Any]]],
+    columnas: List[List[float]],
+    margen: float = 1.0,
+) -> List[List[str]]:
+    """
+    Coloca las celdas de cada fila en su columna, dejando vacías las que falten.
+
+    Así la cabecera "R | S | AP | Special Rules", que no tiene rótulo para la
+    columna del nombre, sale con una celda vacía delante y casa con los datos.
+
+    Una fila con una sola celda, que no está en la primera columna, es la
+    continuación de la celda de encima (texto en dos renglones) y se une a ella.
+    En la primera columna no se une, porque ahí una celda sola suele ser un
+    subtítulo de la tabla ("Infantry", "Cavalry").
+
+    Args:
+        filas (List[List[Dict[str, Any]]]): Filas de agrupar_filas.
+        columnas (List[List[float]]): Columnas de columnas_tabla.
+        margen (float): Solape mínimo para asignar una celda a una columna.
+
+    Returns:
+        List[List[str]]: Filas de textos, sin las celdas vacías del final.
+    """
+    resultado: List[List[str]] = []
+
+    for fila in filas:
+        textos = [""] * len(columnas)
+
+        for celda in fila:
+            tramo = (celda["bbox"][0], celda["bbox"][2])
+            tocadas = [i for i, c in enumerate(columnas) if solape(tramo, c) > margen]
+            # Si cruza varias columnas se queda en la de más a la izquierda.
+            destino = tocadas[0] if tocadas else len(textos) - 1
+            textos[destino] = f"{textos[destino]} {celda['texto']}".strip()
+
+        rellenas = [i for i, texto in enumerate(textos) if texto]
+        anterior = resultado[-1] if resultado else None
+
+        if (len(rellenas) == 1 and rellenas[0] > 0 and anterior is not None
+            and len(anterior) > rellenas[0] and anterior[rellenas[0]]):
+            anterior[rellenas[0]] += " " + textos[rellenas[0]]   # Continuación de celda.
+            continue
+
+        # Las vacías de la derecha no aportan; las de la izquierda alinean la fila.
+        while textos and not textos[-1]:
+            textos.pop()
+
+        if textos:
+            resultado.append(textos)
+
+    return resultado
 
 
 def registro_tabla(zona: List[float], lineas: List[Dict[str, Any]]) -> Dict[str, Any]:
     """
     Construye el registro de una tabla a partir de las líneas que caen en su zona.
 
-    El texto lleva una fila por línea y las celdas separadas por " | ".
+    El texto lleva una fila por línea y las celdas separadas por " | ", con
+    todas las filas alineadas en las mismas columnas.
 
     Args:
         zona (List[float]): Rectángulo [x0, y0, x1, y1] de la tabla.
-        lineas (List[Dict[str, Any]]): Líneas de todos los bloques de la zona.
+        lineas (List[Dict[str, Any]]): Líneas de los bloques de la zona, con "celdas".
     """
-    # Las viñetas no son celdas; una fila que se queda vacía se descarta.
-    filas = [[c for c in fila if c != "•"] for fila in agrupar_filas(lineas)]
+    # Las viñetas no son celdas.
+    celdas = [celda for linea in lineas for celda in linea["celdas"] if celda["texto"] != "•"]
+
+    filas = alinear_filas(agrupar_filas(celdas), columnas_tabla(celdas))
+
+    texto = "\n".join(" | ".join(fila) for fila in filas)
 
     return {
         "tipo": "tabla",
         "nivel": None,
-        "texto": "\n".join(" | ".join(fila) for fila in filas if fila),
+        # Mismo arreglo que en los párrafos: el PDF trae "ToHit" sin espacio.
+        "texto": re.sub(r"\bTo(Hit|Wound)\b", r"To \1", texto),
         "bbox": [round(v, 1) for v in zona],
         "cursiva": False,
         "negrita_inicial": False,
     }
-
-
-def se_tocan(a: List[float], b: List[float], margen: float = 6.0) -> bool:
-    horizontal = a[0] < b[2] and b[0] < a[2]
-    vertical = a[1] - margen < b[3] and b[1] - margen < a[3]
-    return horizontal and vertical
-
-
-def fusionar_zonas(zonas: List[List[float]], margen: float = 6.0) -> List[List[float]]:
-    zonas = [list(z) for z in zonas]      # copia, para no modificar la lista recibida
-    cambio = True
-
-    while cambio:
-        cambio = False
-        for i in range(len(zonas)):
-            for j in range(i + 1, len(zonas)):
-                if se_tocan(zonas[i], zonas[j], margen):
-                    zonas[i] = [min(zonas[i][0], zonas[j][0]), 
-                        min(zonas[i][1], zonas[j][1]), 
-                        max(zonas[i][2], zonas[j][2]), 
-                        max(zonas[i][3], zonas[j][3])]
-                    zonas.pop(j)
-                    cambio = True
-                    break
-            if cambio:
-                break
-
-    return zonas
-
-
-def solape(tramo: Tuple[float, float], columna: List[float]) -> float:
-    """Puntos de solape horizontal entre dos tramos (x0, x1). Negativo si no se tocan."""
-    return min(tramo[1], columna[1]) - max(tramo[0], columna[0])
 
 
 def detectar_columnas(

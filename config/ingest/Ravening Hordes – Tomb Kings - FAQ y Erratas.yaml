@@ -1,7 +1,8 @@
-# Generado por explore.py el 02/11/2026 22:40 a partir de Ravening Hordes – Tomb Kings - FAQ y Erratas.pdf.
+# Generado por explore.py el 14/11/2026 10:48 a partir de Ravening Hordes – Tomb Kings - FAQ y Erratas.pdf.
 # No lo edites: las correcciones van en Ravening Hordes – Tomb Kings - FAQ y Erratas.override.yaml
 pdf: Ravening Hordes – Tomb Kings - FAQ y Erratas.pdf
 sha256: 8266221270beae0ffe236a4c289c8a0f8634c5f6a3f02da7b8c68cc7f2449eb5
+version: 1.5.4
 cuerpo_pt: 9.0
 fuente_cuerpo: BriosoPro-Regular
 encabezados_pt:

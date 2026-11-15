@@ -1,3 +1,44 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tow-rag-bot"
+version = "0.1.0"
+description = "RAG sobre los reglamentos de Warhammer: The Old World"
+requires-python = ">=3.10"
+dependencies = [
+    "pymupdf==2.0",
+    "PyYAML==6.0.3",
+    "tokenizers==0.23.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+rag = [
+    "torch==2.15.0",
+    "transformers==5.22.2",
+    "sentence-transformers==6.3.0",
+    "datasets==5.2.0",
+    "accelerate==1.15.0",
+]
+
+[project.scripts]
+tow-ingest = "ingest.pipeline:main"
+tow-explore = "ingest.explore:main"
+tow-extract = "ingest.extract:main"
+tow-verify  = "ingest.verify:main"
+tow-chunk   = "ingest.chunk:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ingest*"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+# Las pruebas sobre los documentos completos tardan minutos: se lanzan con "pytest -m lento".
+addopts = "-m 'not lento'"
+markers = [
+    "lento: extrae los PDF completos de data/pdf (unos dos minutos)",
+]

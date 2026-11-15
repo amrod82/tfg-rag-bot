@@ -1,7 +1,8 @@
-# Generado por explore.py el 02/11/2026 22:40 a partir de Ravening Hordes - FAQ y Erratas.pdf.
+# Generado por explore.py el 14/11/2026 10:48 a partir de Ravening Hordes - FAQ y Erratas.pdf.
 # No lo edites: las correcciones van en Ravening Hordes - FAQ y Erratas.override.yaml
 pdf: Ravening Hordes - FAQ y Erratas.pdf
 sha256: 464bf6a86d17eb06d0a7dd9601aeea532514faae9df45e4b931fd21f030e18de
+version: 1.5.3
 cuerpo_pt: 9.0
 fuente_cuerpo: BriosoPro-Regular
 encabezados_pt:
