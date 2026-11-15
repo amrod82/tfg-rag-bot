@@ -123,7 +123,7 @@ def cola_solape(grupo: List[Dict[str, Any]], objetivo: int) -> List[Dict[str, An
     for reg in reversed(grupo):
         if reg["tipo"] == "tabla":
             break
-        if not cola and reg["n_tokens"] > 2 * objetivo:
+        if total + reg["n_tokens"] > 2 * objetivo:
             break
         cola.append({**reg, "solape": True})
         total += reg["n_tokens"]
@@ -134,7 +134,7 @@ def cola_solape(grupo: List[Dict[str, Any]], objetivo: int) -> List[Dict[str, An
     return cola
  
  
-def agrupar_bloques(registros: List[Dict[str, Any]], config: ChunkConfig) -> List[List[Dict[str, Any]]]:
+def agrupar_bloques(registros: List[Dict[str, Any]], config: ChunkConfig, secciones_fuera = list()) -> List[List[Dict[str, Any]]]:
     """
     Agrupa los registros en grupos de como mucho 'config.maximo' tokens.
  
@@ -166,6 +166,9 @@ def agrupar_bloques(registros: List[Dict[str, Any]], config: ChunkConfig) -> Lis
  
     for reg in registros:
         if reg["tipo"] in config.tipos_fuera:
+            continue
+
+        if reg["ruta"] and reg["ruta"][0] in secciones_fuera:
             continue
  
         n = reg["n_tokens"]
@@ -339,7 +342,7 @@ def procesar_archivo(ruta: Path, destino_dir: Path, config: ChunkConfig,
         logger.warning("%s: sin bloques; se salta", ruta.stem)
         return None
  
-    grupos = agrupar_bloques(registros, config)
+    grupos = agrupar_bloques(registros, config, metadata.get("secciones_fuera", []))
     fragmentos = [construir_fragmento(g, metadata, tokenizer) for g in grupos]
     escribir_fragmentos(fragmentos, destino_dir / f"{ruta.stem}.jsonl")
  

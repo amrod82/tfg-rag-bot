@@ -160,12 +160,22 @@ def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> N
         inicio, fin = config.get("paginas_incluidas", [1, None])
         fin = fin or len(doc)
         orden = 0  # Posición del registro en todo el documento, no en la página.
+        saltadas = 0 # Páginas excluidas saltadas
         ruta_actual: Dict[int, str] = {}
 
+        # Obtenemos las paginas excluidas
+        excluidas = config.get("paginas_excluidas", [])
+
         for pagina in doc.pages(inicio - 1, fin):
+            # Obtenemos el número de la página impreso en el pdf para comprobar si debemos excluir
+            # la página
+            n_pagina_impresa = pagina.number + 1 + config.get("desfase_pagina_impresa", 0)
+            if any(a <= n_pagina_impresa <= b for a, b in excluidas):
+                saltadas += 1
+                continue
+
             # Extraer todos los bloques de la página en una lista.
             bloques = list(extraer_bloques(pagina, layout_config))
-
 
             # Zonas ocupadas por tablas. Su contenido sale como números sueltos.
             zonas = [list(t.bbox) for t in pagina.find_tables().tables]
@@ -217,7 +227,7 @@ def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> N
                 f.write(json.dumps(registro, ensure_ascii=False) + "\n")
                 orden += 1
  
-    logger.info("%s: %d bloques en %s", ruta.name, orden, destino)
+    logger.info("%s: %d bloques en %s. %d páginas excluidas saltadas.", ruta.name, orden, destino, saltadas)
 
 
 def actualizar_ruta(ruta_actual: Dict[int, str], registro: Dict[str, Any]) -> List[str]:

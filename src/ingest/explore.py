@@ -110,13 +110,11 @@ def analizar_documento(doc: pymupdf.Document, config: LayoutConfig, inicio: int,
 
                 # detectar version del documento. Si no detecta ninguna asumir version 1.0.0
                 if pagina.number == 0:
-                    print(f"linea: {ln['texto']}")
                     m = re.search(r"version\s?(?P<w1>\d+).(?P<w2>\d+).(?P<w3>\d+)", ln["texto"], re.IGNORECASE)
 
                     if m:
                         for i in m.groups():
                             version_detected += i + "."
-                            print(f"version detectada: {version_detected}")
                         version = version_detected[:-1]
             
             x0, y0, _, y1 = ln["bbox"]
