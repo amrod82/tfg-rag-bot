@@ -21,6 +21,8 @@ rag = [
     "sentence-transformers==6.3.0",
     "datasets==5.2.0",
     "accelerate==1.15.0",
+    "qdrant-client==1.20.0",
+    "python-dotenv==1.2.4",
 ]
 
 [project.scripts]
@@ -32,7 +34,7 @@ tow-chunk   = "ingest.chunk:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["ingest*"]
+include = ["ingest*", "embeddings*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

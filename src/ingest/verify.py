@@ -25,7 +25,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import pymupdf
 
-from ingest.config import cargar_config, ruta_raiz
+from ingest.config import cargar_config, ruta_raiz, pagina_excluida
 from ingest.utils import configurar_logging
 
 configurar_logging()
@@ -124,7 +124,7 @@ def en_orden(palabras_pagina: List[str], contador: Counter) -> List[str]:
     return resultado
 
 
-def palabras_descartadas(pagina: pymupdf.Page) -> Tuple[List[str], List[str]]:
+def palabras_descartadas(pagina: pymupdf.Page, banda_pie: Optional[float] = None) -> Tuple[List[str], List[str]]:
     """
     Palabras que el extractor descarta a propósito: (ocultas, giradas).
 
@@ -147,7 +147,7 @@ def palabras_descartadas(pagina: pymupdf.Page) -> Tuple[List[str], List[str]]:
             continue
         for linea in bloque.get("lines", []):
             texto = "".join(s["text"] for s in linea["spans"])
-            if i < fondo:
+            if i < fondo or (banda_pie is not None and linea["bbox"][1] >= banda_pie):
                 ocultas.extend(palabras(texto))
             elif abs(linea["dir"][0] - 1) > 0.01:
                 giradas.extend(palabras(texto))
@@ -225,9 +225,13 @@ def verificar_pdf(ruta: Path, ruta_jsonl: Path) -> Dict[str, Any]:
 
         for pagina in doc.pages(inicio - 1, fin):
             numero = pagina.number + 1
+
+            if pagina_excluida(numero, config):
+                continue
+        
             referencia = [p for palabra in pagina.get_text("words") for p in palabras(palabra[4])]
             extraidas = [p for reg in registros.get(numero, []) for p in palabras(reg["texto"])]
-            ocultas, giradas = palabras_descartadas(pagina)
+            ocultas, giradas = palabras_descartadas(pagina, config.get("banda_pie_pt"))
 
             resultado = comparar_pagina(referencia, extraidas, ocultas, giradas)
             resultado["pagina"] = numero
@@ -238,7 +242,7 @@ def verificar_pdf(ruta: Path, ruta_jsonl: Path) -> Dict[str, Any]:
             paginas.append(resultado)
 
         for nivel, titulo, numero in doc.get_toc():
-            if not inicio <= numero <= fin:
+            if not inicio <= numero <= fin or pagina_excluida(numero, config):
                 continue
             estado, reg = comprobar_marcador(titulo, registros.get(numero, []))
             marcadores.append({

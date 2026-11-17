@@ -209,7 +209,7 @@ def escribir_yaml(ruta: Path, datos: Dict[str, Any], destino: Path) -> None:
     """Guarda la configuración de un PDF con su huella, para no regenerarla si no cambia."""
     cabecera = (
         f"# Generado por explore.py el {datetime.now():%d/%m/%Y %H:%M} a partir de {ruta.name}.\n"
-        f"# No lo edites: las correcciones van en {destino.stem}.override.yaml\n"
+                f"# No lo edites: las correcciones van en override/{destino.stem}.override.yaml\n"
     )
     contenido = {"pdf": ruta.name, "sha256": calcular_sha256(ruta), **datos}
     destino.parent.mkdir(parents=True, exist_ok=True)

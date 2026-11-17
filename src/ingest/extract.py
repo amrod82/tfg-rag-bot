@@ -20,6 +20,9 @@ import pymupdf
 configurar_logging()
 logger = logging.getLogger(__name__)
 
+# Relleno de las listas de opciones: "\x08" seguido de glifos sin traducir (U+FFFD).
+RELLENO = re.compile(r"\s*\x08[\ufffd\s]*")
+
  
 def nivel_linea(linea: Dict[str, Any], niveles: Dict[float, int]) -> Optional[int]:
     """
@@ -175,7 +178,7 @@ def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> N
                 continue
 
             # Extraer todos los bloques de la página en una lista.
-            bloques = list(extraer_bloques(pagina, layout_config))
+            bloques = list(extraer_bloques(pagina, layout_config, config.get("banda_pie_pt")))
 
             # Zonas ocupadas por tablas. Su contenido sale como números sueltos.
             zonas = [list(t.bbox) for t in pagina.find_tables().tables]
@@ -242,6 +245,17 @@ def actualizar_ruta(ruta_actual: Dict[int, str], registro: Dict[str, Any]) -> Li
     return [ruta_actual[n] for n in sorted(ruta_actual)]
 
 
+def normalizar_espacios(texto: str) -> str:
+    """
+    Quita los caracteres de control y deja un solo espacio donde hay varios.
+
+    La maqueta de GW separa una opción de su coste con "\\x08" y cientos de
+    espacios ("- Flails\\x08      +1 point per model"). Los saltos de línea se conservan.
+    """
+    texto = re.sub(r"[\x00-\x08\x0b-\x1f]", " ", texto)   # caracteres de control, salvo \t y \n
+    return re.sub(r"[^\S\n]+", " ", texto).strip()          # varios espacios (también unicode) → uno
+
+
 def limpiar_texto(texto: str) -> str:
     """
     Deja el texto de un párrafo en líneas lógicas en lugar de líneas de maqueta.
@@ -278,7 +292,7 @@ def limpiar_texto(texto: str) -> str:
     return "\n".join(lineas)
     
  
-def extraer_bloques(pagina: pymupdf.Page, layout_config: LayoutConfig) -> Iterator[Dict[str, Any]]:
+def extraer_bloques(pagina: pymupdf.Page, layout_config: LayoutConfig, banda_pie: Optional[float] = None) -> Iterator[Dict[str, Any]]:
     """
     Extrae los bloques de texto visibles de una página, con sus líneas y formato.
  
@@ -293,6 +307,8 @@ def extraer_bloques(pagina: pymupdf.Page, layout_config: LayoutConfig) -> Iterat
         Iterator[Dict[str, Any]]: Bloque con "bbox" y "lineas"; cada línea lleva
             "texto", "tamano", "negrita", "cursiva", "fuente", "bbox" y "celdas".
     """
+  
+    
     # Estructura de get_text("dict"): bloques -> líneas -> spans 
     # trozos de texto con la misma fuente y tamaño.
     bloques = pagina.get_text("dict")["blocks"]
@@ -320,6 +336,12 @@ def extraer_bloques(pagina: pymupdf.Page, layout_config: LayoutConfig) -> Iterat
                 # Se descarta el texto girado que hace referencia a los
                 # rótulos verticales de las tablas.
                 if abs(linea["dir"][0] - 1) > 0.01: continue
+
+                # Pie de página: copyright y número de página.
+                if banda_pie is not None and linea["bbox"][1] >= banda_pie: continue
+
+                for s in linea["spans"]:
+                    s["text"] = RELLENO.sub(" | ", s["text"]).replace("\t", " ")
  
                 # El formato de la línea lo decide su span mayor, buscado solo
                 # entre los que tienen texto.
@@ -331,7 +353,7 @@ def extraer_bloques(pagina: pymupdf.Page, layout_config: LayoutConfig) -> Iterat
                     # El texto se une con TODOS los spans, en los títulos en
                     # versalitas los espacios son spans propios y, si se filtran,
                     # sale "MODELPROFILES".
-                    "texto": "".join(s["text"] for s in linea["spans"]).strip(),  # todos, con espacios
+                    "texto": normalizar_espacios("".join(s["text"] for s in linea["spans"])),  # todos, con espacios
 
                     # Redondeo a 0,5 pt para que 17,3 y 17,5 sean el mismo tamaño.
                     "tamano": round(mayor["size"] * 2) / 2,
@@ -439,7 +461,7 @@ def partir_en_celdas(linea: Dict[str, Any], hueco: float = 4.0) -> List[Dict[str
         if not con_texto: continue
 
         celdas.append({
-            "texto": "".join(s["text"] for s in grupo).strip(),
+            "texto": normalizar_espacios("".join(s["text"] for s in grupo)),
             # x del primer y del último span con texto; y de la línea entera.
             "bbox": (con_texto[0]["bbox"][0], linea["bbox"][1], con_texto[-1]["bbox"][2], linea["bbox"][3]),
         })

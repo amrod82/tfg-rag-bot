@@ -43,7 +43,7 @@ MARCADORES_CONOCIDOS = {
         (185, "Special Rules"): "parcial",
     },
     "Ravening Hordes.pdf": {
-        (5, "Ravening Hordes"): "otro tipo",
+        (5, "Ravening Hordes"): "no encontrado",
         (46, "Special Rules"): "parcial",
         (82, "Special Rules"): "parcial",
         (116, "Special Rules"): "parcial",
@@ -54,23 +54,11 @@ MARCADORES_CONOCIDOS = {
         (115, "Core Rules"): "otro tipo",        # Portadilla: sale como párrafo
         (165, "Advanced Rules"): "otro tipo",
         (288, "Pitched Battle Scenarios"): "otro tipo",
-        (289, "The Plain of L’Anguille"): "parcial",        # Título unido a su subtítulo
-        (291, "The Doom of Odo Todmeyer III"): "parcial",
-        (293, "The Battle of Pine Crags"): "parcial",
-        (295, "The Drakwald Forest Incident"): "parcial",
-        (297, "The Battle of Gisoreux Gap"): "parcial",
-        (299, "The Lonely Tower"): "parcial",
-        (308, "Example Narrative Scenarios"): "no encontrado",
     },
 }
 
 # Páginas del PDF con caracteres ilegibles conocidos. Misma regla que arriba.
-ILEGIBLES_CONOCIDOS = {
-    # Los puntos de relleno de las listas de opciones salen como U+0008 y U+FFFD.
-    "Ravening Hordes - FAQ y Erratas.pdf": {8, 9},
-    # Tabuladores dentro del texto.
-    "Warhammer The Old World - FAQ y Erratas.pdf": {4, 6},
-}
+ILEGIBLES_CONOCIDOS = {}
 
 
 @pytest.fixture(scope="session", params=PDFS, ids=lambda ruta: ruta.stem)

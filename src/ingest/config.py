@@ -19,10 +19,19 @@ class LayoutConfig:
 def ruta_config(pdf, carpeta="config/ingest"):
     return ruta_raiz() / carpeta / f"{Path(pdf).stem}.yaml"
 
+def ruta_override(pdf, carpeta="config/ingest/override"):
+    return ruta_raiz() / carpeta / f"{Path(pdf).stem}.override.yaml"
+
 
 def ruta_raiz():
     """Devuelve la ruta raíz del proyecto."""
     return Path(__file__).resolve().parents[2]
+
+
+def pagina_excluida(numero_pdf, config):
+    """True si la página (numerada desde 1 en el PDF) cae en paginas_excluidas, que va en páginas impresas."""
+    impresa = numero_pdf + config.get("desfase_pagina_impresa", 0)
+    return any(a <= impresa <= b for a, b in config.get("paginas_excluidas", []))
 
 
 def fusionar(base, cambios):
@@ -41,17 +50,17 @@ def fusionar(base, cambios):
 def cargar_config(pdf, carpeta="config/ingest"):
     """Devuelve la configuración de un PDF. Falla si aún no se ha explorado."""
     base_ruta = ruta_config(pdf, carpeta)
+    override_ruta = ruta_override(pdf)
 
     if not base_ruta.exists():
         raise FileNotFoundError(f"Falta {base_ruta}: ejecuta antes python -m ingest.explore")
 
     config = yaml.safe_load(base_ruta.read_text(encoding="utf-8")) or {}
     
-    override = base_ruta.with_name(base_ruta.stem + ".override.yaml")
-
-    if override.exists():
-        config = fusionar(config, yaml.safe_load(override.read_text(encoding="utf-8")) or {})
-        config["override"] = str(override)
+    if override_ruta.exists():
+        override = yaml.safe_load(override_ruta.read_text(encoding="utf-8")) or {}
+        config = fusionar(config, override)
+        config["override"] = str(override_ruta)
 
     return config
 

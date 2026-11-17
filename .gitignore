@@ -11,6 +11,10 @@ __pycache__/
 # Secretos (QDRANT_API_KEY del compose)
 .env
 
+# YAML generados por explore.py (se regeneran); los override sí se versionan
+config/ingest/*.yaml
+!config/ingest/override/
+
 # Editores
 .vscode/
 .idea/
