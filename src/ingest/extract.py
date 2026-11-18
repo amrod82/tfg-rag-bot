@@ -22,6 +22,8 @@ logger = logging.getLogger(__name__)
 
 # Relleno de las listas de opciones: "\x08" seguido de glifos sin traducir (U+FFFD).
 RELLENO = re.compile(r"\s*\x08[\ufffd\s]*")
+# Puntos guía entre una opción y su coste ("Great weapon........+4 points").
+PUNTOS = re.compile(r"\s*\.{4,}\s*")
 
  
 def nivel_linea(linea: Dict[str, Any], niveles: Dict[float, int]) -> Optional[int]:
@@ -342,6 +344,7 @@ def extraer_bloques(pagina: pymupdf.Page, layout_config: LayoutConfig, banda_pie
 
                 for s in linea["spans"]:
                     s["text"] = RELLENO.sub(" | ", s["text"]).replace("\t", " ")
+                    s["text"] = PUNTOS.sub(" – ", s["text"])
  
                 # El formato de la línea lo decide su span mayor, buscado solo
                 # entre los que tienen texto.

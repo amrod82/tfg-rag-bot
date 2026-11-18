@@ -1,0 +1,15 @@
+# Configuración del RAG. Cambiar de modelo es cambiar este fichero y reindexar.
+
+embeddings:
+  modelo: BAAI/bge-m3
+  dimension: 1024          # debe coincidir con la salida del modelo
+  dispositivo: cuda
+  dtype: float32
+  attn_implementation: sdpa
+  batch_size: 32
+  normalizar: true
+
+qdrant:
+  url: http://127.0.0.1:6333   # QDRANT_URL en el entorno tiene prioridad
+  coleccion: tow-rag-bot
+  distancia: cosine            # cosine, dot, euclid o manhattan
