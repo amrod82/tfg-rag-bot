@@ -1,7 +1,6 @@
 import os
 from functools import cache
 from typing import Any, List, Dict
-import array
 
 from dotenv import load_dotenv
 from qdrant_client import QdrantClient, models
@@ -15,17 +14,18 @@ CAMPOS = {
     "documento": models.PayloadSchemaType.KEYWORD,
     "version": models.PayloadSchemaType.KEYWORD,
     "tipo": models.PayloadSchemaType.KEYWORD,
+    "tipo_documento": models.PayloadSchemaType.KEYWORD,
+    "seccion": models.PayloadSchemaType.KEYWORD,
+    "seccion_txt": models.PayloadSchemaType.KEYWORD,
+    "modelo_embeddings": models.PayloadSchemaType.KEYWORD,
     "pagina_inicio": models.PayloadSchemaType.INTEGER,
     "pagina_fin": models.PayloadSchemaType.INTEGER,
     "orden_inicio": models.PayloadSchemaType.INTEGER,
     "orden_fin": models.PayloadSchemaType.INTEGER,
     "n_tokens": models.PayloadSchemaType.INTEGER,
-    "seccion": models.PayloadSchemaType.TEXT,
-    "seccion_txt": models.PayloadSchemaType.TEXT,
-    "tiene_tabla": models.PayloadSchemaType.TEXT,
+    "tiene_tabla": models.PayloadSchemaType.BOOL,
     "texto": models.PayloadSchemaType.TEXT,
-    "fecha": models.PayloadSchemaType.TEXT,
-    "modelo_embeddings": models.PayloadSchemaType.TEXT,
+    "fecha": models.PayloadSchemaType.DATETIME,
 }
 
 
@@ -68,12 +68,12 @@ def _asegurar_coleccion(qdrant: QdrantClient) -> None:
 
 
 def crear_puntos(lista_embeddings: List[Dict[str, Any]]) -> List[models.PointStruct]:
-    excluir = {"id", "vector"}
+    excluir = {"id", "vector", "texto_embed"}
 
     return [
         models.PointStruct(
             id=emb["id"],
-            vector=emb["vector"],
+            vector=emb["vector"].astype("float32").tolist(),
             payload={k: v for k, v in emb.items() if k not in excluir},
         )
         for emb in lista_embeddings
@@ -83,4 +83,20 @@ def subir_puntos(lista_embeddings: List[Dict[str, Any]], qdrant: QdrantClient) -
     config = cargar_config_rag()
     nombre = config.qdrant.coleccion
 
-    qdrant.upsert(collection_name=nombre, points=crear_puntos(lista_embeddings))
+    documentos = {embedding["documento"] for embedding in lista_embeddings}
+    for documento in documentos:
+        qdrant.delete(
+            collection_name=nombre,
+            points_selector=
+                models.FilterSelector(filter=models.Filter(must=[
+                models.FieldCondition(key="documento", match=models.MatchValue(value=documento)),
+            ])),
+            wait=True,
+        )
+
+    qdrant.upload_points(
+        nombre, 
+        points=crear_puntos(lista_embeddings), 
+        batch_size=64, 
+        wait=True
+    )

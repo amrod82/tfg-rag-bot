@@ -31,6 +31,7 @@ tow-explore = "ingest.explore:main"
 tow-extract = "ingest.extract:main"
 tow-verify  = "ingest.verify:main"
 tow-chunk   = "ingest.chunk:main"
+tow-clean   = "ingest.limpiar:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

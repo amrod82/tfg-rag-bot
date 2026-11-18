@@ -11,81 +11,90 @@ from ingest.config import ruta_raiz
 from ingest.utils import configurar_logging, id_fragmento
 
 from embeddings.qdrant import obtener_cliente, subir_puntos
+from embeddings.config import cargar_config_rag
 
  
 configurar_logging()
 logger = logging.getLogger(__name__)
 
+CAMPOS_PAYLOAD = ("documento", "version", "tipo_documento", "tipo", "tiene_tabla",
+                "seccion", "seccion_txt", "pagina_inicio", "pagina_fin",
+                "orden_inicio", "orden_fin", "n_tokens", "texto")
 
-def crear_embeddings(ruta: Path, lista_embeddings: List[Dict[str, Any]], embedding_model: SentenceTransformer) -> List[Dict[str, Any]]:
-    with ruta.open(encoding="utf-8") as f:
-        
+
+def crear_embeddings(
+        ruta: Path, 
+        lista_embeddings: List[Dict[str, Any]], 
+        embedding_model: SentenceTransformer, 
+        fecha: str) -> List[Dict[str, Any]]:
+    
+    config = cargar_config_rag().embeddings
+    
+    with ruta.open(encoding="utf-8") as f:        
         fragmentos = [json.loads(linea) for linea in f if linea.strip()]
 
-        for f in fragmentos:
-            lista_embeddings.append(
-                {
-                    "id": f["id"],
-                    "vector": embedding_model.encode(f["texto_embed"],
-                        batch_size=32, normalize_embeddings=True, show_progress_bar=False),
-                    "documento": f["documento"],
-                    "version": f["version"],
-                    "n_tokens": f["n_tokens"],
-                    "seccion": f["seccion"],
-                    "seccion_txt": f["seccion_txt"],
-                    "pagina_inicio": f["pagina_inicio"],
-                    "pagina_fin": f["pagina_fin"],
-                    "tiene_tabla": f["tiene_tabla"],
-                    "orden_inicio": f["orden_inicio"],
-                    "orden_fin": f["orden_fin"],
-                    "tipo": f["tipo"],
-                    "texto": f["texto"],
-                    "fecha": (datetime.now().isoformat(timespec="seconds")),
-                    "modelo_embeddings": "BAAI/bge-m3"
-                }
-            )
+        textos = [frag["texto_embed"] for frag in fragmentos]
+        vectores = embedding_model.encode(
+            textos,
+            batch_size=config.batch_size, 
+            normalize_embeddings=config.normalizar, 
+            show_progress_bar=False,
+            device=config.dispositivo
+        )
+
+        for fragmento, vector in zip(fragmentos, vectores):
+            
+            punto = {k: fragmento[k] for k in CAMPOS_PAYLOAD}
+            punto["id"] = fragmento["id"]
+            punto["vector"] = vector
+            punto["fecha"] = fecha
+            punto["modelo_embeddings"] = config.modelo
+
+            lista_embeddings.append(punto)
 
     return lista_embeddings
 
-
-def embedding_a_punto(fragmento: Dict[str, Any]) -> models.PointStruct:
-    # id y embedding no van en el payload porque ya son el id y el vector.
-    # texto_embed tampoco porque es seccion_txt + texto, y ambos ya están.
-    FUERA_DEL_PAYLOAD = {"id", "vector", "texto_embed"}
-
-    return models.PointStruct(
-        id = fragmento["id"],
-        vector = fragmento["vector"].astype("float32").tolist(),   # numpy → lista de floats
-        payload={k: v for k, v in fragmento.items() if k not in FUERA_DEL_PAYLOAD},
-    )
-
         
 def main() -> None:
+    config = cargar_config_rag()
+
     embedding_model = SentenceTransformer(
-        "BAAI/bge-m3", 
-        device="cuda",
-        model_kwargs={"torch_dtype": torch.float32, "attn_implementation": "sdpa"}
+        config.embeddings.modelo, 
+        device=config.embeddings.dispositivo,
+        model_kwargs={
+            "torch_dtype": getattr(torch, config.embeddings.dtype), 
+            "attn_implementation": config.embeddings.attn_implementation
+            }
     )
+
     origen = ruta_raiz() / "data/fragmentos"
     rutas = sorted(origen.glob("*.jsonl"))
 
-    lista_embeddings = list()
+    lista_embeddings = list()    
+    now = (datetime.now().isoformat(timespec="seconds"))    
 
     for ruta in rutas:
-        lista_embeddings = crear_embeddings(ruta, lista_embeddings, embedding_model)
+        lista_embeddings = crear_embeddings(ruta, lista_embeddings, embedding_model, now)
 
     qdrant = obtener_cliente()
 
     subir_puntos(lista_embeddings, qdrant)
 
-    pregunta = "As mentioned previously, all models have a troop type. These, along with the type of formation units of such models adopt, determine how they function throughout the rules"
+    total = qdrant.count(config.qdrant.coleccion, exact=True).count
+    esperados = len({e["id"] for e in lista_embeddings})
+    if total != esperados:
+        logger.warning(f"AVISO: Qdrant tiene {total} puntos y se esperaban {esperados}")
+    else:
+        logger.info("Qdrant está correctamente indexado")
+
+    pregunta = "¿Una unidad que carga puede pivotar?"
     vector = embedding_model.encode(pregunta, normalize_embeddings=True).tolist()
 
     res = qdrant.query_points(collection_name="tow-rag-bot", query=vector,
                             limit=5, with_payload=True)
     for p in res.points:
         print(f"{p.score:.3f}  p.{p.payload['pagina_inicio']}  "
-            f"{p.payload['seccion_txt']}  | {p.payload['texto'][:80]}")
+            f"{p.payload['seccion_txt']}  | {p.payload['texto']}")
 
 
 if __name__ == "__main__":
