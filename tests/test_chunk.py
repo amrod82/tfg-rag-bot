@@ -6,8 +6,8 @@ import pytest
 
 import ingest.chunk as chunk
 from ingest.chunk import (
-    ChunkConfig, agrupar_bloques, cerrar, cola_solape, construir_fragmento,
-    contar_tokens, leer_bloques, procesar_archivo,
+    ChunkConfig, agrupar_bloques, agrupar_entradas, cerrar, cola_solape, construir_fragmento,
+    contar_tokens, es_inicio_entrada, leer_bloques, procesar_archivo, quitar_textos,
 )
 
 
@@ -39,6 +39,15 @@ def reg(orden, tipo="parrafo", n=1, ruta=("A",), nivel=None, pagina=1):
 def ordenes(grupos):
     """Grupos como listas de (orden, es_solape), para comparar a ojo."""
     return [[(r["orden"], bool(r.get("solape"))) for r in g] for g in grupos]
+
+
+def treg(orden, texto, tipo="parrafo", ruta=("FAQ",), nivel=None):
+    """Registro con un texto dado; un token por palabra, como TokenizadorFalso."""
+    return {**reg(orden, tipo, ruta=ruta, nivel=nivel), "texto": texto, "n_tokens": len(texto.split())}
+
+
+def orden_grupos(grupos):
+    return [[r["orden"] for r in g] for g in grupos]
 
 
 # --- Lectura y recuento -----------------------------------------------------
@@ -168,6 +177,111 @@ def test_propiedades_con_registros_aleatorios():
     assert contenido <= agrupado
 
 
+# --- agrupar_entradas (FAQ) ------------------------------------------------------
+
+CFG_FAQ = ChunkConfig(maximo=40, solape=3, nivel_corte=1)
+
+
+@pytest.mark.parametrize("texto", [
+    "Q: Can a missile weapon be used in combat? A: No.",
+    "*Fire & Flee: Change the first paragraph of the rule as follows: ‘If the majority…’",
+    "Swiftstride: Change the rule as follows: ‘A unit which consists entirely…’",
+    "*Unstable: Add the following to the end of the first paragraph: ‘These…’",
+    "Miners: Reduce the cost of blasting charges to ‘+1 point per model’.",
+    "Badlands Ogre Bulls*: Under ‘Options’, change the cost of upgrading one model.",
+])
+def test_es_inicio_entrada(texto):
+    assert es_inicio_entrada(treg(1, texto))
+
+
+@pytest.mark.parametrize("texto", [
+    "A: Yes. Whilst unit champions are not characters, they function like characters.",
+    "Note that when a unit wheels, those at its rear do not really follow a long curve.",
+    "• Cannot move (except to flee). • Cannot shoot or cast spells.",
+    "‘Massed Infantry: See Regular Infantry entry, above.’",
+    "Designers’ Note: Errata marked with an asterisk (*) have been corrected.",
+    "Special Rules: Close Order, Horde, Mark of Chaos Undivided, Shieldwall, Warband",
+])
+def test_no_es_inicio_entrada(texto):
+    assert not es_inicio_entrada(treg(1, texto))
+
+
+def test_tabla_abre_entrada_si_empieza_por_una_correccion():
+    texto = "Pages 212 & 214\n*Flail: Change the weapon profile as follows:\n | R | S | AP"
+    assert es_inicio_entrada(treg(1, texto, tipo="tabla"))
+
+
+@pytest.mark.parametrize("texto", [
+    "Q: x A: y",                                           # las preguntas no van en tablas
+    "Troop Type: | Regular infantry\nBase Size: | 30 x 30 mm",
+    "Options:\nThe entire unit may take one of the following:",
+])
+def test_tabla_normal_no_abre_entrada(texto):
+    assert not es_inicio_entrada(treg(1, texto, tipo="tabla"))
+
+
+def test_una_entrada_por_pregunta_y_las_notas_con_la_suya():
+    rs = [treg(0, "Frequently Asked Questions", "encabezado", nivel=2),
+          treg(1, "Q: Uno? A: Sí."), treg(2, "Q: Dos? A: No."),
+          treg(3, "Note that this also applies to dos."),
+          treg(4, "Magic", "encabezado", ruta=("FAQ", "Magic"), nivel=3),
+          treg(5, "Q: Tres? A: No.", ruta=("FAQ", "Magic"))]
+
+    assert orden_grupos(agrupar_entradas(rs, CFG_FAQ)) == [[1], [2, 3], [5]]
+
+
+def test_pregunta_partida_en_dos_parrafos_va_junta():
+    rs = [treg(1, "Q: Impact Hits cannot be directed against a character?"),
+          treg(2, "A: Yes. Whilst unit champions are not characters…")]
+
+    assert orden_grupos(agrupar_entradas(rs, CFG_FAQ)) == [[1, 2]]
+
+
+def test_correccion_con_vinetas_y_texto_citado():
+    rs = [treg(0, "Page 178", "encabezado", ruta=("Errata", "Page 178"), nivel=3),
+          treg(1, "*Stupidity: Change the first paragraph as follows:", ruta=("Errata", "Page 178")),
+          treg(2, "• Cannot move (except to flee).", ruta=("Errata", "Page 178")),
+          treg(3, "Swiftstride: Change the rule as follows: ‘A unit…’", ruta=("Errata", "Page 178"))]
+
+    assert orden_grupos(agrupar_entradas(rs, CFG_FAQ)) == [[1, 2], [3]]
+
+
+def test_un_encabezado_abre_bloque_aunque_no_haya_pregunta():
+    # Página que actualiza el perfil de una unidad: texto, tablas y reglas especiales.
+    ruta = ("Chaos Marauders",)
+    rs = [treg(0, "Chaos Marauders", "encabezado", ruta=ruta, nivel=1),
+          treg(1, "This page updates the profile for Chaos Marauders.", ruta=ruta),
+          treg(2, "| M | WS | BS", "tabla", ruta=ruta),
+          treg(3, "Special Rules: Close Order, Horde", ruta=ruta),
+          treg(4, "Marauder Horsemen", "encabezado", ruta=("Marauder Horsemen",), nivel=1),
+          treg(5, "This page updates the profile for Marauder Horsemen.", ruta=("Marauder Horsemen",))]
+
+    assert orden_grupos(agrupar_entradas(rs, CFG_FAQ)) == [[1, 2, 3], [5]]
+
+
+def test_entrada_mayor_que_el_maximo_se_parte():
+    rs = [treg(1, "Q: " + "larga " * 30 + "A: No."), treg(2, "Note " * 30)]
+
+    grupos = agrupar_entradas(rs, CFG_FAQ)
+
+    assert orden_grupos(grupos) == [[1], [2]]
+    assert all(sum(r["n_tokens"] for r in g) <= CFG_FAQ.maximo for g in grupos)
+
+
+def test_entradas_sin_citas_ni_secciones_fuera():
+    rs = [treg(1, "Q: Uno? A: Sí."), treg(2, "“Una cita”", "cita"),
+          treg(3, "Q: Fuera? A: No.", ruta=("Fuera",))]
+
+    assert orden_grupos(agrupar_entradas(rs, CFG_FAQ, ["Fuera"])) == [[1]]
+
+
+def test_quitar_textos_por_prefijo():
+    rs = [treg(1, "This document collects amendments…"), treg(2, "Q: Uno? A: Sí.")]
+
+    assert orden_grupos([quitar_textos(rs, ["This document collects"])]) == [[2]]
+    assert quitar_textos(rs, []) is rs
+
+
 # --- construir_fragmento -----------------------------------------------------
 
 def test_fragmento_seccion_es_prefijo_comun_y_lleva_metadatos():
@@ -188,6 +302,12 @@ def test_fragmento_de_una_sola_regla_conserva_la_ruta_completa():
 def test_fragmento_sin_seccion_no_empieza_con_salto():
     f = construir_fragmento([reg(1, n=2, ruta=[])], {"version": "1.0"}, TOK)
     assert f["texto_embed"] == f["texto"]
+
+
+def test_fragmento_lleva_el_tipo_de_documento_de_la_configuracion():
+    grupo = [reg(1, n=2)]
+    assert construir_fragmento(grupo, {"version": "1.0", "tipo_documento": "faq"}, TOK)["tipo_documento"] == "faq"
+    assert construir_fragmento(grupo, {"version": "1.0"}, TOK)["tipo_documento"] is None
 
 
 def test_tipo_tabla_solo_si_es_una_tabla_sola():
@@ -219,6 +339,29 @@ def test_procesar_archivo_escribe_jsonl(tmp_path, monkeypatch):
     lineas = (tmp_path / "fragmentos" / "doc.jsonl").read_text(encoding="utf-8").splitlines()
     assert resumen["fragmentos"] == len(lineas) == 1
     assert json.loads(lineas[0])["version"] == "1.0"
+
+
+def test_procesar_archivo_por_entrada(tmp_path, monkeypatch):
+    config = {"version": "1.5.3", "tipo_documento": "faq", "fragmentacion": "entrada",
+              "textos_fuera": ["This document collects"]}
+    monkeypatch.setattr(chunk, "cargar_config", lambda ruta: config)
+    origen = tmp_path / "doc.jsonl"
+    _escribir_bloques(origen, [treg(0, "This document collects amendments to the rules."),
+                               treg(1, "Q: Uno? A: Sí."), treg(2, "Q: Dos? A: No.")])
+
+    procesar_archivo(origen, tmp_path / "fragmentos", CFG, TOK)
+
+    lineas = (tmp_path / "fragmentos" / "doc.jsonl").read_text(encoding="utf-8").splitlines()
+    fragmentos = [json.loads(linea) for linea in lineas]
+    assert [f["texto"] for f in fragmentos] == ["Q: Uno? A: Sí.", "Q: Dos? A: No."]
+    assert {f["tipo_documento"] for f in fragmentos} == {"faq"}
+
+
+def test_procesar_archivo_fragmentacion_desconocida_se_salta(tmp_path, monkeypatch):
+    monkeypatch.setattr(chunk, "cargar_config", lambda ruta: {"version": "1.0", "fragmentacion": "otra"})
+    origen = tmp_path / "doc.jsonl"
+    _escribir_bloques(origen, [reg(1, n=3)])
+    assert procesar_archivo(origen, tmp_path / "fragmentos", CFG, TOK) is None
 
 
 def test_procesar_archivo_sin_version_se_salta(tmp_path, monkeypatch):

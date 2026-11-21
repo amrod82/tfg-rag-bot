@@ -26,6 +26,10 @@ def configurar_logging() -> None:
         format="%(asctime)s [%(levelname)s] %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S"
     )
+    # Los clientes HTTP de Qdrant (httpx) y de Hugging Face (httpx2) registran
+    # cada petición en INFO.
+    for nombre in ("httpx", "httpx2"):
+        logging.getLogger(nombre).setLevel(logging.WARNING)
 
 
 # --- Texto y formato de los spans -----------------------------------------
