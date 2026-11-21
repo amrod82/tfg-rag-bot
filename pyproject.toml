@@ -23,6 +23,7 @@ rag = [
     "accelerate==1.15.0",
     "qdrant-client==1.20.0",
     "python-dotenv==1.2.4",
+    "ollama==0.6.3",
 ]
 
 [project.scripts]
@@ -32,10 +33,11 @@ tow-extract = "ingest.extract:main"
 tow-verify  = "ingest.verify:main"
 tow-chunk   = "ingest.chunk:main"
 tow-clean   = "ingest.limpiar:main"
+tow-embeddings = "embeddings.embeddings:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["ingest*", "embeddings*"]
+include = ["ingest*", "embeddings*", "eval*", "rag*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

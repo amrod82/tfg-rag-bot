@@ -246,8 +246,12 @@ def procesar_pdf(ruta: Path, directorio_salida: Path, layout_config: LayoutConfi
             config_datos = calcular_config(doc, analisis)
             config_datos["meta"] = meta
             config_datos["paginas_incluidas"] = [inicio, fin]
-            if "desfase_pagina_impresa" in meta:
-                config_datos["desfase_pagina_impresa"] = meta["desfase_pagina_impresa"]
+
+            # Aplicar metadatos adicionales si están presentes en el archivo YAML.
+            # Añadidos tipo_documento y fragmentacion
+            for clave in ("desfase_pagina_impresa", "tipo_documento", "fragmentacion"):
+                if clave in meta:
+                    config_datos[clave] = meta[clave]
                 
             escribir_resumen(ruta, toc, n_paginas, analisis, config_datos, directorio_salida, layout_config.repeticion_min)
         escribir_yaml(ruta, config_datos, destino_yaml)

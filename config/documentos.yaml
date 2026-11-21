@@ -1,3 +1,38 @@
 "Warhammer The Old World - Rulebook.pdf":
+  tipo_documento: reglamento
   paginas: [91, 350]
   desfase_pagina_impresa: -1
+  fragmentacion: secciones
+
+"Forces of Fantasy.pdf":
+  tipo_documento: libro_ejercito
+  fragmentacion: secciones
+  desfase_pagina_impresa: -1
+
+"Ravening Hordes.pdf":
+  tipo_documento: libro_ejercito
+  fragmentacion: secciones
+
+"Warhammer The Old World - FAQ y Erratas.pdf":
+  tipo_documento: faq
+  fragmentacion: entrada
+
+"Forces Of Fantasy - FAQ y Erratas.pdf":
+  tipo_documento: faq
+  fragmentacion: entrada
+
+"Ravening Hordes - FAQ y Erratas.pdf":
+  tipo_documento: faq
+  fragmentacion: entrada
+
+"Ravening Hordes – Tomb Kings - FAQ y Erratas.pdf":
+  tipo_documento: faq
+  fragmentacion: entrada
+
+"Armies Of Grand Cathay - FAQ y Erratas.pdf":
+  tipo_documento: faq
+  fragmentacion: entrada
+
+"Arcane Journal - The War of Settra’s Fury.pdf":
+  tipo_documento: faq
+  fragmentacion: entrada

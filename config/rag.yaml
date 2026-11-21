@@ -13,3 +13,17 @@ qdrant:
   url: http://127.0.0.1:6333   # QDRANT_URL en el entorno tiene prioridad
   coleccion: tow-rag-bot
   distancia: cosine            # cosine, dot, euclid o manhattan
+
+llm:
+  #modelo: llama3.1:8b
+  modelo: llama3.1:8b-instruct-q8_0
+  host: http://127.0.0.1:11435
+  temperatura: 0.1
+  num_ctx: 8192
+  keep_alive: 10m
+  seed: 42
+
+recuperacion:
+  candidatos: 20
+  top_k: 5
+  umbral: null

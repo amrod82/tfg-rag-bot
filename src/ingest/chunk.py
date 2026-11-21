@@ -6,16 +6,32 @@ from collections import Counter
 from dataclasses import dataclass
 from os.path import commonprefix
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
  
 from tokenizers import Tokenizer
  
 from ingest.config import cargar_config, ruta_raiz
 from ingest.utils import configurar_logging, id_fragmento
+
+import re
  
 configurar_logging()
 logger = logging.getLogger(__name__)
- 
+
+TIPOS_DOCUMENTO = ("reglamento", "libro_ejercito", "faq")
+
+# En los FAQ hay dos tipos de entradas: preguntas y correcciones.
+# Las preguntas siempre empiezan por Q:
+INICIO_PREGUNTA = re.compile(r"Q:\s")
+
+# Las correcciones siempre empiezan por '*' seguido por el nombre
+# de la regla que se está modificando y una palabra clave que indica el tipo de modificación. 
+# Por ejemplo: *Pillar of Fire: Change the third, fourth and fifth sentences of
+# the spell’s effect as follows (Warhammer The Old World - FAQ y Erratas.pdf)
+INICIO_CORRECCION = re.compile(
+    r"\*?[^:\n]{1,90}\*?:\s*(Change|Add|Delete|Replace|Remove|Insert|Reduce|Increase|Under)\b"
+)
+
  
 @dataclass(frozen=True)
 class ChunkConfig:
@@ -25,8 +41,62 @@ class ChunkConfig:
     minimo_suelto: int = 100
     tipos_fuera: tuple = ("cita", "capitular")
     modelo_tokens: str = "BAAI/bge-m3"
-    nivel_corte: int = 1
- 
+    nivel_corte: int = 2
+
+def es_inicio_entrada(reg: Dict[str, Any]) -> bool:
+    """True si el registro abre una pregunta o una corrección del FAQ."""
+    if reg["tipo"] == "parrafo":
+        return bool(INICIO_PREGUNTA.match(reg["texto"]) or INICIO_CORRECCION.match(reg["texto"]))
+    if reg["tipo"] == "tabla":   # extract a veces mete la corrección en la tabla
+        return any(INICIO_CORRECCION.match(l) for l in reg["texto"].split("\n")[:2])
+    return False
+
+
+def agrupar_entradas(registros, config, secciones_fuera: Sequence[str] = ()):
+    """
+    Agrupa los registros de un FAQ en entradas: una por pregunta o corrección.
+
+    Por qué: en un FAQ, cada pregunta trata un tema distinto. Si se agrupan por
+    sección, como en agrupar_bloques, un fragmento mezcla ocho o diez preguntas, 
+    y su vector es un promedio que no se parece a ninguna, así que la búsqueda 
+    prefiere el reglamento aunque la respuesta oficial esté en el FAQ. 
+    Con una entrada por fragmento, cada vector representa una sola duda.
+
+    Cómo: un encabezado o un inicio de entrada cierra la entrada en curso; 
+    el resto, es decir, respuesta, notas, viñetas, tablas) se añade a ella.
+    Los encabezados no se incluyen porque ya van en la ruta. Una entrada de más de
+    config.maximo tokens se parte con agrupar_bloques.
+
+    Args:
+        registros (List[Dict[str, Any]]): Registros ordenados, con "n_tokens".
+        config (ChunkConfig): Configuración de fragmentación.
+        secciones_fuera (Sequence[str]): Secciones de primer nivel que se saltan.
+
+    Returns:
+        List[List[Dict[str, Any]]]: Grupos de registros, en orden de lectura.
+    """
+    entradas, actual = [], []
+    for reg in registros:
+        if reg["tipo"] in config.tipos_fuera:
+            continue
+        if reg["ruta"] and reg["ruta"][0] in secciones_fuera:
+            continue
+        if reg["tipo"] == "encabezado" or es_inicio_entrada(reg):
+            if actual:
+                entradas.append(actual)
+            actual = []
+        if reg["tipo"] != "encabezado":      # el encabezado ya va en la ruta
+            actual.append(reg)
+    if actual:
+        entradas.append(actual)
+
+    grupos = []
+    for entrada in entradas:                 # si la entrada es muy grande, hacemos el troceo normal
+        if sum(r["n_tokens"] for r in entrada) > config.maximo:
+            grupos.extend(agrupar_bloques(entrada, config))
+        else:
+            grupos.append(entrada)
+    return grupos
  
 def leer_bloques(ruta: Path) -> List[Dict[str, Any]]:
     """
@@ -265,6 +335,7 @@ def construir_fragmento(grupo: List[Dict[str, Any]], metadata: Dict[str, Any],
         "texto_embed": texto_embed,
         "n_tokens": n_tokens,
         "n_tokens_solape": sum(r["n_tokens"] for r in grupo if r.get("solape")),
+        "tipo_documento": metadata["tipo_documento"],
     }
     fragmento["id"] = id_fragmento(fragmento)
  
@@ -317,7 +388,11 @@ def resumir(fragmentos: List[Dict[str, Any]], config: ChunkConfig) -> Dict[str, 
         })
     return resumen
  
- 
+# Según el tipo de fragmentación que hayamos configurado en documentos.yaml,
+# se llamara a un modo de fragmentación u otro. Para FAQ será agrupar_entradas,
+# mientras que para para reglamentos y libros de ejército será agrupar_bloque
+TIPO_FRAGMENTACION = {"secciones": agrupar_bloques, "entrada": agrupar_entradas}
+
 def procesar_archivo(ruta: Path, destino_dir: Path, config: ChunkConfig,
                      tokenizer: Tokenizer) -> Optional[Dict[str, Any]]:
     """
@@ -336,13 +411,28 @@ def procesar_archivo(ruta: Path, destino_dir: Path, config: ChunkConfig,
     if "version" not in metadata:
         logger.error("%s: falta 'version' en su yaml de config/ingest; se salta", ruta.stem)
         return None
+
+    # si se te no existe la clave "tipo_documento" o no está definida en el yaml, 
+    # el PDF no se fragmenta y se veen el log, 
+    # en vez de salir null y romper el filtro.
+    tipo = metadata.get("tipo_documento")
+    if tipo not in TIPOS_DOCUMENTO:
+        logger.error("%s: tipo_documento '%s' no válido (opciones: %s); se salta",
+                    ruta.stem, tipo, ", ".join(TIPOS_DOCUMENTO))
+        return None
  
     registros = contar_tokens(leer_bloques(ruta), tokenizer)
     if not registros:
         logger.warning("%s: sin bloques; se salta", ruta.stem)
         return None
  
-    grupos = agrupar_bloques(registros, config, metadata.get("secciones_fuera", []))
+    #grupos = agrupar_bloques(registros, config, metadata.get("secciones_fuera", []))
+
+    modo = metadata.get("fragmentacion", "secciones")
+    if modo not in TIPO_FRAGMENTACION:
+        raise ValueError(f"{ruta.stem}: fragmentacion '{modo}' no válida, usa {list(TIPO_FRAGMENTACION)}")
+    grupos = TIPO_FRAGMENTACION[modo](registros, config, metadata.get("secciones_fuera", []))
+
     fragmentos = [construir_fragmento(g, metadata, tokenizer) for g in grupos]
     escribir_fragmentos(fragmentos, destino_dir / f"{ruta.stem}.jsonl")
  

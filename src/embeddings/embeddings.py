@@ -86,15 +86,7 @@ def main() -> None:
         logger.warning(f"AVISO: Qdrant tiene {total} puntos y se esperaban {esperados}")
     else:
         logger.info("Qdrant está correctamente indexado")
-
-    pregunta = "¿Una unidad que carga puede pivotar?"
-    vector = embedding_model.encode(pregunta, normalize_embeddings=True).tolist()
-
-    res = qdrant.query_points(collection_name="tow-rag-bot", query=vector,
-                            limit=5, with_payload=True)
-    for p in res.points:
-        print(f"{p.score:.3f}  p.{p.payload['pagina_inicio']}  "
-            f"{p.payload['seccion_txt']}  | {p.payload['texto']}")
+    logger.info("Finalizado el proceso de indexación de fragmentos")
 
 
 if __name__ == "__main__":
