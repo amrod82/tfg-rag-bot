@@ -76,7 +76,7 @@ def main() -> None:
 
     modelo = cargar_modelo(config)   
 
-    pregunta = "¿puede marchar una unidad trabada?"
+    pregunta = "¿...?"
     pregunta_codificada = codificar_pregunta(pregunta, modelo, config)
 
     print(len(pregunta_codificada))

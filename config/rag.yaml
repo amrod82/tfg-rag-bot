@@ -17,7 +17,7 @@ qdrant:
 llm:
   #modelo: llama3.1:8b
   modelo: llama3.1:8b-instruct-q8_0
-  host: http://127.0.0.1:11435
+  host: http://127.0.0.1:11434
   temperatura: 0.1
   num_ctx: 8192
   keep_alive: 10m

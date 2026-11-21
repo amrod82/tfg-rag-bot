@@ -6,10 +6,8 @@ from rag.recuperacion import cargar_modelo, codificar_pregunta, buscar, seleccio
 from rag.prompt import construir_mensajes
 
 from ollama import Client
-
-class RespuestaReglas(BaseModel):
-    respuesta: str = Field(description="Respuesta basada en los fragmentos o la frase exacta RF6. Respuesta en frases completas que nombren la unidad o regla y el valor, nunca solo un número.")
-    citas: list[str] = Field(description="Etiquetas de los fragmentos usados, ej. ['F1', 'F3'].")
+from rag.esquema import RespuestaReglas
+from rag.validar import validar
 
 
 def esquema(etiquetas: list[str]) -> dict:
@@ -50,7 +48,7 @@ def generar(mensajes: List[Dict[str, Any]], mapa: Dict[str, Any], config: RagCon
 
 def main() -> None:
     config = cargar_config_rag()
-    pregunta = "¿Cuántas heridas adicionales tiene un general cuando está montado en un dragón del caos?"
+    pregunta = "¿...?"
 
     vector = codificar_pregunta(pregunta, cargar_modelo(config), config)          # paso 2
     candidatos = buscar(vector, obtener_cliente(), config)                        # paso 2 (20)
@@ -64,9 +62,7 @@ def main() -> None:
                      # paso 3
     resultado = generar(mensajes, mapa, config)      
 
-    print(pregunta)
-    print("----------------------------------")
-    print(resultado)
+    print(validar(resultado["contenido"], mapa, fragmentos))
 
 if __name__ == "__main__":
     main()
