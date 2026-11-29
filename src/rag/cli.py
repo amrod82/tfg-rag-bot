@@ -66,7 +66,7 @@ def responder(pregunta: str, config: RagConfig, idioma: str = "es") -> Dict[str,
     from embeddings.qdrant import obtener_cliente
     from rag.generar import generar
     from rag.prompt import construir_mensajes
-    from rag.recuperacion import buscar, cargar_modelo, codificar_pregunta, seleccionar
+    from rag.recuperacion import buscar, cargar_modelo, codificar_pregunta, seleccionar, reordenar
     from rag.validar import sin_informacion, validar
 
     tiempos: Dict[str, float] = {}
@@ -76,11 +76,17 @@ def responder(pregunta: str, config: RagConfig, idioma: str = "es") -> Dict[str,
     with etapa(tiempos, "total"):
         with etapa(tiempos, "carga_embeddings"):       # solo cuesta en la primera consulta del proceso
             modelo = cargar_modelo(config)
+        
         with etapa(tiempos, "embedding"):
             vector = codificar_pregunta(pregunta, modelo, config)
+        
         with etapa(tiempos, "busqueda"):
             candidatos = buscar(vector, obtener_cliente(), config)
-            fragmentos = seleccionar(candidatos, config.recuperacion.top_k, config.recuperacion.umbral)
+
+        if config.reranker.activo:
+            with etapa(tiempos, "rerank"):          # la primera vez incluye la carga del modelo
+                candidatos = reordenar(pregunta, candidatos, config)
+        fragmentos = seleccionar(candidatos, config.recuperacion.top_k, config.recuperacion.umbral)
 
         if not fragmentos:                              # por debajo del umbral devuelve RF6 sin llamar al LLM
             resultado = sin_informacion("umbral")
@@ -99,8 +105,11 @@ def responder(pregunta: str, config: RagConfig, idioma: str = "es") -> Dict[str,
         "modelo_llm": config.llm.modelo,
         "modelo_embeddings": config.embeddings.modelo,
         "top_k": config.recuperacion.top_k,
-        "candidatos": [{"id": c["id"], "score": round(c["score"], 4), "documento": c["documento"],
-                        "pagina_inicio": c["pagina_inicio"], "seccion_txt": c["seccion_txt"]}
+        "candidatos": [{"id": c["id"], "score": round(c["score"], 4),
+                        "score_rerank": round(c["score_rerank"], 4) if "score_rerank" in c else None,
+                        "score_rrf": round(c["score_rrf"], 5) if "score_rrf" in c else None,
+                        "documento": c["documento"], "pagina_inicio": c["pagina_inicio"],
+                        "seccion_txt": c["seccion_txt"]}
                        for c in candidatos],
         "mapa": mapa,
         "contenido_llm": llm["contenido"] if llm else None,
