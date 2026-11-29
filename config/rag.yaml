@@ -27,3 +27,9 @@ recuperacion:
   candidatos: 20
   top_k: 5
   umbral: null
+
+reranker:
+  activo: false
+  modelo: BAAI/bge-reranker-v2-m3
+  dispositivo: cuda
+  candidatos: 30

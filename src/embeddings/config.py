@@ -42,11 +42,21 @@ class RecuperacionConfig:
 
 
 @dataclass(frozen=True)
+class RerankerConfig:
+    activo: bool = False
+    modelo: str = "BAAI/bge-reranker-v2-m3"
+    dispositivo: str = "cuda"
+    candidatos: int = 30      # cuántos pide a Qdrant cuando está activo
+
+
+@dataclass(frozen=True)
 class RagConfig:
     embeddings: EmbeddingsConfig
     qdrant: QdrantConfig
     llm: LlmConfig
     recuperacion: RecuperacionConfig
+    reranker: RerankerConfig = RerankerConfig()
+
 
 @cache
 def cargar_config_rag(archivo: str = "config/rag.yaml") -> RagConfig:
@@ -69,5 +79,6 @@ def cargar_config_rag(archivo: str = "config/rag.yaml") -> RagConfig:
         embeddings=EmbeddingsConfig(**datos["embeddings"]),
         qdrant=QdrantConfig(**qdrant),
         llm=LlmConfig(**llm),
-        recuperacion=RecuperacionConfig(**datos["recuperacion"])
+        recuperacion=RecuperacionConfig(**datos["recuperacion"]),
+        reranker=RerankerConfig(**datos.get("reranker", {}))
     )
