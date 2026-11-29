@@ -16,7 +16,8 @@ from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes, Messa
 
 from embeddings.config import cargar_config_rag
 from ingest.utils import configurar_logging
-from rag.cli import formatear_salida, guardar_registro, responder
+from rag.formato import formatear_salida
+from rag.servicio import guardar_registro, responder
 from rag.recuperacion import cargar_modelo, cargar_reranker
 
 load_dotenv()

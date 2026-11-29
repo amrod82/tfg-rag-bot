@@ -1,4 +1,4 @@
-from rag.cli import formatear_cita
+from rag.formato import formatear_cita
 
 CITA = {"etiqueta": "F1", "documento": "Rulebook.pdf", "pagina_inicio": 174, "pagina_fin": 174,
         "seccion_txt": "Universal Special Rules > Move Through Cover", "texto": "A" * 300}
