@@ -1,0 +1,99 @@
+"""
+Bot de Telegram: recibe preguntas de reglas y responde con el RAG.
+
+Uso: python -m bot.bot   (necesita TELEGRAM_BOT_TOKEN en .env)
+"""
+import asyncio
+import logging
+import os
+
+from dotenv import load_dotenv
+from ollama import ResponseError
+from qdrant_client.http.exceptions import ResponseHandlingException
+from telegram import Update
+from telegram.constants import ChatAction
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes, MessageHandler, filters
+
+from embeddings.config import cargar_config_rag
+from ingest.utils import configurar_logging
+from rag.cli import formatear_salida, guardar_registro, responder
+from rag.recuperacion import cargar_modelo, cargar_reranker
+
+load_dotenv()
+configurar_logging()
+logger = logging.getLogger("bot")
+
+LIMITE_TELEGRAM = 4096      # caracteres por mensaje
+MAX_TEXTO_CITA = 200        # caracteres del fragmento citado en cada fuente
+
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    await update.message.reply_text(
+        "Hola. Respondo dudas de reglas de Warhammer: The Old World a partir del reglamento, "
+        "los libros de ejército y las FAQ oficiales. Escríbeme tu pregunta en español o en inglés y "
+        "te responderé y diré de qué página sale la respuesta.")
+
+
+async def preguntar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Responde a un mensaje de texto con el RAG y guarda el registro de la consulta."""
+    config = cargar_config_rag()
+    pregunta = update.message.text
+
+    u = update.effective_user
+    usuario = f"@{u.username}" if u.username else f"{u.first_name} ({u.id})"
+    logger.info("Pregunta de %s: %s", usuario, pregunta)
+    idioma = "en" if (u.language_code or "").startswith("en") else "es"
+
+    await update.message.chat.send_action(ChatAction.TYPING)
+
+    # responder() es síncrono y tarda segundos: en un hilo, para no bloquear el bucle del bot.
+    try:
+        mensaje = await asyncio.to_thread(responder, pregunta, config, idioma)
+    except (ConnectionError, ResponseError) as e:       # Ollama caído, túnel cerrado o modelo no descargado
+        logger.error("Ollama no responde en %s: %s", config.llm.host, e)
+        await update.message.reply_text("El modelo de lenguaje no está disponible ahora mismo. Inténtalo en unos minutos.")
+        return
+    except ResponseHandlingException as e:              # Qdrant caído
+        logger.error("Qdrant no responde en %s: %s", config.qdrant.url, e)
+        await update.message.reply_text("La base de reglas no está disponible ahora mismo. Inténtalo en unos minutos.")
+        return
+
+    t = mensaje["tiempos"]
+    logger.info("Respondida en %.1f s (rerank %.2f s, LLM %.1f s)",
+                t["total"], t.get("rerank", 0), t.get("llm", 0))
+    mensaje["canal"] = "telegram"
+    guardar_registro(mensaje)
+
+    texto = formatear_salida(mensaje["resultado"], max_texto_cita=MAX_TEXTO_CITA)
+    if len(texto) > LIMITE_TELEGRAM:
+        texto = texto[:LIMITE_TELEGRAM - 1] + "…"
+    await update.message.reply_text(texto)
+
+
+async def manejar_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Último recurso: registra el error y avisa al usuario si es posible."""
+    logger.error("Error no controlado", exc_info=context.error)
+    if isinstance(update, Update) and update.effective_message:
+        await update.effective_message.reply_text("Ha ocurrido un error inesperado. Ya está registrado.")
+
+
+def main() -> None:
+    # Los modelos se cargan antes de aceptar mensajes: así no los paga el primer usuario.
+    config = cargar_config_rag()
+    logger.info("Cargando modelos...")
+    cargar_modelo(config)
+    if config.reranker.activo:
+        cargar_reranker(config)
+    logger.info("Modelos cargados")
+
+    app = ApplicationBuilder().token(os.environ["TELEGRAM_BOT_TOKEN"]).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, preguntar))
+    app.add_error_handler(manejar_error)
+
+    logger.info("Bot en ejecución")
+    app.run_polling()
+
+
+if __name__ == "__main__":
+    main()
