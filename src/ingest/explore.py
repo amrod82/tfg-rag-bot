@@ -249,7 +249,8 @@ def procesar_pdf(ruta: Path, directorio_salida: Path, layout_config: LayoutConfi
 
             # Aplicar metadatos adicionales si están presentes en el archivo YAML.
             # Añadidos tipo_documento y fragmentacion
-            for clave in ("desfase_pagina_impresa", "tipo_documento", "fragmentacion"):
+            for clave in ("desfase_pagina_impresa", "tipo_documento", "fragmentacion",
+                          "secciones_por_regla"):
                 if clave in meta:
                     config_datos[clave] = meta[clave]
                 

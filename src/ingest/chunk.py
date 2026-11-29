@@ -204,14 +204,42 @@ def cola_solape(grupo: List[Dict[str, Any]], objetivo: int) -> List[Dict[str, An
     return cola
  
  
-def agrupar_bloques(registros: List[Dict[str, Any]], config: ChunkConfig, secciones_fuera = list()) -> List[List[Dict[str, Any]]]:
+def nivel_corte(reg: Dict[str, Any], config: ChunkConfig, secciones_por_regla: Sequence[str]) -> int:
+    """
+    Nivel de corte que corresponde a un registro.
+
+    Por qué: en una sección que es una lista de reglas cortas (Universal Special
+    Rules: 76 reglas, ~110 tokens de mediana), agrupar por tamaño junta cuatro o
+    cinco reglas en un fragmento y, si se parte a mitad de una, el trozo pierde el
+    nombre. Una pregunta que cita la regla por su nombre ya no la encuentra.
+    En esas secciones se corta un nivel más abajo: un fragmento por regla.
+
+    Args:
+        reg (Dict[str, Any]): Registro con "ruta".
+        config (ChunkConfig): Configuración de fragmentación.
+        secciones_por_regla (Sequence[str]): Secciones del nivel config.nivel_corte
+            que se cortan por regla (documentos.yaml).
+
+    Returns:
+        int: config.nivel_corte, o uno más si el registro está en una de esas secciones.
+    """
+    ruta = reg["ruta"]
+    n = config.nivel_corte
+    if len(ruta) >= n and ruta[n - 1] in secciones_por_regla:
+        return n + 1
+    return n
+
+
+def agrupar_bloques(registros: List[Dict[str, Any]], config: ChunkConfig, secciones_fuera = list(),
+                    secciones_por_regla: Sequence[str] = ()) -> List[List[Dict[str, Any]]]:
     """
     Agrupa los registros en grupos de como mucho 'config.maximo' tokens.
  
     Reglas:
     - Los tipos de config.tipos_fuera (citas, capitulares) se saltan.
     - Un encabezado de nivel <= config.nivel_corte, o un cambio de sección a
-      ese nivel, cierra el grupo en curso sin solape. Ese encabezado no entra
+      ese nivel, cierra el grupo en curso sin solape. En las secciones de
+      secciones_por_regla el nivel de corte es uno más (ver nivel_corte). Ese encabezado no entra
       en ningún grupo y los de nivel más profundo entran como una línea más.
     - Una tabla que cabe en el grupo entra como un párrafo más, de esta forma una regla
       y su tabla de perfil van juntas.
@@ -224,6 +252,8 @@ def agrupar_bloques(registros: List[Dict[str, Any]], config: ChunkConfig, seccio
     Args:
         registros (List[Dict[str, Any]]): Registros ordenados por "orden", con "n_tokens".
         config (ChunkConfig): Configuración de fragmentación.
+        secciones_fuera (Sequence[str]): Secciones de primer nivel que se saltan.
+        secciones_por_regla (Sequence[str]): Secciones que se cortan por regla.
  
     Returns:
         List[List[Dict[str, Any]]]: Grupos de registros, en orden de lectura.
@@ -244,8 +274,9 @@ def agrupar_bloques(registros: List[Dict[str, Any]], config: ChunkConfig, seccio
         n = reg["n_tokens"]
  
         # Cambio de sección al nivel de corte: cierra sin solape.
-        seccion = reg["ruta"][:config.nivel_corte]
-        corta = reg["tipo"] == "encabezado" and reg["nivel"] <= config.nivel_corte
+        nivel = nivel_corte(reg, config, secciones_por_regla)
+        seccion = reg["ruta"][:nivel]
+        corta = reg["tipo"] == "encabezado" and reg["nivel"] <= nivel
         if corta or seccion != seccion_actual:
             cerrar(grupos, actual, nuevos)
             actual, total, nuevos = [], 0, 0
@@ -301,7 +332,10 @@ def construir_fragmento(grupo: List[Dict[str, Any]], metadata: Dict[str, Any],
  
     La sección es el prefijo común de las rutas del grupo. Un fragmento de una
     sola regla conserva su ruta completa y uno que abarca varias subsecciones
-    se queda en la sección que las contiene.
+    se queda en la sección que las contiene. En ese caso, texto_embed lleva
+    además una línea con los nombres de esas subsecciones: si el grupo empieza
+    a mitad de una regla, su nombre no está en el texto y sin esa línea el
+    vector no lo recoge.
  
     Args:
         grupo (List[Dict[str, Any]]): Registros del grupo (salida de agrupar_bloques).
@@ -314,7 +348,10 @@ def construir_fragmento(grupo: List[Dict[str, Any]], metadata: Dict[str, Any],
     seccion = list(commonprefix([r["ruta"] for r in grupo]))
     seccion_txt = " > ".join(seccion)
     texto = "\n\n".join(r["texto"] for r in grupo)
-    texto_embed = f"{seccion_txt}\n\n{texto}" if seccion_txt else texto
+    subsecciones = list(dict.fromkeys(r["ruta"][len(seccion)] for r in grupo
+                                      if len(r["ruta"]) > len(seccion)))
+    cabecera = "\n".join(c for c in (seccion_txt, "; ".join(subsecciones)) if c)
+    texto_embed = f"{cabecera}\n\n{texto}" if cabecera else texto
     n_tokens = len(tokenizer.encode(texto_embed, add_special_tokens=False).ids)
  
     solo_tabla = len(grupo) == 1 and grupo[0]["tipo"] == "tabla"
@@ -431,7 +468,12 @@ def procesar_archivo(ruta: Path, destino_dir: Path, config: ChunkConfig,
     modo = metadata.get("fragmentacion", "secciones")
     if modo not in TIPO_FRAGMENTACION:
         raise ValueError(f"{ruta.stem}: fragmentacion '{modo}' no válida, usa {list(TIPO_FRAGMENTACION)}")
-    grupos = TIPO_FRAGMENTACION[modo](registros, config, metadata.get("secciones_fuera", []))
+    secciones_fuera = metadata.get("secciones_fuera", [])
+    if modo == "secciones":
+        grupos = agrupar_bloques(registros, config, secciones_fuera,
+                                 metadata.get("secciones_por_regla", []))
+    else:
+        grupos = TIPO_FRAGMENTACION[modo](registros, config, secciones_fuera)
 
     fragmentos = [construir_fragmento(g, metadata, tokenizer) for g in grupos]
     escribir_fragmentos(fragmentos, destino_dir / f"{ruta.stem}.jsonl")

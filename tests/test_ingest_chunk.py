@@ -117,6 +117,22 @@ def test_agrupar_bloques_seccion_corte():
     assert [r["texto"] for r in grupos[1]] == ["P3"]
 
 
+def test_agrupar_bloques_secciones_por_regla():
+    # En "Universal Special Rules" cada encabezado de nivel 3 corta: un grupo por regla.
+    config = ChunkConfig(objetivo_min=100, maximo=600, solape=50, nivel_corte=2)
+    usr = ["Special Rules", "Universal Special Rules"]
+    registros = [
+        {"tipo": "encabezado", "nivel": 3, "ruta": usr + ["Fear"], "n_tokens": 2, "texto": "Fear"},
+        {"tipo": "parrafo", "nivel": None, "ruta": usr + ["Fear"], "n_tokens": 80, "texto": "F1"},
+        {"tipo": "encabezado", "nivel": 3, "ruta": usr + ["Fly (X)"], "n_tokens": 3, "texto": "Fly (X)"},
+        {"tipo": "parrafo", "nivel": None, "ruta": usr + ["Fly (X)"], "n_tokens": 90, "texto": "F2"},
+    ]
+    # Sin la opción, las dos reglas caben en un grupo (el subtítulo entra como una línea más).
+    assert len(agrupar_bloques(registros, config)) == 1
+    grupos = agrupar_bloques(registros, config, secciones_por_regla=["Universal Special Rules"])
+    assert [[r["texto"] for r in g] for g in grupos] == [["F1"], ["F2"]]
+
+
 def test_agrupar_bloques_limite_tokens():
     # maximo=100: al superar el límite debe partir e inyectar solape si cabe
     config = ChunkConfig(objetivo_min=30, maximo=100, solape=30, nivel_corte=2)
@@ -188,7 +204,8 @@ def test_construir_fragmento(dummy_tokenizer):
     assert frag["tipo_documento"] == "libro_ejercito"
     assert frag["pagina_inicio"] == 42
     assert frag["pagina_fin"] == 42
-    assert "Dwarfen Mountain Holds > Special Rules\n\nResolute:" in frag["texto_embed"]
+    assert frag["texto_embed"].startswith(
+        "Dwarfen Mountain Holds > Special Rules\nResolute; Relentless\n\nResolute:")
     assert frag["id"] is not None
 
 

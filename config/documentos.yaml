@@ -3,6 +3,8 @@
   paginas: [91, 350]
   desfase_pagina_impresa: -1
   fragmentacion: secciones
+  # Listas de reglas cortas: un fragmento por regla (ver chunk.nivel_corte).
+  secciones_por_regla: ["Universal Special Rules"]
 
 "Forces of Fantasy.pdf":
   tipo_documento: libro_ejercito
