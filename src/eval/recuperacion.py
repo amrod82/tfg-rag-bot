@@ -137,7 +137,7 @@ def imprimir_fallo(etiqueta: str, pregunta: Dict[str, Any], frags: List[Dict[str
     for i, frag in enumerate(frags, start=1):
         mismo_doc = frag["documento"] == documento
         marca = f"+{distancia_paginas(frag, esperadas)}" if mismo_doc else "≠"
-        score = frag.get("score_rerank", frag["score"])
+        score = frag.get("score_rrf", frag.get("score_rerank", frag["score"]))
         print(f"  {i:>2}. {score:.3f}  {marca:>4}  {frag['documento'][:28]:<28}  "
               f"p.{frag['pagina_inicio']}-{frag['pagina_fin']}  {(frag.get('seccion_txt') or '')[:60]}")
 
@@ -148,6 +148,8 @@ def evaluar(qdrant, coleccion: str, vectores, preguntas: List[Dict[str, Any]], e
     """Consulta Qdrant con cada vector (y reordena si rerank) y devuelve métricas, fallos y rangos."""
     rangos: List[Optional[int]] = []
     fallos: List[str] = []
+    tops: Dict[str, List[str]] = {}
+    
     consultas = consultas or [None] * len(preguntas)
     limite = config.reranker.candidatos if rerank else K
 
@@ -164,6 +166,11 @@ def evaluar(qdrant, coleccion: str, vectores, preguntas: List[Dict[str, Any]], e
             frags = reordenar(consulta, frags, config)
         frags = frags[:K]
 
+        tops[pregunta["id"]] = [
+            f"p.{f['pagina_inicio']}-{f['pagina_fin']} {f.get('seccion_txt') or ''}"
+            for f in frags[:3]
+        ]
+
         rango = rango_primer_acierto(frags, pregunta)
         rangos.append(rango)
         if rango is None:
@@ -175,6 +182,7 @@ def evaluar(qdrant, coleccion: str, vectores, preguntas: List[Dict[str, Any]], e
         "metricas": metricas(rangos),
         "fallos": fallos,
         "rangos": {p["id"]: r for p, r in zip(preguntas, rangos)},
+        "top3": tops,
     }
 
 
@@ -222,7 +230,12 @@ def main() -> None:
                 f"{nombre}/{idioma}", consultas, args.rerank, config,
             )
 
-    destino = ruta_raiz() / (DESTINO.replace(".json", "_rerank.json") if args.rerank else DESTINO)
+    if args.rerank:
+        sufijo = "_rerank" if config.reranker.fusion == "ninguna" else f"_rerank_{config.reranker.fusion}"
+        destino = ruta_raiz() / DESTINO.replace(".json", f"{sufijo}.json")
+    else:
+        destino = ruta_raiz() / DESTINO
+    
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps({
         "fecha": datetime.now().isoformat(timespec="seconds"),

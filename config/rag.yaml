@@ -33,3 +33,5 @@ reranker:
   modelo: BAAI/bge-reranker-v2-m3
   dispositivo: cuda
   candidatos: 30
+  fusion: rrf
+  rrf_k: 60

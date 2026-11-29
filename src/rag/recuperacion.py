@@ -93,8 +93,19 @@ def reordenar(pregunta: str, fragmentos: List[Dict[str, Any]], config: RagConfig
     textos = [f"{f['seccion_txt']}\n\n{f['texto']}" if f.get("seccion_txt") else f["texto"]
               for f in fragmentos]
     puntuaciones = modelo.predict([(pregunta, t) for t in textos], show_progress_bar=False)
-    pares = sorted(zip(puntuaciones, fragmentos), key=lambda par: par[0], reverse=True)
-    return [{**f, "score_rerank": float(p)} for p, f in pares]
+    
+    # Rango (desde 1) de cada fragmento según el reranker; i = índice en la lista de entrada.
+    orden_rerank = sorted(range(len(fragmentos)), key=lambda i: puntuaciones[i], reverse=True)
+    rango_rerank = {i: r for r, i in enumerate(orden_rerank, start=1)}
+
+    resultado = []
+    for i, f in enumerate(fragmentos):
+        rango_denso = i + 1                     # vienen ordenados por coseno
+        rrf = 1 / (config.reranker.rrf_k + rango_denso) + 1 / (config.reranker.rrf_k + rango_rerank[i])
+        resultado.append({**f, "score_rerank": float(puntuaciones[i]), "score_rrf": rrf})
+
+    clave = "score_rrf" if config.reranker.fusion == "rrf" else "score_rerank"
+    return sorted(resultado, key=lambda f: f[clave], reverse=True)
 
 
 def main() -> None:    

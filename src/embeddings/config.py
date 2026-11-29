@@ -47,6 +47,8 @@ class RerankerConfig:
     modelo: str = "BAAI/bge-reranker-v2-m3"
     dispositivo: str = "cuda"
     candidatos: int = 30      # cuántos pide a Qdrant cuando está activo
+    fusion: str = "rrf"       # "rrf" o "ninguna" (solo el reranker)
+    rrf_k: int = 60
 
 
 @dataclass(frozen=True)
