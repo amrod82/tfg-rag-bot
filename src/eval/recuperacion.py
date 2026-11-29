@@ -21,14 +21,15 @@ from typing import Any, Dict, List, Optional
 
 from qdrant_client import models
 
-from embeddings.config import cargar_config_rag
+from embeddings.config import cargar_config_rag, RagConfig
 from ingest.config import cargar_config, ruta_raiz
+from rag.recuperacion import a_fragmentos, reordenar
 
 K = 10
 CORTES = (1, 3, 5, 10)
 
 CONJUNTOS: Dict[str, str] = {
-    "faq": "questions_v1.jsonl",
+    "faq": "questions_v2.jsonl",
     "reglamento": "questions_reglamento_v1.jsonl",
 }
 
@@ -97,10 +98,10 @@ def acierta(payload: Dict[str, Any], pregunta: Dict[str, Any]) -> bool:
                for p in paginas_esperadas(pregunta))
 
 
-def rango_primer_acierto(puntos: List[models.ScoredPoint], pregunta: Dict[str, Any]) -> Optional[int]:
+def rango_primer_acierto(frags: List[Dict[str, Any]], pregunta: Dict[str, Any]) -> Optional[int]:
     """Posición (desde 1) del primer fragmento que acierta, o None si ninguno de los K acierta."""
-    for i, punto in enumerate(puntos, start=1):
-        if acierta(punto.payload, pregunta):
+    for i, frag in enumerate(frags, start=1):
+        if acierta(frag, pregunta):
             return i
     return None
 
@@ -118,27 +119,56 @@ def metricas(rangos: List[Optional[int]]) -> Dict[str, float]:
     return resultado
 
 
-def evaluar(qdrant, coleccion: str, vectores, preguntas: List[Dict[str, Any]],
-            etiqueta: str) -> Dict[str, Any]:
-    """Consulta Qdrant con cada vector y devuelve métricas, fallos y rangos."""
+def distancia_paginas(payload: Dict[str, Any], esperadas: List[int]) -> int:
+    """Páginas que separan el fragmento de la página esperada más cercana (0 si la cubre)."""
+    ini, fin = payload["pagina_inicio"], payload["pagina_fin"]
+    return min(0 if ini <= p <= fin else min(abs(p - ini), abs(p - fin)) for p in esperadas)
+
+
+def imprimir_fallo(etiqueta: str, pregunta: Dict[str, Any], frags: List[Dict[str, Any]]) -> None:
+    """Muestra una pregunta fallida y los K fragmentos recuperados, para ver por qué falla."""
+    esperadas = paginas_esperadas(pregunta)
+    documento = LIBRO_A_DOCUMENTO[pregunta["libro"]]
+    print(f"\n{etiqueta}  {pregunta['id']}  esperadas={pregunta['paginas']} "
+          f"({pregunta.get('numeracion', 'pdf')})  en_payload={esperadas}  [{documento}]")
+    campo = IDIOMAS.get(etiqueta.rsplit("/", 1)[-1], "pregunta_original")
+    print(f"  P: {pregunta[campo][:120]}")
+    
+    for i, frag in enumerate(frags, start=1):
+        mismo_doc = frag["documento"] == documento
+        marca = f"+{distancia_paginas(frag, esperadas)}" if mismo_doc else "≠"
+        score = frag.get("score_rerank", frag["score"])
+        print(f"  {i:>2}. {score:.3f}  {marca:>4}  {frag['documento'][:28]:<28}  "
+              f"p.{frag['pagina_inicio']}-{frag['pagina_fin']}  {(frag.get('seccion_txt') or '')[:60]}")
+
+
+def evaluar(qdrant, coleccion: str, vectores, preguntas: List[Dict[str, Any]], etiqueta: str,
+            consultas: Optional[List[str]] = None, rerank: bool = False,
+            config: Optional[RagConfig] = None) -> Dict[str, Any]:
+    """Consulta Qdrant con cada vector (y reordena si rerank) y devuelve métricas, fallos y rangos."""
     rangos: List[Optional[int]] = []
     fallos: List[str] = []
+    consultas = consultas or [None] * len(preguntas)
+    limite = config.reranker.candidatos if rerank else K
 
-    for vector, pregunta in zip(vectores, preguntas):
+    for vector, consulta, pregunta in zip(vectores, consultas, preguntas):
         res = qdrant.query_points(
             coleccion,
             query=vector.tolist(),
             query_filter=FILTRO_SIN_FAQ,
-            limit=K,
-            with_payload=["documento", "pagina_inicio", "pagina_fin"],
+            limit=limite,
+            with_payload=["documento", "pagina_inicio", "pagina_fin", "seccion_txt", "texto"],
         )
-        rango = rango_primer_acierto(res.points, pregunta)
+        frags = a_fragmentos(res.points)
+        if rerank:
+            frags = reordenar(consulta, frags, config)
+        frags = frags[:K]
+
+        rango = rango_primer_acierto(frags, pregunta)
         rangos.append(rango)
         if rango is None:
             fallos.append(pregunta["id"])
-        #print(f"{etiqueta}  {pregunta['id']}  rango={rango}  "
-        #      f"esperadas={pregunta['paginas']} ({pregunta.get('numeracion', 'pdf')})  "
-        #      f"en_payload={paginas_esperadas(pregunta)}")
+            imprimir_fallo(etiqueta, pregunta, frags)
 
     return {
         "n": len(preguntas),
@@ -151,6 +181,7 @@ def evaluar(qdrant, coleccion: str, vectores, preguntas: List[Dict[str, Any]],
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evalúa la recuperación por conjunto e idioma.")
     parser.add_argument("--conjunto", choices=[*CONJUNTOS, "todos"], default="todos")
+    parser.add_argument("--rerank", action="store_true", help="Reordena con el reranker de rag.yaml")
     args = parser.parse_args()
     nombres = list(CONJUNTOS) if args.conjunto == "todos" else [args.conjunto]
 
@@ -183,27 +214,27 @@ def main() -> None:
     for nombre in nombres:
         preguntas = cargar_preguntas(CONJUNTOS[nombre])
         comprobar_libros(preguntas)
-        resultados[nombre] = {
-            idioma: evaluar(qdrant, config.qdrant.coleccion,
-                            codificar([p[campo] for p in preguntas]), preguntas, f"{nombre}/{idioma}")
-            for idioma, campo in IDIOMAS.items()
-        }
+        resultados[nombre] = {}
+        for idioma, campo in IDIOMAS.items():
+            consultas = [p[campo] for p in preguntas]
+            resultados[nombre][idioma] = evaluar(
+                qdrant, config.qdrant.coleccion, codificar(consultas), preguntas,
+                f"{nombre}/{idioma}", consultas, args.rerank, config,
+            )
 
-    for nombre, por_idioma in resultados.items():
-        for idioma, r in por_idioma.items():
-            print(f"{nombre}/{idioma} (n={r['n']})",
-                  {k: round(v, 3) for k, v in r["metricas"].items()}, "fallos:", r["fallos"])
-
-    destino = ruta_raiz() / DESTINO
+    destino = ruta_raiz() / (DESTINO.replace(".json", "_rerank.json") if args.rerank else DESTINO)
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps({
         "fecha": datetime.now().isoformat(timespec="seconds"),
         "k": K,
         "modelo": config.embeddings.modelo,
+        "rerank": ({"modelo": config.reranker.modelo, "candidatos": config.reranker.candidatos}
+                   if args.rerank else None),
         "coleccion": config.qdrant.coleccion,
         "desfases": {doc: desfase(doc) for doc in LIBRO_A_DOCUMENTO.values()},
         "resultados": resultados,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
+    
     print(f"Guardado en {destino}")
 
 

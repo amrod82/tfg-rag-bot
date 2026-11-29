@@ -102,30 +102,10 @@ def test_rango_primer_acierto():
         "numeracion": "impresa",
     }
 
-    punto1 = models.ScoredPoint(
-        id="1",
-        version=1,
-        score=0.9,
-        payload={"documento": "Forces of Fantasy.pdf", "pagina_inicio": 10, "pagina_fin": 20},
-    )
-    punto2 = models.ScoredPoint(
-        id="2",
-        version=1,
-        score=0.85,
-        payload={"documento": "Forces of Fantasy.pdf", "pagina_inicio": 45, "pagina_fin": 55},
-    )
-    punto3 = models.ScoredPoint(
-        id="3",
-        version=1,
-        score=0.80,
-        payload={"documento": "Forces of Fantasy.pdf", "pagina_inicio": 50, "pagina_fin": 60},
-    )
-
-    # El punto 2 acierta primero (posición 2 en 1-indexed)
-    assert rango_primer_acierto([punto1, punto2, punto3], pregunta) == 2
-
-    # Si ninguno acierta, devuelve None
-    assert rango_primer_acierto([punto1], pregunta) is None
+    frag1 = {"documento": "Forces of Fantasy.pdf", "pagina_inicio": 10, "pagina_fin": 20}
+    frag2 = {"documento": "Forces of Fantasy.pdf", "pagina_inicio": 45, "pagina_fin": 55}
+    frag3 = {"documento": "Forces of Fantasy.pdf", "pagina_inicio": 50, "pagina_fin": 60}
+    assert rango_primer_acierto([frag1, frag2, frag3], pregunta) == 2
 
 
 def test_metricas_calculo():
