@@ -241,7 +241,10 @@ def main() -> None:
         "fecha": datetime.now().isoformat(timespec="seconds"),
         "k": K,
         "modelo": config.embeddings.modelo,
-        "rerank": ({"modelo": config.reranker.modelo, "candidatos": config.reranker.candidatos}
+        "rerank": ({"modelo": config.reranker.modelo,
+                    "candidatos": config.reranker.candidatos,
+                    "fusion": config.reranker.fusion,
+                    "rrf_k": config.reranker.rrf_k}
                    if args.rerank else None),
         "coleccion": config.qdrant.coleccion,
         "desfases": {doc: desfase(doc) for doc in LIBRO_A_DOCUMENTO.values()},
