@@ -29,7 +29,7 @@ recuperacion:
   umbral: null
 
 reranker:
-  activo: false
+  activo: true
   modelo: BAAI/bge-reranker-v2-m3
   dispositivo: cuda
   candidatos: 30
