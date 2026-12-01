@@ -190,6 +190,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Evalúa la recuperación por conjunto e idioma.")
     parser.add_argument("--conjunto", choices=[*CONJUNTOS, "todos"], default="todos")
     parser.add_argument("--rerank", action="store_true", help="Reordena con el reranker de rag.yaml")
+    parser.add_argument("--salida", help="nombre del JSON en data/eval/ (por defecto, el automático)")
     args = parser.parse_args()
     nombres = list(CONJUNTOS) if args.conjunto == "todos" else [args.conjunto]
 
@@ -230,7 +231,9 @@ def main() -> None:
                 f"{nombre}/{idioma}", consultas, args.rerank, config,
             )
 
-    if args.rerank:
+    if args.salida:
+        destino = ruta_raiz() / "data/eval" / args.salida
+    elif args.rerank:
         sufijo = "_rerank" if config.reranker.fusion == "ninguna" else f"_rerank_{config.reranker.fusion}"
         destino = ruta_raiz() / DESTINO.replace(".json", f"{sufijo}.json")
     else:
