@@ -28,7 +28,7 @@ class QdrantConfig:
 @dataclass(frozen=True)
 class LlmConfig:
     modelo: str = "llama3.1:8b"
-    host: str = "http://127.0.0.1:11435"
+    host: str = "http://127.0.0.1:11434"
     temperatura: float = 0.1
     num_ctx: int = 8192
     keep_alive: str = "10m"
