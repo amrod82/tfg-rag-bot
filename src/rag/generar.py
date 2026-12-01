@@ -1,13 +1,9 @@
-from pydantic import BaseModel, Field
-from typing import List, Dict, Any
-from embeddings.config import cargar_config_rag, RagConfig
-from embeddings.qdrant import obtener_cliente
-from rag.recuperacion import cargar_modelo, codificar_pregunta, buscar, seleccionar
-from rag.prompt import construir_mensajes
+from typing import Any, Dict, List
 
 from ollama import Client
+
+from embeddings.config import RagConfig
 from rag.esquema import RespuestaReglas
-from rag.validar import validar
 
 
 def esquema(etiquetas: list[str]) -> dict:
@@ -45,24 +41,3 @@ def generar(mensajes: List[Dict[str, Any]], mapa: Dict[str, Any], config: RagCon
         "tokens_respuesta": response.eval_count,
         "tokens_por_s": response.eval_count / (response.eval_duration / ns),
     }
-
-def main() -> None:
-    config = cargar_config_rag()
-    pregunta = "¿...?"
-
-    vector = codificar_pregunta(pregunta, cargar_modelo(config), config)          # paso 2
-    candidatos = buscar(vector, obtener_cliente(), config)                        # paso 2 (20)
-    fragmentos = seleccionar(candidatos, config.recuperacion.top_k,
-                            config.recuperacion.umbral)                         # paso 2 (5)
-
-    mensajes, mapa = construir_mensajes(pregunta, fragmentos)    
-    
-    for etiqueta, frag in zip(mapa, fragmentos):
-        print(etiqueta, round(frag["score"], 3), frag["documento"], frag["pagina_inicio"], frag["seccion_txt"])
-                     # paso 3
-    resultado = generar(mensajes, mapa, config)      
-
-    print(validar(resultado["contenido"], mapa, fragmentos))
-
-if __name__ == "__main__":
-    main()

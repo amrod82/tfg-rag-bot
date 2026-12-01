@@ -1,9 +1,7 @@
-from embeddings.config import cargar_config_rag, RagConfig
+from embeddings.config import RagConfig
 from functools import cache
 from typing import TYPE_CHECKING
 from typing import Any, Dict, List, Optional
-from embeddings.qdrant import obtener_cliente
-from qdrant_client import models
 
 if TYPE_CHECKING:
     # Solo lo leen el editor y los comprobadores de tipos; en ejecución no se importa.
@@ -109,24 +107,3 @@ def reordenar(pregunta: str, fragmentos: List[Dict[str, Any]], config: RagConfig
 
     clave = "score_rrf" if config.reranker.fusion == "rrf" else "score_rerank"
     return sorted(resultado, key=lambda f: f[clave], reverse=True)
-
-
-def main() -> None:    
-    config = cargar_config_rag()
-
-    modelo = cargar_modelo(config)   
-
-    pregunta = "¿...?"
-    pregunta_codificada = codificar_pregunta(pregunta, modelo, config)
-
-    print(len(pregunta_codificada))
-
-    qdrant = obtener_cliente()
-    resultados = buscar(pregunta_codificada, qdrant, config)
-
-    # seleccionar(resultados, config.recuperacion.top_k, config.recuperacion.umbral)
-    print(seleccionar(resultados, config.recuperacion.top_k, config.recuperacion.umbral))
-    
-
-if __name__ == "__main__":
-    main()
