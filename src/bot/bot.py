@@ -28,6 +28,20 @@ LIMITE_TELEGRAM = 4096      # caracteres por mensaje
 MAX_TEXTO_CITA = 200        # caracteres del fragmento citado en cada fuente
 
 
+def ids_permitidos(white_list: str) -> set[int]:
+    """Devuelve los IDs de usuarios y grupos permitidos a usar el bot."""
+    ids = set()
+    for s in white_list.split(","):
+        s = s.strip()
+        if not s:
+            continue
+        try:
+            ids.add(int(s))
+        except ValueError:
+            logger.warning("Se ignora %r por no ser un ID de Telegram válido.", s)
+    return ids
+
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
         "Hola. Respondo dudas de reglas de Warhammer: The Old World a partir del reglamento, "
@@ -79,6 +93,17 @@ async def manejar_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> N
 
 
 def main() -> None:
+    # Los IDs de usuarios y grupos permitidos a usar el bot, según .env
+    usuarios = ids_permitidos(os.getenv("TELEGRAM_USUARIOS_PERMITIDOS", ""))
+    grupos = ids_permitidos(os.getenv("TELEGRAM_GRUPOS_PERMITIDOS", ""))
+    if not usuarios and not grupos:
+        logger.warning("No hay usuarios ni grupos permitidos: el bot no responderá a nadie.")
+    else:
+        logger.info("Acceso permitido a %d usuarios y %d grupos", len(usuarios), len(grupos))
+
+    # Configuramos los filtros de acceso
+    acceso = filters.User(user_id=usuarios) | filters.Chat(chat_id=grupos)
+    
     # Los modelos se cargan antes de aceptar mensajes: así no los paga el primer usuario.
     config = cargar_config_rag()
     logger.info("Cargando modelos...")
@@ -88,8 +113,8 @@ def main() -> None:
     logger.info("Modelos cargados")
 
     app = ApplicationBuilder().token(os.environ["TELEGRAM_BOT_TOKEN"]).build()
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, preguntar))
+    app.add_handler(CommandHandler("start", start, filters=acceso))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND & acceso, preguntar))
     app.add_error_handler(manejar_error)
 
     logger.info("Bot en ejecución")
