@@ -77,14 +77,16 @@ def a_fragmentos(points: list) -> List[Dict[str, Any]]:
 
 
 def seleccionar(fragmentos: List[Dict[str, Any]], k: int,
-                umbral: Optional[float] = None) -> List[Dict[str, Any]]:
+                umbral: Optional[float] = None, campo: str = "score") -> List[Dict[str, Any]]:
     """
-    Top k de los candidatos (ya vienen ordenados por score).
-    Si hay umbral y el mejor no lo alcanza, devuelve [] -> el CLI responderá RF6 sin llamar al LLM.
+    Top k de los candidatos (ya vienen ordenados).
+    Si hay umbral y ningún candidato alcanza en 'campo' ("score" = coseno, "score_rerank" = reranker),
+    devuelve [] -> se responde RF6 sin llamar al LLM. Se usa el máximo y no el primero porque, con
+    fusión RRF, el primero no tiene por qué ser el de mayor score_rerank.
     """
     if not fragmentos:
         return []
-    if umbral is not None and fragmentos[0]["score"] < umbral:
+    if umbral is not None and max(f[campo] for f in fragmentos) < umbral:
         return []
     return fragmentos[:k]
 

@@ -59,7 +59,9 @@ def responder(pregunta: str, config: RagConfig, idioma: str = "es") -> Dict[str,
         if config.reranker.activo:
             with etapa(tiempos, "rerank"):          # la primera vez incluye la carga del modelo
                 candidatos = reordenar(pregunta, candidatos, config)
-        fragmentos = seleccionar(candidatos, config.recuperacion.top_k, config.recuperacion.umbral)
+        # El umbral se calibró sobre la puntuación del reranker (eval.umbral); sin reranker, sobre el coseno.
+        campo = "score_rerank" if config.reranker.activo else "score"
+        fragmentos = seleccionar(candidatos, config.recuperacion.top_k, config.recuperacion.umbral, campo)
 
         if not fragmentos:                              # por debajo del umbral devuelve RF6 sin llamar al LLM
             resultado = sin_informacion("umbral")

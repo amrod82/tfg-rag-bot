@@ -36,3 +36,16 @@ def test_reordenar_rrf_equilibra(monkeypatch):
 
 def test_reordenar_vacio(monkeypatch):
     assert rec.reordenar("pregunta", [], None) == []
+
+def test_seleccionar_umbral_con_reranker():
+    # Con RRF el primero no es el de mayor score_rerank: se usa el máximo.
+    frags = [{"score": 0.9, "score_rerank": 0.005}, {"score": 0.5, "score_rerank": 0.02}]
+    assert rec.seleccionar(frags, 1, umbral=0.01, campo="score_rerank") == frags[:1]
+    assert rec.seleccionar(frags, 1, umbral=0.05, campo="score_rerank") == []
+
+
+def test_seleccionar_umbral_con_coseno_y_sin_umbral():
+    frags = [{"score": 0.4}, {"score": 0.3}]
+    assert rec.seleccionar(frags, 5, umbral=0.5) == []
+    assert rec.seleccionar(frags, 1) == frags[:1]
+    assert rec.seleccionar([], 5, umbral=0.5) == []

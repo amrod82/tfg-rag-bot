@@ -26,7 +26,10 @@ llm:
 recuperacion:
   candidatos: 20
   top_k: 5
-  umbral: null
+  # Abstención sin llamar al LLM si ningún candidato llega al umbral. Se compara con el score del
+  # reranker si está activo (si no, con el coseno). 0.01 calibrado con python -m eval.umbral:
+  # conserva el 94 % del reglamento y el 99,5 % de FAQ y rechaza el 86 % de preguntas ajenas.
+  umbral: 0.01
 
 reranker:
   activo: true
