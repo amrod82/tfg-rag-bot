@@ -30,11 +30,15 @@ def cargar_modelo(config: RagConfig) -> "SentenceTransformer":
 @cache
 def cargar_reranker(config: RagConfig) -> "CrossEncoder":
     """ Carga el modelo de reranker. """
+    import torch
     from sentence_transformers import CrossEncoder
 
     modelo = CrossEncoder(
         config.reranker.modelo,
-        device= config.reranker.dispositivo
+        device= config.reranker.dispositivo,
+        model_kwargs={
+            "torch_dtype": getattr(torch, config.reranker.dtype),
+        },
     )
 
     return modelo

@@ -35,3 +35,4 @@ reranker:
   candidatos: 30
   fusion: rrf
   rrf_k: 60
+  dtype: float16

@@ -49,6 +49,7 @@ class RerankerConfig:
     candidatos: int = 30      # cuántos pide a Qdrant cuando está activo
     fusion: str = "rrf"       # "rrf" o "ninguna" (solo el reranker)
     rrf_k: int = 60
+    dtype: str = "float16"      # para el modelo de reranker, no para los embeddings
 
 
 @dataclass(frozen=True)
