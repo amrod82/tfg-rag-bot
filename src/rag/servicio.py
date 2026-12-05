@@ -33,7 +33,7 @@ def guardar_registro(registro: Dict[str, Any], destino: str = DESTINO_LOG) -> No
         f.write(json.dumps(registro, ensure_ascii=False) + "\n")
 
 
-def responder(pregunta: str, config: RagConfig, idioma: str = "es") -> Dict[str, Any]:
+def responder(pregunta: str, config: RagConfig, idioma: str = "es", filtro=None) -> Dict[str, Any]:
     """Ejecuta el RAG completo y devuelve el registro de la consulta (resultado + trazas + tiempos)."""
     # Importaciones pesadas aquí: "python -m rag.cli --help" y los tests no cargan torch.
     from embeddings.qdrant import obtener_cliente
@@ -54,7 +54,7 @@ def responder(pregunta: str, config: RagConfig, idioma: str = "es") -> Dict[str,
             vector = codificar_pregunta(pregunta, modelo, config)
         
         with etapa(tiempos, "busqueda"):
-            candidatos = buscar(vector, obtener_cliente(), config)
+            candidatos = buscar(vector, obtener_cliente(), config, filtro)
 
         if config.reranker.activo:
             with etapa(tiempos, "rerank"):          # la primera vez incluye la carga del modelo

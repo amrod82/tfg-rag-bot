@@ -53,7 +53,7 @@ def codificar_pregunta(pregunta: str, modelo: "SentenceTransformer", config: Rag
             )[0].tolist()
 
 
-def buscar(vector, qdrant, config: RagConfig) -> List[Dict[str, Any]]:
+def buscar(vector, qdrant, config: RagConfig, filtro=None) -> List[Dict[str, Any]]:
     """Busca en Qdrant los candidatos más similares al vector. 
         Si el reranker está activo usa su mayor numero de candidatos.
     """
@@ -64,6 +64,7 @@ def buscar(vector, qdrant, config: RagConfig) -> List[Dict[str, Any]]:
         query=vector,
         limit=limite,
         with_payload=list(CAMPOS_FRAGMENTO),
+        query_filter=filtro
     )
     return a_fragmentos(res.points)
 
