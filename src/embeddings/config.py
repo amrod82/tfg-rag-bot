@@ -53,12 +53,19 @@ class RerankerConfig:
 
 
 @dataclass(frozen=True)
+class JuezConfig:
+    modelo: str = "qwen2.5:14b-instruct"
+    host: str = "http://127.0.0.1:11434"
+
+
+@dataclass(frozen=True)
 class RagConfig:
     embeddings: EmbeddingsConfig
     qdrant: QdrantConfig
     llm: LlmConfig
     recuperacion: RecuperacionConfig
     reranker: RerankerConfig = RerankerConfig()
+    juez: JuezConfig = JuezConfig()
 
 
 @cache
@@ -83,5 +90,6 @@ def cargar_config_rag(archivo: str = "config/rag.yaml") -> RagConfig:
         qdrant=QdrantConfig(**qdrant),
         llm=LlmConfig(**llm),
         recuperacion=RecuperacionConfig(**datos["recuperacion"]),
-        reranker=RerankerConfig(**datos.get("reranker", {}))
+        reranker=RerankerConfig(**datos.get("reranker", {})),
+        juez=JuezConfig(**datos.get("juez", {})),
     )

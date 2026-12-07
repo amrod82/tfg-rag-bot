@@ -39,3 +39,7 @@ reranker:
   fusion: rrf
   rrf_k: 60
   dtype: float16
+
+juez:
+  modelo: qwen2.5:14b-instruct
+  host: http://127.0.0.1:11434
