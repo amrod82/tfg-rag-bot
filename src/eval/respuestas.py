@@ -47,6 +47,9 @@ def evaluar(conjunto: str, pregunta: dict, config: RagConfig, idioma: str = "es"
         "citas": resultado["citas"], 
         "avisos": resultado["avisos"], 
         "tiempos": registro["tiempos"],
+        "libro": pregunta.get("libro"),
+        "numeracion": pregunta.get("numeracion"),
+        "solapa_tow": pregunta.get("solapa_tow", False),
     }
 
 
