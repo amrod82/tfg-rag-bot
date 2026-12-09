@@ -26,11 +26,11 @@ def seleccionar_preguntas() -> list[tuple[str, dict]]:
     return pares
 
 
-def evaluar(conjunto: str, pregunta: dict, config: RagConfig, idioma: str = "es") -> Dict[str, Any]:
+def evaluar(conjunto: str, pregunta: dict, config: RagConfig, idioma: str = "es", incluir_faq: bool = False) -> Dict[str, Any]:
     """Responde una pregunta de evaluación y devuelve lo necesario para medirla."""
     texto = pregunta[IDIOMAS[idioma]]
 
-    filtro = FILTRO_SIN_FAQ if conjunto == "faq" else None
+    filtro = FILTRO_SIN_FAQ if conjunto == "faq" and not incluir_faq else None
     registro = responder(texto, config, idioma, filtro)
     
     resultado = registro["resultado"]
@@ -58,6 +58,7 @@ def main() -> None:
     parser.add_argument("--idioma", choices=list(IDIOMAS), default="es")
     parser.add_argument("--modelo", help="sustituye llm.modelo de rag.yaml (para T12)")
     parser.add_argument("--limite", type=int, help="evalúa solo las N primeras (pruebas)")
+    parser.add_argument("--incluir-faq", action="store_true", help="no quita el FAQ del índice (escenario realista)")
     args = parser.parse_args()
 
     config = aplicar_argumentos(cargar_config_rag(), args.modelo, None)
@@ -68,15 +69,21 @@ def main() -> None:
     evaluaciones = []
 
     for i, (conjunto, pregunta) in enumerate(preguntas_seleccionadas, start=1):
-        r = evaluar(conjunto, pregunta, config, args.idioma)
+        r = evaluar(conjunto, pregunta, config, args.idioma, args.incluir_faq)
         evaluaciones.append(r)
         print(f"[{i}/{len(preguntas_seleccionadas)}] {conjunto} {r['id']} encontrada={r['encontrada']} {r['tiempos']['total']:.1f}s", flush=True)
 
     nombre = config.llm.modelo.replace(":", "_").replace("/", "_")
-    destino = ruta_raiz() / "data/eval" / f"respuestas_{nombre}_{args.idioma}.json"
-    destino.write_text(json.dumps({"modelo": config.llm.modelo, "idioma": args.idioma,
-                                "umbral": config.recuperacion.umbral, "registros": evaluaciones},
-                                ensure_ascii=False, indent=2), encoding="utf-8")
+    sufijo = "_con_faq" if args.incluir_faq else ""
+    destino = ruta_raiz() / "data/eval" / f"respuestas_{nombre}_{args.idioma}{sufijo}.json"
+    destino.write_text(json.dumps({
+            "modelo": config.llm.modelo, 
+            "idioma": args.idioma,
+            "umbral": config.recuperacion.umbral,
+            "incluir_faq": args.incluir_faq,
+            "registros": evaluaciones,
+        }, 
+        ensure_ascii=False, indent=2), encoding="utf-8")                                
     
     print(f"Guardado en {destino}")
 
