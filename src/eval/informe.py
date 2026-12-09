@@ -85,6 +85,21 @@ def resumen_fuera(registros):
     return salida
 
 
+def resumen_juez(registros: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Notas del juez LLM del conjunto de reglas del reglamento o faq."""
+    juzgadas = [r for r in registros if "juicio" in r]
+    notas = Counter(r["juicio"]["nota"] for r in juzgadas)
+    n = len(juzgadas)
+    return {
+        "juzgadas": n,
+        "correcta": notas[2] / n if n else 0.0,
+        "parcial": notas[1] / n if n else 0.0,
+        "incorrecta": notas[0] / n if n else 0.0,
+        "media": sum(r["juicio"]["nota"] for r in juzgadas) / n if n else 0.0,
+        "correctas_total": notas[2] / len(registros) if registros else 0.0,
+    }
+
+
 def latencia(registros: List[Dict[str, Any]]) -> Dict[str, float]:
     """
         Mediana y p90 de la latencia total y del LLM.
@@ -113,6 +128,12 @@ def main() -> None:
         print(f"{conjunto:<11} n={s['n']}  respondidas {s['respondidas']:.1%}  "
             f"cita_correcta {s['cita_correcta']:.1%}  útil {s['util']:.1%}  "
             f"precisión {s['precision_citas']:.1%}  abstención falsa {dict(s['abstencion_falsa'])}")
+
+        if any("juicio" in r for r in regs):
+            j = resumen_juez(regs)
+            print(f"{'':<11} juez: {j['juzgadas']} juzgadas  correcta {j['correcta']:.1%}  "
+                f"parcial {j['parcial']:.1%}  incorrecta {j['incorrecta']:.1%}  "
+                f"media {j['media']:.2f}  correctas/total {j['correctas_total']:.1%}")
 
     for cat, s in resumen_fuera(registros).items():
         print(f"{cat:<11} n={s['n']}  abstención {s['abstencion']:.1%}  {dict(s['capas'])}")

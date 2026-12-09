@@ -7,7 +7,7 @@ preguntas usan "numeracion": "impresa", así que la página esperada es la que s
 """
 import pytest
 
-from eval.informe import capa, cita_correcta, resumen_dentro, resumen_fuera
+from eval.informe import capa, cita_correcta, resumen_dentro, resumen_fuera, resumen_juez
 
 RULEBOOK = "Warhammer The Old World - Rulebook.pdf"
 LIBRO = "Warhammer: The Old World (reglamento)"   # LIBRO_A_DOCUMENTO lo traduce a RULEBOOK
@@ -84,3 +84,14 @@ def test_resumen_fuera():
     assert dict(s["inexistente"]["capas"]) == {None: 1}      # None = respondió
     # Una categoría sin registros no rompe el resumen.
     assert s["otro_juego"]["n"] == 0 and s["otro_juego"]["abstencion"] == 0.0
+
+
+def test_resumen_juez():
+    regs = [reg(), reg(), reg(), reg(encontrada=False, avisos=["umbral"])]
+    for r, nota in zip(regs, (2, 1, 0)):
+        r["juicio"] = {"nota": nota, "motivo": "", "modelo": "x"}
+    j = resumen_juez(regs)
+    assert j["juzgadas"] == 3
+    assert j["correcta"] == pytest.approx(1 / 3)
+    assert j["media"] == pytest.approx(1.0)               # (2 + 1 + 0) / 3
+    assert j["correctas_total"] == pytest.approx(1 / 4)   # 1 correcta de 4 preguntas
