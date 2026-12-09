@@ -10,13 +10,14 @@ from pydantic.fields import Field
 
 from embeddings.config import RagConfig, cargar_config_rag
 from ingest.config import ruta_raiz
+from ingest.corpus import corpus_activo
 
 class Juicio(BaseModel):
     motivo: str = Field(description="Una o dos frases justificando la nota.")
     nota: int = Field(ge=0, le=2, description="2 correcta, 1 parcial, 0 incorrecta.")
 
 
-SISTEMA_JUEZ = """Eres un evaluador experto en las reglas de Warhammer: The Old World encargado de calificar respuestas de un asistente comparándolas estrictamente con una respuesta de referencia.
+SISTEMA_JUEZ = """Eres un evaluador experto en las reglas de {nombre} encargado de calificar respuestas de un asistente comparándolas estrictamente con una respuesta de referencia.
 
 REGLAS DE EVALUACIÓN:
 1. Fuente única de verdad: Evalúa ÚNICAMENTE comparando la respuesta del asistente contra la respuesta de referencia proporcionada. Ignora por completo tu conocimiento previo del juego, incluso si crees que la referencia está incompleta o equivocada.
@@ -30,10 +31,10 @@ ESCALA DE PUNTUACIÓN:
 
 FORMATO DE SALIDA:
 Devuelve ÚNICAMENTE un objeto JSON válido, sin bloques de código markdown, sin texto introductorio ni explicaciones fuera del JSON, siguiendo exactamente esta estructura y orden de claves:
-{
+{{
   "motivo": "Una o dos frases breves justificando la nota.",
   "nota": 2
-}"""
+}}"""
 
 
 def cargar(archivo: str) -> Dict[str, Any]:
@@ -58,7 +59,7 @@ def juzgar(r: Dict[str, Any], cliente: Client, config: RagConfig) -> dict:
                f"Respuesta de referencia: {r['respuesta_ref']}\n\n"
                f"Respuesta del asistente: {r['respuesta']}")
     resp = cliente.chat(config.juez.modelo,
-        messages=[{"role": "system", "content": SISTEMA_JUEZ},
+        messages=[{"role": "system", "content": SISTEMA_JUEZ.format(nombre=corpus_activo().nombre)},
                   {"role": "user", "content": usuario}],
         format=Juicio.model_json_schema(),
         options={"temperature": 0, "seed": 42})

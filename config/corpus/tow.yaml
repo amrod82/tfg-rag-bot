@@ -4,3 +4,13 @@ documentos: config/documentos.yaml
 ingest: config/ingest           # yaml de explore; los override en ingest/override
 coleccion: tow-rag-bot
 idioma_documentos: en
+atributos:
+  M: Movement
+  WS: Weapon Skill
+  BS: Ballistic Skill
+  S: Strength
+  T: Toughness
+  W: Wounds
+  I: Initiative
+  A: Attacks
+  Ld: Leadership

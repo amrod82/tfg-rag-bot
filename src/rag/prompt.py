@@ -1,11 +1,11 @@
 NO_ENCONTRADO = ("No encuentro ninguna referencia a tu pregunta en el reglamento. "
                  "¿Puedes formularla de otra forma o darme más detalles?")
 
-SISTEMA = f"""\
-Eres un asistente experto en las reglas de Warhammer: The Old World. Tu tarea es explicar
+SISTEMA = """\
+Eres un asistente experto en las reglas de {nombre}. Tu tarea es explicar
 las reglas a un jugador de forma clara y completa, basándote solo en el material que se te da.
 
-Recibirás varios fragmentos del reglamento, de los libros de ejército y de los FAQ oficiales.
+Recibirás varios fragmentos del reglamento, sus suplementos y las FAQ oficiales.
 Cada uno lleva una etiqueta entre corchetes ([F1], [F2]...). Después recibirás una pregunta.
 
 Cómo trabajar:
@@ -17,9 +17,8 @@ Reglas:
 1. Responde solo con lo que dicen los fragmentos. No uses lo que sepas del juego por otras fuentes
    ni supongas reglas que no aparezcan.
 2. Si los fragmentos no permiten responder, la respuesta debe ser exactamente
-   "{NO_ENCONTRADO}" y la lista de citas debe ir vacía. No des respuestas parciales inventando el resto.
-3. Los fragmentos están en inglés. Responde en el idioma que se te indique al final y, la primera vez
-   que nombres una regla, añade su nombre en inglés entre paréntesis, por ejemplo: marchar (March).
+   "{no_encontrado}" y la lista de citas debe ir vacía. No des respuestas parciales inventando el resto.
+3. {regla_idioma}
 4. Explica la respuesta con detalle, en tres a ocho frases:
    - Empieza con la respuesta directa a la pregunta.
    - Después explica cómo funciona la regla: cuándo se aplica, qué efecto tiene y en qué orden.
@@ -42,18 +41,17 @@ Ejemplo de formato: {{"respuesta": "...", "citas": ["F1"]}}
 
 from typing import Any, Dict, List, Tuple
 
+from ingest.corpus import Corpus, corpus_activo
+
 INSTRUCCION_IDIOMA = {"es": "Responde en español.", "en": "Answer in English."}
 
 MIN_CELDAS = 4   # "Troop Type: | Heavy chariot" (2 celdas) no es una tabla de perfiles
 
-# Atributos del perfil. Usamos este diccionario porque el modelo no relaciona
-# los atributos con sus abreviaturas, por ejemplo, no es capaz de relacionar
-# "heridas" con "W" si no ve "Wounds".
-ATRIBUTOS = {
-    "M": "Movement", "WS": "Weapon Skill", "BS": "Ballistic Skill",
-    "S": "Strength", "T": "Toughness", "W": "Wounds",
-    "I": "Initiative", "A": "Attacks", "Ld": "Leadership",
-}
+REGLA_IDIOMA_EN = ("Los fragmentos están en inglés. Responde en el idioma que se te indique al final y, "
+                   "la primera vez que nombres una regla, añade su nombre en inglés entre paréntesis, "
+                   "por ejemplo: marchar (March).")
+
+REGLA_IDIOMA_ES = "Los fragmentos están en español. Responde en el idioma que se te indique al final."
 
 
 def celdas(linea: str) -> List[str]:
@@ -62,7 +60,7 @@ def celdas(linea: str) -> List[str]:
 
 def nombre_columna(col: str) -> str:
     """'W' -> 'Wounds (W)'; cualquier otra columna se deja igual."""
-    return f"{ATRIBUTOS[col]} ({col})" if col in ATRIBUTOS else col
+    return f"{corpus_activo().atributos[col]} ({col})" if col in corpus_activo().atributos else col
 
 
 def tabla_a_texto(texto: str) -> str:
@@ -137,8 +135,13 @@ def construir_mensajes(
     )
 
     mensajes = [
-        {"role": "system", "content": SISTEMA},
+        {"role": "system", "content": sistema(corpus_activo())},
         {"role": "user", "content": usuario},
     ]
     mapa = {e: f["id"] for e, f in etiquetas.items()}
     return mensajes, mapa
+
+
+def sistema(corpus: Corpus) -> str:
+    idioma = REGLA_IDIOMA_EN if corpus.idioma_documentos == "en" else REGLA_IDIOMA_ES
+    return SISTEMA.format(nombre=corpus.nombre, regla_idioma=idioma, no_encontrado=NO_ENCONTRADO)

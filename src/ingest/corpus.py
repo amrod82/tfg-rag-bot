@@ -4,9 +4,10 @@ Corpus activo: qué juego (documentos, rutas y colección) usan la ingesta, el R
 Se elige con la variable de entorno CORPUS (por defecto, "tow"), que apunta a config/corpus/<CORPUS>.yaml.
 """
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
+from typing import Dict
 
 import yaml
 
@@ -24,6 +25,7 @@ class Corpus:
     ingest: str
     coleccion: str
     idioma_documentos: str = "en"
+    atributos: Dict[str, str] = field(default_factory=dict)
 
 
 @cache

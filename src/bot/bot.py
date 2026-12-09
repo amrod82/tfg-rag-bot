@@ -19,6 +19,7 @@ from ingest.utils import configurar_logging
 from rag.formato import formatear_salida
 from rag.servicio import guardar_registro, responder
 from rag.recuperacion import cargar_modelo, cargar_reranker
+from ingest.corpus import corpus_activo
 
 load_dotenv()
 configurar_logging()
@@ -44,9 +45,10 @@ def ids_permitidos(white_list: str) -> set[int]:
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
-        "Hola. Respondo dudas de reglas de Warhammer: The Old World a partir del reglamento, "
-        "los libros de ejército y las FAQ oficiales. Escríbeme tu pregunta en español o en inglés y "
-        "te responderé y diré de qué página sale la respuesta.")
+        f"Hola. Respondo dudas de reglas de {corpus_activo().nombre} a partir de su reglamento "
+        "y las FAQ oficiales. Escríbeme tu pregunta en español o en inglés y "
+        "te responderé y diré de qué página sale la respuesta."
+    )  
 
 
 async def preguntar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

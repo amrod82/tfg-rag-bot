@@ -10,6 +10,7 @@ from dataclasses import replace
 from typing import List, Optional
 
 from embeddings.config import RagConfig, cargar_config_rag
+from ingest.corpus import corpus_activo
 from rag.formato import formatear_salida
 from rag.servicio import guardar_registro, responder
 
@@ -24,7 +25,7 @@ def aplicar_argumentos(config: RagConfig, modelo: Optional[str], top_k: Optional
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Pregunta al asistente de reglas de Warhammer: The Old World.")
+    parser = argparse.ArgumentParser(description=f"Pregunta al asistente de reglas de {corpus_activo().nombre}.")
     parser.add_argument("pregunta", nargs="+", help="la pregunta (con o sin comillas)")
     parser.add_argument("--idioma", choices=["es", "en"], default="es", help="idioma de la respuesta")
     parser.add_argument("--modelo", help="modelo de Ollama (sustituye a llm.modelo de config/rag.yaml)")
