@@ -147,3 +147,34 @@ def test_limpiar_comprobar_rutas_prohibidas():
     # Prohibido: la raíz del proyecto
     with pytest.raises(RutaProhibida):
         comprobar([raiz])
+
+
+@pytest.fixture
+def usar_corpus(monkeypatch):
+    """Activa un corpus solo durante el test (CORPUS + caché de corpus_activo limpia antes y después)."""
+    from ingest.corpus import corpus_activo
+
+    def activar(clave):
+        monkeypatch.setenv("CORPUS", clave)
+        corpus_activo.cache_clear()
+
+    yield activar
+    corpus_activo.cache_clear()          # monkeypatch restaura CORPUS; la caché se limpia a mano
+
+
+def test_limpiar_no_toca_otro_corpus(usar_corpus):
+    raiz = ruta_raiz()
+
+    # Con tow (datos en data/), data/mansiones queda DENTRO de data/: aun así, prohibido.
+    usar_corpus("tow")
+    with pytest.raises(RutaProhibida):
+        comprobar([raiz / "data" / "mansiones" / "bloques" / "x.jsonl"])
+    comprobar([raiz / "data" / "bloques" / "x.jsonl"])                      # lo suyo, permitido
+
+    # Con mansiones, lo permitido es su carpeta, y las salidas de tow quedan fuera.
+    usar_corpus("mansiones")
+    comprobar([raiz / "data" / "mansiones" / "bloques" / "x.jsonl"])
+    with pytest.raises(RutaProhibida):
+        comprobar([raiz / "data" / "bloques" / "x.jsonl"])
+    with pytest.raises(RutaProhibida):
+        comprobar([raiz / "data" / "mansiones" / "pdf" / "Guia.pdf"])      # sus PDF, nunca

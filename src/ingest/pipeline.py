@@ -16,6 +16,7 @@ from ingest import chunk, explore, extract, verify
 from ingest.config import LayoutConfig, ruta_raiz
 from ingest.resumen import escribir_resumen_general
 from ingest.utils import configurar_logging
+from ingest.corpus import ruta_datos
 
 configurar_logging()
 logger = logging.getLogger(__name__)
@@ -25,7 +26,7 @@ PASOS = ["explore", "extract", "verify", "chunk"]
 
 def rutas_datos() -> Dict[str, Path]:
     datos = ruta_raiz() / "data"
-    return {n: datos / n for n in ("pdf", "exploracion", "bloques", "verificacion", "fragmentos")}
+    return {n: ruta_datos(n) for n in ("pdf", "exploracion", "bloques", "verificacion", "fragmentos")}
 
 
 def listar_pdfs(entrada: Path, nombre: Optional[str] = None) -> List[Path]:

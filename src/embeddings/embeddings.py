@@ -9,7 +9,7 @@ from qdrant_client import models
 
 from ingest.config import ruta_raiz
 from ingest.utils import configurar_logging, id_fragmento
-
+from ingest.corpus import ruta_datos
 from embeddings.qdrant import obtener_cliente, subir_puntos
 from embeddings.config import cargar_config_rag
 
@@ -67,7 +67,7 @@ def main() -> None:
             }
     )
 
-    origen = ruta_raiz() / "data/fragmentos"
+    origen = ruta_datos("fragmentos")
     rutas = sorted(origen.glob("*.jsonl"))
 
     lista_embeddings = list()    

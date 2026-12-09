@@ -82,6 +82,9 @@ def cargar_config_rag(archivo: str = "config/rag.yaml") -> RagConfig:
     qdrant = dict(datos["qdrant"])
     qdrant["url"] = os.getenv("QDRANT_URL", qdrant["url"])
 
+    from ingest.corpus import corpus_activo
+    qdrant["coleccion"] = corpus_activo().coleccion
+
     llm = dict(datos["llm"])
     llm["host"] = os.getenv("OLLAMA_HOST", llm["host"])
 

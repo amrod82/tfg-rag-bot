@@ -1,0 +1,6 @@
+nombre: "Las Mansiones de la Locura (2.ª edición)"
+datos: data/mansiones
+documentos: config/corpus/mansiones/documentos.yaml
+ingest: config/corpus/mansiones/ingest
+coleccion: mansiones
+idioma_documentos: es

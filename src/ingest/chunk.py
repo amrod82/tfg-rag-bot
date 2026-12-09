@@ -12,6 +12,7 @@ from tokenizers import Tokenizer
  
 from ingest.config import cargar_config, ruta_raiz
 from ingest.utils import configurar_logging, id_fragmento
+from ingest.corpus import ruta_datos
 
 import re
  
@@ -491,8 +492,8 @@ def main() -> None:
     parser.add_argument("--pdf", help="Nombre del PDF sin extensión; por defecto, todos.")
     args = parser.parse_args()
  
-    origen = ruta_raiz() / "data/bloques"
-    destino = ruta_raiz() / "data/fragmentos"
+    origen = ruta_datos("bloques")
+    destino = ruta_datos("fragmentos")
     config = ChunkConfig()
  
     rutas = sorted(origen.glob("*.jsonl"))

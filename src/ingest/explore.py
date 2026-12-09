@@ -8,9 +8,8 @@ from pathlib import Path
 from typing import Any, Dict, Iterator, List, Set, Tuple
 from ingest.config import LayoutConfig, ruta_raiz, ruta_config, cargar_documento
 from ingest.resumen import escribir_resumen, escribir_resumen_general
-from ingest.utils import (
-    calcular_sha256, configurar_logging, contar_bloques, es_negrita, normalizar,
-)
+from ingest.utils import calcular_sha256, configurar_logging, contar_bloques, es_negrita, normalizar
+from ingest.corpus import ruta_datos
 
 import pymupdf
 import yaml
@@ -265,8 +264,8 @@ def procesar_pdf(ruta: Path, directorio_salida: Path, layout_config: LayoutConfi
 
 
 def main() -> None:
-    entrada = ruta_raiz() / "data/pdf"
-    salida = ruta_raiz() / "data/exploracion"
+    entrada = ruta_datos("pdf")
+    salida = ruta_datos("exploracion")
     
     if not entrada.exists():
         logger.error(f"El directorio de entrada no existe: {entrada}")

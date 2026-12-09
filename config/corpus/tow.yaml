@@ -1,0 +1,6 @@
+nombre: "Warhammer: The Old World"
+datos: data                     # aquí están pdf/, bloques/, fragmentos/...
+documentos: config/documentos.yaml
+ingest: config/ingest           # yaml de explore; los override en ingest/override
+coleccion: tow-rag-bot
+idioma_documentos: en

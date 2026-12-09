@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 import yaml
 
@@ -16,10 +16,14 @@ class LayoutConfig:
     cursiva_flag: int = 1 << 1
 
 
-def ruta_config(pdf, carpeta="config/ingest"):
+def ruta_config(pdf, carpeta=None):
+    from ingest.corpus import corpus_activo
+    carpeta = carpeta or corpus_activo().ingest
     return ruta_raiz() / carpeta / f"{Path(pdf).stem}.yaml"
 
-def ruta_override(pdf, carpeta="config/ingest/override"):
+def ruta_override(pdf, carpeta=None):
+    from ingest.corpus import corpus_activo
+    carpeta = carpeta or f"{corpus_activo().ingest}/override"
     return ruta_raiz() / carpeta / f"{Path(pdf).stem}.override.yaml"
 
 
@@ -47,7 +51,7 @@ def fusionar(base, cambios):
     return resultado
 
 
-def cargar_config(pdf, carpeta="config/ingest"):
+def cargar_config(pdf, carpeta=None):
     """Devuelve la configuración de un PDF. Falla si aún no se ha explorado."""
     base_ruta = ruta_config(pdf, carpeta)
     override_ruta = ruta_override(pdf)
@@ -65,9 +69,12 @@ def cargar_config(pdf, carpeta="config/ingest"):
     return config
 
 
-def cargar_documento(pdf: Path, archivo: str = "config/documentos.yaml") -> Dict[str, Any]:
-    ruta = ruta_raiz() / archivo
+def cargar_documento(pdf: Path, archivo: Optional[str] = None) -> Dict[str, Any]:
+    from ingest.corpus import corpus_activo
+    ruta = ruta_raiz() / (archivo or corpus_activo().documentos)
+
     if not ruta.exists():
         return {}
+    
     datos = yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}
     return datos.get(Path(pdf).name, {})

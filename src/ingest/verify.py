@@ -27,6 +27,7 @@ import pymupdf
 
 from ingest.config import cargar_config, ruta_raiz, pagina_excluida
 from ingest.utils import configurar_logging
+from ingest.corpus import ruta_datos
 
 configurar_logging()
 logger = logging.getLogger(__name__)
@@ -359,9 +360,9 @@ def escribir_informe_general(resultados: List[Dict[str, Any]], directorio_salida
 
 def main() -> None:
     """Verifica todos los PDF de data/pdf que tengan JSONL en data/bloques."""
-    entrada = ruta_raiz() / "data/pdf"
-    bloques = ruta_raiz() / "data/bloques"
-    salida = ruta_raiz() / "data/verificacion"
+    entrada = ruta_datos("pdf")
+    bloques = ruta_datos("bloques")
+    salida = ruta_datos("verificacion")
 
     resultados = []
     for ruta in sorted(entrada.glob("*.pdf")):

@@ -24,6 +24,7 @@ from typing import Dict, List, Optional
 from ingest.config import ruta_raiz
 from ingest.pipeline import PASOS, rutas_datos
 from ingest.utils import configurar_logging
+from ingest.corpus import corpus_activo, todos_los_corpus
 
 configurar_logging()
 logger = logging.getLogger(__name__)
@@ -90,7 +91,7 @@ def objetivos(pdf: Optional[str] = None, desde: str = PASOS[0],
         resultado[paso] = sorted(c for c in candidatos if c.exists())
 
     if con_config and desde == PASOS[0]:
-        config = ruta_raiz() / "config" / "ingest"
+        config = ruta_raiz() / corpus_activo().ingest
         candidatos = sorted(config.glob("*.yaml")) if stem is None else [config / f"{stem}.yaml"]
         resultado["config"] = [c for c in candidatos if c.is_file() and _es_yaml_generado(c)]
 
@@ -99,14 +100,21 @@ def objetivos(pdf: Optional[str] = None, desde: str = PASOS[0],
 
 def comprobar(rutas: List[Path]) -> None:
     """
-    Salvaguarda: lanza RutaProhibida si alguna ruta no es una salida de la ingesta.
+        Salvaguarda: lanza RutaProhibida si alguna ruta no es una salida de la ingesta del corpus activo.
 
-    Permitido: bajo data/ o config/ingest/. Prohibido: data/pdf, data/eval,
-    config/ingest/override, documentos.yaml, rag.yaml y las propias carpetas raíz.
+        Permitido: lo que esté bajo la carpeta de datos o la de ingest del corpus activo
+        (por ejemplo data/ y config/ingest/ con tow; data/mansiones/ y config/corpus/mansiones/ingest/ con mansiones).
+        Prohibido: los PDF (pdf/), la evaluación (eval/), los override de maquetación (override/),
+        documentos.yaml, rag.yaml, las propias carpetas raíz y los datos de cualquier otro corpus que
+        quede dentro de la carpeta del activo (data/mansiones/ cuando el activo es tow).
     """
     raiz = ruta_raiz().resolve()
-    datos, ingest = raiz / "data", raiz / "config" / "ingest"
-    prohibidas = [datos / "pdf", datos / "eval", ingest / "override"]
+    corpus = corpus_activo()
+    datos, ingest = raiz / corpus.datos, raiz / corpus.ingest
+
+    otros = [raiz / c.datos for c in todos_los_corpus()
+         if c.clave != corpus.clave and not datos.is_relative_to(raiz / c.datos)]
+    prohibidas = [datos / "pdf", datos / "eval", ingest / "override", *otros]
     raices = {datos, ingest, *(p.resolve() for p in rutas_datos().values())}
 
     for ruta in rutas:

@@ -8,14 +8,13 @@ encabezados, párrafos y citas, ya limpios y ordenados.
 import json
 import logging
 from pathlib import Path
-from ingest.config import LayoutConfig, ruta_raiz, cargar_config
-from ingest.utils import (
-    bloque_en_zona, configurar_logging, es_cursiva, es_negrita, fusionar_zonas, solape,
-)
 from typing import Any, Dict, Iterator, Optional, List, Tuple
-import re
- 
+import re 
 import pymupdf
+
+from ingest.config import LayoutConfig, ruta_raiz, cargar_config
+from ingest.utils import bloque_en_zona, configurar_logging, es_cursiva, es_negrita, fusionar_zonas, solape
+from ingest.corpus import ruta_datos
  
 configurar_logging()
 logger = logging.getLogger(__name__)
@@ -746,9 +745,9 @@ def ordenar_registros(
  
 
 def main() -> None:
-    """Procesa todos los PDF de data/pdf y deja los JSONL en data/bloques."""
-    entrada = ruta_raiz() / "data/pdf"
-    salida = ruta_raiz() / "data/bloques"
+    """Procesa todos los PDF de data/pdf y deja los JSONL en data/bloques."""    
+    entrada = ruta_datos("pdf")
+    salida = ruta_datos("bloques")
  
     layout_config = LayoutConfig()
  
