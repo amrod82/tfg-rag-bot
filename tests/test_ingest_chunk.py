@@ -247,3 +247,21 @@ def test_resumir():
     fragmentos_con_duplicados = fragmentos + [{"id": "id-1", "tipo": "texto", "n_tokens": 200, "tiene_tabla": False, "seccion": []}]
     resumen_dup = resumir(fragmentos_con_duplicados, config)
     assert resumen_dup["ids_repetidos"] == 1
+
+
+def test_es_inicio_entrada_faq_en_espanol():
+    def abre(texto):
+        return es_inicio_entrada({"tipo": "parrafo", "texto": texto})
+
+    # Preguntas: "P. " o "P: "
+    assert abre("P. ¿Puede el Fuego propagarse a través de las paredes?") is True
+    assert abre("P: ¿Puede el Fuego propagarse a través de las paredes?") is True
+
+    # Errata: viñeta y página que se corrige
+    assert abre("•\t Página 16, Fuego: La última frase de este epígrafe debería decir") is True
+
+    # La respuesta no abre entrada: se queda en el fragmento de su pregunta
+    assert abre("R. No, el Fuego no se puede propagar a través de las paredes.") is False
+
+    # "Página N" en mitad de una frase tampoco
+    assert abre("Los efectos descritos en la Página 16 no cambian.") is False

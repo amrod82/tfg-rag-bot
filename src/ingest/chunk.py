@@ -21,16 +21,25 @@ logger = logging.getLogger(__name__)
 
 TIPOS_DOCUMENTO = ("reglamento", "libro_ejercito", "faq")
 
-# En los FAQ hay dos tipos de entradas: preguntas y correcciones.
-# Las preguntas siempre empiezan por Q:
-INICIO_PREGUNTA = re.compile(r"Q:\s")
+# Inicio de entrada en los FAQ con fragmentacion "entrada": cada pregunta
+# o errata va en su propio fragmento. Se comprueba al principio de cada párrafo.
+#
+# Formatos que se reconocen:
+#   - Games Workshop (inglés):   "Q: Can a unit..."
+#   - Asmodee (español):         "P. ¿Puede el Fuego..."  o  "P: ..."
+# La respuesta ("A:" / "R.") NO abre entrada: sigue en el mismo fragmento
+# que su pregunta, porque pregunta y respuesta solo tienen sentido juntas.
+INICIO_PREGUNTA = re.compile(r"(?:Q:|P[.:])\s")
 
-# Las correcciones siempre empiezan por '*' seguido por el nombre
-# de la regla que se está modificando y una palabra clave que indica el tipo de modificación. 
-# Por ejemplo: *Pillar of Fire: Change the third, fourth and fifth sentences of
-# the spell’s effect as follows (Warhammer The Old World - FAQ y Erratas.pdf)
+# Inicio de una errata o corrección del FAQ.
+#   1.ª alternativa, GW: "*Nombre de la regla*: Change/Add/Delete... ".
+#      Hasta 90 caracteres sin ":" ni salto de línea antes del verbo, para no
+#      confundirla con una frase normal que tenga dos puntos.
+#   2.ª alternativa, Asmodee: "• Página 16, Fuego: ...". Admite viñeta y
+#      espacios delante, porque la extracción del PDF a veces los conserva.
 INICIO_CORRECCION = re.compile(
     r"\*?[^:\n]{1,90}\*?:\s*(Change|Add|Delete|Replace|Remove|Insert|Reduce|Increase|Under)\b"
+    r"|[•\s]*Página\s+\d+"
 )
 
  
@@ -447,7 +456,7 @@ def procesar_archivo(ruta: Path, destino_dir: Path, config: ChunkConfig,
     """
     metadata = cargar_config(ruta)
     if "version" not in metadata:
-        logger.error("%s: falta 'version' en su yaml de config/ingest; se salta", ruta.stem)
+        logger.error("%s: falta 'version' en su yaml de config/corpus/<corpus>/ingest; se salta", ruta.stem)
         return None
 
     # si se te no existe la clave "tipo_documento" o no está definida en el yaml, 
