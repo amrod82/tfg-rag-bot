@@ -52,3 +52,10 @@ def test_tasas_por_idioma_y_grupo_vacio():
     t = tasas(REGS + [registro("faq", 0.9, idioma="en")], "rerank_max", 0.5, idioma="en")
     assert t["faq"] == 1.0
     assert t["reglamento"] is None and t["fuera"] is None
+
+
+def test_preguntas_del_corpus_existen():
+    from eval.umbral import cargar_preguntas
+    from ingest.corpus import corpus_activo
+    for archivo in corpus_activo().preguntas.values():
+        assert cargar_preguntas(archivo)      # cada fichero del yaml existe y no está vacío

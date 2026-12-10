@@ -7,9 +7,7 @@ import pytest
 from qdrant_client import models
 
 from eval.recuperacion import (
-    CORTES,
     K,
-    LIBRO_A_DOCUMENTO,
     acierta,
     comprobar_libros,
     evaluar,
@@ -33,7 +31,7 @@ def test_comprobar_libros_invalido():
     preguntas = [
         {"id": "q1", "libro": "Libro Desconocido 40k"},
     ]
-    with pytest.raises(ValueError, match="Libros sin documento en LIBRO_A_DOCUMENTO"):
+    with pytest.raises(ValueError, match="Libros sin documento en corpus_activo"):
         comprobar_libros(preguntas)
 
 

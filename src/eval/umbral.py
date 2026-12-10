@@ -14,22 +14,18 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 from ingest.config import ruta_raiz
+from ingest.corpus import corpus_activo, ruta_datos
 from rag.recuperacion import cargar_modelo, codificar_pregunta, buscar, reordenar
 
 from embeddings.qdrant import obtener_cliente
 from embeddings.config import cargar_config_rag
 
-CONJUNTOS = {
-    "reglamento": "questions_reglamento_v1.jsonl",
-    "faq": "questions_v2.jsonl",
-    "fuera": "questions_fuera_dominio.jsonl",
-}
 IDIOMAS = {"es": "pregunta", "en": "pregunta_original"}
 
 GRUPOS_DENTRO = ("reglamento", "faq")
 GRUPOS_FUERA = ("ajena", "otro_juego", "inexistente")
 
-DESTINO = "data/eval/umbral.json"
+DESTINO = "umbral.json"
 
 
 def cargar_preguntas(archivo: str) -> List[Dict[str, Any]]:
@@ -38,7 +34,7 @@ def cargar_preguntas(archivo: str) -> List[Dict[str, Any]]:
         si tienen páginas esperadas o no.
     """
 
-    ruta = ruta_raiz() / "eval" / archivo
+    ruta = ruta_raiz() / archivo
     with ruta.open(encoding="utf-8") as f:
         return [json.loads(linea) for linea in f if linea.strip()]
 
@@ -98,7 +94,7 @@ def puntuar(config) -> List[Dict[str, Any]]:
     qdrant = obtener_cliente()
 
     registros = []
-    for conjunto, archivo in CONJUNTOS.items():
+    for conjunto, archivo in corpus_activo().preguntas.items():
         preguntas = cargar_preguntas(archivo)
         print(f"{conjunto}: {len(preguntas)} preguntas × {len(IDIOMAS)} idiomas", flush=True)
 
@@ -134,11 +130,13 @@ def guardar(registros: List[Dict[str, Any]], config, segundos: float) -> None:
         "coleccion": config.qdrant.coleccion,
         "reranker": {"modelo": config.reranker.modelo, "candidatos": config.reranker.candidatos,
                      "dtype": config.reranker.dtype},
-        "conjuntos": CONJUNTOS,
+        "corpus": corpus_activo().clave,
+        "conjuntos": corpus_activo().preguntas,
         "segundos": round(segundos, 1),
         "registros": registros,
     }
-    destino = ruta_raiz() / DESTINO
+    
+    destino = ruta_datos("eval", DESTINO)
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(salida, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Guardado en {destino}")
@@ -151,7 +149,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.desde_json:
-        registros = json.loads((ruta_raiz() / DESTINO).read_text(encoding="utf-8"))["registros"]
+        registros = json.loads(ruta_datos("eval", DESTINO).read_text(encoding="utf-8"))["registros"]
     else:
         config = cargar_config_rag()
         inicio = time.perf_counter()

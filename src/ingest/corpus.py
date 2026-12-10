@@ -26,6 +26,8 @@ class Corpus:
     coleccion: str
     idioma_documentos: str = "en"
     atributos: Dict[str, str] = field(default_factory=dict)
+    libros: Dict[str, str] = field(default_factory=dict)      # valor de "libro" en las preguntas → nombre del PDF
+    preguntas: Dict[str, str] = field(default_factory=dict)   # conjunto → ruta del jsonl, desde la raíz del repositorio
 
 
 @cache

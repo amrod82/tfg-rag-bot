@@ -9,8 +9,7 @@ from pydantic import BaseModel
 from pydantic.fields import Field
 
 from embeddings.config import RagConfig, cargar_config_rag
-from ingest.config import ruta_raiz
-from ingest.corpus import corpus_activo
+from ingest.corpus import corpus_activo, ruta_datos
 
 class Juicio(BaseModel):
     motivo: str = Field(description="Una o dos frases justificando la nota.")
@@ -39,15 +38,15 @@ Devuelve ÚNICAMENTE un objeto JSON válido, sin bloques de código markdown, si
 
 def cargar(archivo: str) -> Dict[str, Any]:
     """Cargar un JSON de eval/respuestas.py y devolverlo como diccionario."""
-    ruta = ruta_raiz() / "data/eval" / archivo
+    ruta = ruta_datos("eval") / archivo
     with open(ruta, encoding="utf-8") as f:
         return json.load(f)
 
 
 def guardar(datos: Dict[str, Any], archivo: str) -> Path:
     """Reescribe data/eval/<archivo> con los juicios añadidos."""
-    ruta = ruta_raiz() / "data/eval" / archivo
-    
+    ruta = ruta_datos("eval") / archivo
+    ruta.parent.mkdir(parents=True, exist_ok=True)
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(datos, f, ensure_ascii=False, indent=2)
     

@@ -11,7 +11,7 @@ Conjuntos (en eval/):
 
 En los dos se excluyen los FAQ del índice, para que la pregunta no encuentre su propia
 entrada (fuga). Cada pregunta se evalúa en inglés (pregunta_original) y en español
-(pregunta). El resultado se guarda en data/eval/recuperacion_reglas.json.
+(pregunta). El resultado se guarda en la carpeta eval/ de los datos del corpus.
 """
 import argparse
 import json
@@ -24,35 +24,21 @@ from qdrant_client import models
 from embeddings.config import cargar_config_rag, RagConfig
 from ingest.config import cargar_config, ruta_raiz
 from rag.recuperacion import a_fragmentos, reordenar
+from ingest.corpus import corpus_activo, ruta_datos
 
 K = 10
 CORTES = (1, 3, 5, 10)
 
-CONJUNTOS: Dict[str, str] = {
-    "faq": "questions_v2.jsonl",
-    "reglamento": "questions_reglamento_v1.jsonl",
-}
-
 # Campo de cada pregunta que se usa como consulta en cada idioma.
 IDIOMAS: Dict[str, str] = {"en": "pregunta_original", "es": "pregunta"}
 
-# Valor de "libro" en las preguntas -> valor de "documento" en el payload de Qdrant.
-# Lista los libros con: jq -r .libro eval/questions_v1.jsonl | sort | uniq -c
-LIBRO_A_DOCUMENTO: Dict[str, str] = {
-    "Warhammer: The Old World (reglamento)": "Warhammer The Old World - Rulebook.pdf",
-    "Forces of Fantasy": "Forces of Fantasy.pdf",
-    "Ravening Hordes": "Ravening Hordes.pdf",
-}
 
-# Todo menos los FAQ (así entran también los libros de ejército, sea cual sea su tipo_documento).
+# Todo menos los FAQ, sea cual sea el juego: el reglamento, los libros de ejército, etc.
 FILTRO_SIN_FAQ = models.Filter(
-    must = [
-        models.FieldCondition(key="tipo_documento", match=models.MatchAny(any=["reglamento", "libro_ejercito"]))
-    ]
+    must_not=[models.FieldCondition(key="tipo_documento", match=models.MatchValue(value="faq"))]
 )
 
-DESTINO = "data/eval/recuperacion_reglas.json"
-
+DESTINO = "recuperacion_reglas.json"
 
 @cache
 def desfase(documento: str) -> int:
@@ -60,9 +46,14 @@ def desfase(documento: str) -> int:
     return cargar_config(documento).get("desfase_pagina_impresa", 0)
 
 
+def documento_de(libro: str) -> str:
+    """PDF donde están las páginas esperadas de las preguntas de ese libro (según el corpus activo)."""
+    return corpus_activo().libros[libro]
+
+
 def cargar_preguntas(archivo: str) -> List[Dict[str, Any]]:
     """Preguntas de eval/<archivo> que tienen páginas esperadas."""
-    ruta = ruta_raiz() / "eval" / archivo
+    ruta = ruta_raiz() / archivo
     with ruta.open(encoding="utf-8") as f:
         preguntas = [json.loads(linea) for linea in f if linea.strip()]
     evaluables = [p for p in preguntas if p.get("paginas")]
@@ -71,10 +62,10 @@ def cargar_preguntas(archivo: str) -> List[Dict[str, Any]]:
 
 
 def comprobar_libros(preguntas: List[Dict[str, Any]]) -> None:
-    """Falla si alguna pregunta tiene un libro sin documento asignado en LIBRO_A_DOCUMENTO."""
-    desconocidos = {p["libro"] for p in preguntas} - LIBRO_A_DOCUMENTO.keys()
+    """Falla si alguna pregunta tiene un libro sin documento asignado en corpus_activo().libros.keys()."""
+    desconocidos = {p["libro"] for p in preguntas} - set(corpus_activo().libros.keys())
     if desconocidos:
-        raise ValueError(f"Libros sin documento en LIBRO_A_DOCUMENTO: {sorted(desconocidos)}")
+        raise ValueError(f"Libros sin documento en corpus_activo().libros: {sorted(desconocidos)}")
 
 
 def paginas_esperadas(pregunta: Dict[str, Any]) -> List[int]:
@@ -86,13 +77,13 @@ def paginas_esperadas(pregunta: Dict[str, Any]) -> List[int]:
     """
     if pregunta.get("numeracion", "pdf") == "impresa":
         return list(pregunta["paginas"])
-    d = desfase(LIBRO_A_DOCUMENTO[pregunta["libro"]])
+    d = desfase(documento_de(pregunta["libro"]))
     return [p + d for p in pregunta["paginas"]]
 
 
 def acierta(payload: Dict[str, Any], pregunta: Dict[str, Any]) -> bool:
     """True si el fragmento es del documento esperado y cubre alguna de las páginas esperadas."""
-    if payload["documento"] != LIBRO_A_DOCUMENTO[pregunta["libro"]]:
+    if payload["documento"] != documento_de(pregunta["libro"]):
         return False
     return any(payload["pagina_inicio"] <= p <= payload["pagina_fin"]
                for p in paginas_esperadas(pregunta))
@@ -128,7 +119,7 @@ def distancia_paginas(payload: Dict[str, Any], esperadas: List[int]) -> int:
 def imprimir_fallo(etiqueta: str, pregunta: Dict[str, Any], frags: List[Dict[str, Any]]) -> None:
     """Muestra una pregunta fallida y los K fragmentos recuperados, para ver por qué falla."""
     esperadas = paginas_esperadas(pregunta)
-    documento = LIBRO_A_DOCUMENTO[pregunta["libro"]]
+    documento = documento_de(pregunta["libro"])
     print(f"\n{etiqueta}  {pregunta['id']}  esperadas={pregunta['paginas']} "
           f"({pregunta.get('numeracion', 'pdf')})  en_payload={esperadas}  [{documento}]")
     campo = IDIOMAS.get(etiqueta.rsplit("/", 1)[-1], "pregunta_original")
@@ -186,13 +177,18 @@ def evaluar(qdrant, coleccion: str, vectores, preguntas: List[Dict[str, Any]], e
     }
 
 
+def conjuntos() -> Dict[str, str]:
+    """Conjuntos con páginas esperadas (faq y reglamento) que tenga el corpus activo."""
+    return {k: v for k, v in corpus_activo().preguntas.items() if k in ("faq", "reglamento")}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evalúa la recuperación por conjunto e idioma.")
-    parser.add_argument("--conjunto", choices=[*CONJUNTOS, "todos"], default="todos")
+    parser.add_argument("--conjunto", choices=[*conjuntos(), "todos"], default="todos")
     parser.add_argument("--rerank", action="store_true", help="Reordena con el reranker de rag.yaml")
     parser.add_argument("--salida", help="nombre del JSON en data/eval/ (por defecto, el automático)")
     args = parser.parse_args()
-    nombres = list(CONJUNTOS) if args.conjunto == "todos" else [args.conjunto]
+    nombres = list(conjuntos()) if args.conjunto == "todos" else [args.conjunto]
 
     # Importaciones pesadas aquí, para que los tests de las funciones no carguen torch ni Qdrant.
     import torch
@@ -221,7 +217,7 @@ def main() -> None:
     resultados: Dict[str, Dict[str, Any]] = {}
 
     for nombre in nombres:
-        preguntas = cargar_preguntas(CONJUNTOS[nombre])
+        preguntas = cargar_preguntas(conjuntos()[nombre])
         comprobar_libros(preguntas)
         resultados[nombre] = {}
         for idioma, campo in IDIOMAS.items():
@@ -232,12 +228,13 @@ def main() -> None:
             )
 
     if args.salida:
-        destino = ruta_raiz() / "data/eval" / args.salida
+        nombre = args.salida
     elif args.rerank:
         sufijo = "_rerank" if config.reranker.fusion == "ninguna" else f"_rerank_{config.reranker.fusion}"
-        destino = ruta_raiz() / DESTINO.replace(".json", f"{sufijo}.json")
+        nombre = DESTINO.replace(".json", f"{sufijo}.json")
     else:
-        destino = ruta_raiz() / DESTINO
+        nombre = DESTINO
+    destino = ruta_datos("eval", nombre)
     
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps({
@@ -250,7 +247,8 @@ def main() -> None:
                     "rrf_k": config.reranker.rrf_k}
                    if args.rerank else None),
         "coleccion": config.qdrant.coleccion,
-        "desfases": {doc: desfase(doc) for doc in LIBRO_A_DOCUMENTO.values()},
+        "corpus": corpus_activo().clave,
+        "desfases": {doc: desfase(doc) for doc in corpus_activo().libros.values()},
         "resultados": resultados,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     

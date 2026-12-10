@@ -3,22 +3,16 @@ import json
 from typing import Any, Dict
 
 from embeddings.config import cargar_config_rag, RagConfig
-from ingest.config import ruta_raiz
 from eval.umbral import cargar_preguntas
 from eval.recuperacion import IDIOMAS, FILTRO_SIN_FAQ
 from rag.servicio import responder
 from rag.cli import aplicar_argumentos
-
-CONJUNTOS = {
-    "reglamento": "questions_reglamento_v1.jsonl",
-    "faq": "questions_v2.jsonl",
-    "fuera": "questions_fuera_dominio.jsonl",
-}
+from ingest.corpus import corpus_activo, ruta_datos
 
 
 def seleccionar_preguntas() -> list[tuple[str, dict]]:
     pares = []
-    for conjunto, archivo in CONJUNTOS.items():
+    for conjunto, archivo in corpus_activo().preguntas.items():
         preguntas = cargar_preguntas(archivo)
         if conjunto == "faq":
             preguntas = [p for p in preguntas if p.get("revisado")]
@@ -75,7 +69,8 @@ def main() -> None:
 
     nombre = config.llm.modelo.replace(":", "_").replace("/", "_")
     sufijo = "_con_faq" if args.incluir_faq else ""
-    destino = ruta_raiz() / "data/eval" / f"respuestas_{nombre}_{args.idioma}{sufijo}.json"
+    destino = ruta_datos("eval") / f"respuestas_{nombre}_{args.idioma}{sufijo}.json"
+    destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps({
             "modelo": config.llm.modelo, 
             "idioma": args.idioma,

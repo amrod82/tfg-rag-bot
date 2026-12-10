@@ -11,14 +11,14 @@ from typing import Any, Dict, List, Optional
 from collections import Counter
 
 from eval.recuperacion import acierta
-from ingest.config import ruta_raiz
+from ingest.corpus import ruta_datos
 
 def cargar_respuestas(archivo: str) -> List[Dict[str, Any]]:
     """
         Carga las respuestas de eval/respuestas.py.
     """
 
-    ruta = ruta_raiz() / "data/eval" / archivo
+    ruta = ruta_datos("eval") / archivo
     with ruta.open(encoding="utf-8") as f:
         return json.load(f)["registros"]
 

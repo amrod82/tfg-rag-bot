@@ -22,9 +22,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 from eval.informe import cargar_respuestas
-from ingest.config import ruta_raiz
+from ingest.corpus import ruta_datos
 
-DESTINO = "data/eval/validacion_manual.csv"
+DESTINO = "validacion_manual.csv"
 CONJUNTOS = ("reglamento", "faq")
 COLUMNAS = ("id", "conjunto", "pregunta", "respuesta_ref", "respuesta", "nota_humana")
 SEMILLA = 42
@@ -54,7 +54,7 @@ def fila(r: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def exportar(archivo: str, n: int) -> Path:
-    destino = ruta_raiz() / DESTINO
+    destino = ruta_datos("eval", DESTINO)
     if destino.exists():
         # Nunca se sobrescribe: contendría las notas manuales.
         raise FileExistsError(f"{destino} ya existe; bórralo o renómbralo si quieres generar otra muestra")
@@ -107,7 +107,7 @@ def confusion(pares_: List[Tuple[int, int]]) -> Dict[Tuple[int, int], int]:
 
 
 def comparar(archivo: str) -> None:
-    with (ruta_raiz() / DESTINO).open(encoding="utf-8-sig", newline="") as f:
+    with (ruta_datos("eval", DESTINO)).open(encoding="utf-8-sig", newline="") as f:
         filas = list(csv.DictReader(f))
     registros = cargar_respuestas(archivo)
     p = pares(registros, filas)
