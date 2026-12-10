@@ -96,6 +96,9 @@ def test_es_negrita():
     assert es_negrita({"flags": 0, "font": "CaslonAntique-Bold"}, cfg) is True
     # Ni flag ni nombre
     assert es_negrita({"flags": 0, "font": "CaslonAntique-Regular"}, cfg) is False
+    # Fuente de títulos declarada en el override
+    cfg = LayoutConfig(fuentes_titulo=("OldNewspaperTypes-SC700",))
+    assert es_negrita({"flags": 0, "font": "OldNewspaperTypes-SC700"}, cfg) is True
 
 
 def test_es_cursiva():

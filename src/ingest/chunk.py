@@ -357,7 +357,11 @@ def construir_fragmento(grupo: List[Dict[str, Any]], metadata: Dict[str, Any],
     """
     seccion = list(commonprefix([r["ruta"] for r in grupo]))
     seccion_txt = " > ".join(seccion)
+    
     texto = "\n\n".join(r["texto"] for r in grupo)
+    # El guion blando (\xad) marca un corte de palabra al final de línea: se quita y se une.
+    texto = re.sub(r"\xad\s*", "", texto)
+
     subsecciones = list(dict.fromkeys(r["ruta"][len(seccion)] for r in grupo
                                       if len(r["ruta"]) > len(seccion)))
     cabecera = "\n".join(c for c in (seccion_txt, "; ".join(subsecciones)) if c)

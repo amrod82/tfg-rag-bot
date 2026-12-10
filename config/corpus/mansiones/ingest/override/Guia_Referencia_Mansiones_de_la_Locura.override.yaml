@@ -1,0 +1,4 @@
+fuentes_titulo: [OldNewspaperTypes-SC700]
+encabezados_pt: {1: 24.0, 2: 20.0, 3: 18.0, 4: 14.0}   # nivel: tamaño del título
+paginas_excluidas:
+  - [23, 23]      # índice alfabético: solo términos y números de página

@@ -14,6 +14,7 @@ class LayoutConfig:
     volcar_imagenes: bool = False
     negrita_flag: int = 1 << 4
     cursiva_flag: int = 1 << 1
+    fuentes_titulo: tuple = ()   # fuentes que cuentan como negrita aunque el PDF no las marque
 
 
 def ruta_config(pdf, carpeta=None):

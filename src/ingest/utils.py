@@ -40,7 +40,8 @@ def normalizar(texto: str) -> str:
 
 
 def es_negrita(span: Dict[str, Any], config: LayoutConfig) -> bool:
-    return bool(span["flags"] & config.negrita_flag) or "bold" in span["font"].lower()
+    return (bool(span["flags"] & config.negrita_flag) or "bold" in span["font"].lower()
+        or span["font"] in config.fuentes_titulo)
 
 
 def es_cursiva(span: Dict[str, Any], config: LayoutConfig) -> bool:

@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterator, Optional, List, Tuple
 import re 
 import pymupdf
+from dataclasses import replace
 
 from ingest.config import LayoutConfig, ruta_raiz, cargar_config
 from ingest.utils import bloque_en_zona, configurar_logging, es_cursiva, es_negrita, fusionar_zonas, solape
@@ -148,6 +149,9 @@ def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> N
         layout_config (LayoutConfig): Parámetros para detectar negrita y cursiva.
     """
     config = cargar_config(ruta)
+
+    # Hay editoriales que distinguen los títulos por la fuente y no por la negrita.
+    layout_config = replace(layout_config, fuentes_titulo=tuple(config.get("fuentes_titulo", ())))
  
     # El YAML guarda nivel -> tamaño ({1: 24.0, 2: 12.0, 3: 10.0}). Aquí hace falta
     # al revés, tamaño -> nivel, porque lo que se conoce de cada línea es su tamaño.
