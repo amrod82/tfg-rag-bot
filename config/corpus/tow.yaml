@@ -1,8 +1,8 @@
 nombre: "Warhammer: The Old World"
 datos: data                     # aquí están pdf/, bloques/, fragmentos/...
-documentos: config/documentos.yaml
-ingest: config/ingest           # yaml de explore; los override en ingest/override
-coleccion: tow-rag-bot
+documentos: config/corpus/tow/documentos.yaml
+ingest: config/corpus/tow/ingest           # yaml de explore; los override en ingest/override
+coleccion: tfg-rag-bot
 idioma_documentos: en
 libros:   # "libro" de las preguntas → PDF de su página esperada (solo libros de reglas, los FAQ no hacen falta)
   "Warhammer: The Old World (reglamento)": "Warhammer The Old World - Rulebook.pdf"

@@ -7,9 +7,9 @@ Sin --si solo muestra lo que borraría. Con --si lo borra.
 
 Por defecto actúa sobre data/exploracion, data/bloques, data/verificacion y
 data/fragmentos (las carpetas se conservan, se vacían). Nunca toca data/pdf,
-data/eval, config/documentos.yaml, config/rag.yaml ni config/ingest/override/.
+data/eval, config/corpus/<corpus>/documentos.yaml, config/rag.yaml ni config/corpus/<corpus>/ingest/override/.
 
-Con --con-config borra también los YAML que explore.py deja en config/ingest/
+Con --con-config borra también los YAML que explore.py deja en config/corpus/<corpus>/ingest/
 (solo los que empiezan por su cabecera "# Generado por explore.py"). Sin ellos,
 explore vuelve a analizar los PDF aunque no hayan cambiado, igual que con
 tow-ingest --forzar.
@@ -68,7 +68,7 @@ def objetivos(pdf: Optional[str] = None, desde: str = PASOS[0],
     Args:
         pdf (str | None): PDF concreto (con o sin .pdf); None para todos.
         desde (str): Paso desde el que se borra; los anteriores se conservan.
-        con_config (bool): Incluir los YAML generados de config/ingest (solo si se borra explore).
+        con_config (bool): Incluir los YAML generados de config/corpus/<corpus>/ingest (solo si se borra explore).
 
     Returns:
         Dict[str, List[Path]]: Rutas existentes por paso, ordenadas. "config" aparte.
@@ -103,7 +103,7 @@ def comprobar(rutas: List[Path]) -> None:
         Salvaguarda: lanza RutaProhibida si alguna ruta no es una salida de la ingesta del corpus activo.
 
         Permitido: lo que esté bajo la carpeta de datos o la de ingest del corpus activo
-        (por ejemplo data/ y config/ingest/ con tow; data/mansiones/ y config/corpus/mansiones/ingest/ con mansiones).
+        (por ejemplo data/ y config/corpus/<corpus>/ingest/ con tow; data/mansiones/ y config/corpus/mansiones/ingest/ con mansiones).
         Prohibido: los PDF (pdf/), la evaluación (eval/), los override de maquetación (override/),
         documentos.yaml, rag.yaml, las propias carpetas raíz y los datos de cualquier otro corpus que
         quede dentro de la carpeta del activo (data/mansiones/ cuando el activo es tow).
@@ -173,7 +173,7 @@ def main() -> None:
     parser.add_argument("--desde", choices=PASOS, default=PASOS[0],
                         help="Borra lo de este paso y los siguientes; los anteriores se conservan.")
     parser.add_argument("--con-config", action="store_true",
-                        help="Borra también los YAML generados por explore en config/ingest (nunca los override).")
+                        help="Borra también los YAML generados por explore en config/corpus/<corpus>/ingest (nunca los override).")
     parser.add_argument("--si", action="store_true", help="Borra de verdad (sin esto, solo vista previa).")
     args = parser.parse_args()
     sys.exit(ejecutar(args.pdf, args.desde, args.con_config, args.si))

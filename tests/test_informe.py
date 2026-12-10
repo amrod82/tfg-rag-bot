@@ -3,7 +3,7 @@ Pruebas unitarias para eval.informe: capas, citas y resúmenes (sin GPU).
 
 Los registros son inventados y tienen la misma forma que los de eval.respuestas. Todas las
 preguntas usan "numeracion": "impresa", así que la página esperada es la que se escribe
-(acierta() no aplica desfase) y el resultado no depende de config/documentos.yaml.
+(acierta() no aplica desfase) y el resultado no depende de config/corpus/tow/documentos.yaml.
 """
 import pytest
 

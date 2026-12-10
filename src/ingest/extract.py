@@ -1,7 +1,7 @@
 """
 Extracción del texto de los PDF en orden de lectura (T6, paso 2).
  
-Para cada PDF de data/pdf lee su configuración (config/ingest/<pdf>.yaml, generada
+Para cada PDF de data/pdf lee su configuración (config/corpus/<corpus>/ingest/<pdf>.yaml, generada
 por explore.py) y escribe data/bloques/<pdf>.jsonl con un registro por línea:
 encabezados, párrafos y citas, ya limpios y ordenados.
 """

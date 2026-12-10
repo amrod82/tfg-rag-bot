@@ -116,7 +116,7 @@ def test_limpiar_comprobar_rutas_permitidas():
     rutas_seguras = [
         raiz / "data" / "bloques" / "test.jsonl",
         raiz / "data" / "fragmentos" / "test.jsonl",
-        raiz / "config" / "ingest" / "test.yaml",
+        raiz / "config" / "corpus" / "tow" / "ingest" / "test.yaml",
     ]
     # No debe lanzar excepción
     comprobar(rutas_seguras)
@@ -133,13 +133,13 @@ def test_limpiar_comprobar_rutas_prohibidas():
     with pytest.raises(RutaProhibida):
         comprobar([raiz / "data" / "eval" / "recuperacion_reglas.json"])
 
-    # Prohibido: config/ingest/override (overrides manuales de maquetación)
+    # Prohibido: config/corpus/tow/ingest/override (overrides manuales de maquetación)
     with pytest.raises(RutaProhibida):
-        comprobar([raiz / "config" / "ingest" / "override" / "custom.yaml"])
+        comprobar([raiz / "config" / "corpus" / "tow" / "ingest" / "override" / "custom.yaml"])
 
     # Prohibido: ficheros clave de configuración raíz
     with pytest.raises(RutaProhibida):
-        comprobar([raiz / "config" / "documentos.yaml"])
+        comprobar([raiz / "config" / "corpus" / "tow" / "documentos.yaml"])
 
     with pytest.raises(RutaProhibida):
         comprobar([raiz / "config" / "rag.yaml"])

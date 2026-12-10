@@ -11,12 +11,17 @@ __pycache__/
 # Secretos (QDRANT_API_KEY del compose)
 .env
 
-# YAML generados por explore.py (se regeneran); los override sí se versionan
-config/ingest/*.yaml
-!config/ingest/override/
+# YAML generados por explore.py (se regeneran); los override sí se versionan 
+# -> ahora hacen referencia al objeto principal de estudio Warhammer: The Old World
+config/corpus/tow/ingest/*.yaml
+!config/corpus/tow/ingest/override/
 
 # Editores
 .vscode/
 .idea/
 
 base_embedding_model/
+
+#Ejemplo de cómo ignorar los yamls generados por explore.py de todos los corpus, pero versionar los overrides
+config/corpus/*/ingest/*.yaml
+!config/corpus/*/ingest/override/
