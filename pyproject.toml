@@ -3,9 +3,9 @@ requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tow-rag-bot"
+name = "tfg-rag-bot"
 version = "0.1.0"
-description = "RAG sobre los reglamentos de Warhammer: The Old World"
+description = "RAG sobre reglamentos de juegos. Usamos de ejemplo Warhammer: The Old World"
 requires-python = ">=3.10"
 dependencies = [
     "pymupdf==2.0",
@@ -19,23 +19,28 @@ rag = [
     "torch==2.15.0",
     "transformers==5.22.2",
     "sentence-transformers==6.3.0",
-    "datasets==5.2.0",
-    "accelerate==1.15.0",
     "qdrant-client==1.20.0",
     "python-dotenv==1.2.4",
     "ollama==0.6.3",
     "python-telegram-bot==22.8",
+    "pydantic==2.13.2",
+]
+# Ajuste fino del modelo de embeddings (no lo usa la aplicación).
+finetune = [
+    "datasets==5.2.0",
+    "accelerate==1.15.0",
 ]
 
 [project.scripts]
-tow-ingest = "ingest.pipeline:main"
-tow-explore = "ingest.explore:main"
-tow-extract = "ingest.extract:main"
-tow-verify  = "ingest.verify:main"
-tow-chunk   = "ingest.chunk:main"
-tow-clean   = "ingest.limpiar:main"
-tow-embeddings = "embeddings.embeddings:main"
-tow-bot = "bot.bot:main"
+tfg-ingest = "ingest.pipeline:main"
+tfg-explore = "ingest.explore:main"
+tfg-extract = "ingest.extract:main"
+tfg-verify  = "ingest.verify:main"
+tfg-chunk   = "ingest.chunk:main"
+tfg-clean   = "ingest.limpiar:main"
+tfg-embeddings = "embeddings.embeddings:main"
+tfg-bot = "bot.bot:main"
+tfg-ask = "rag.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

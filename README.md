@@ -1,20 +1,213 @@
-## Instalación
+# tfg-rag-bot
 
-Requiere Python 3.10. Desde la raíz del proyecto:
+Asistente de reglas de juegos, usaremos de ejemplo *Warhammer: The Old World*, basado en RAG local: los PDF de reglas se
+fragmentan, se indexan en Qdrant con embeddings `BAAI/bge-m3` y un LLM servido por Ollama
+responde citando las páginas. Se usa desde la línea de comandos o como bot de Telegram.
+
+```
+PDF → tfg-ingest (explore · extract · verify · chunk) → data/fragmentos
+    → tfg-embeddings (bge-m3) → Qdrant
+pregunta → bge-m3 + Qdrant → reranker bge-reranker-v2-m3 → LLM (Ollama) → respuesta con citas
+```
+
+## 1. Requisitos
+
+- Linux o WSL2 con Python 3.10 o superior.
+- Docker con el plugin `compose` (Qdrant y, opcionalmente, Ollama).
+- GPU NVIDIA con CUDA para los embeddings y el reranker (`dispositivo: cuda` en
+  `config/rag.yaml`). Sin GPU, cambia `dispositivo` a `cpu` en `embeddings` y `reranker`.
+- Un servidor Ollama con el LLM (en local o en otra máquina, ver el paso 4).
+- Los PDF de reglas. **No se incluyen en el repositorio** porque tienen copyright.
+
+## 2. Instalación
+
+Desde la raíz del proyecto:
 
 ```bash
-python3.10 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
 | Para qué | Comando |
 |---|---|
 | Solo ingesta | `pip install -e .` |
-| Ingesta y tests | `pip install -e ".[dev]"` |
-| Proyecto completo (embeddings, base vectorial) | `pip install -e ".[dev,rag]"` |
+| Solo ingesta y sus tests | `pip install -e ".[dev]"` (y `pytest tests/test_ingest_*.py`) |
+| Proyecto completo y todos los tests | `pip install -e ".[dev,rag]"` |
 
-La instalación debe ser editable (`-e`): el código localiza `data/` y `config/`
-a partir de su propia ubicación en `src/`.
+La instalación debe ser editable (`-e`): el código localiza `data/` y `config/` a partir de
+su propia ubicación en `src/`. Los comandos se lanzan desde la raíz del repositorio.
 
 Sin GPU, instala antes torch para CPU:
 `pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`
+
+Los modelos `BAAI/bge-m3` y `BAAI/bge-reranker-v2-m3` se descargan de Hugging Face la
+primera vez que se usan (unos 4,5 GB en `~/.cache/huggingface`).
+
+## 3. Secretos y variables de entorno
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Uso |
+|---|---|
+| `QDRANT_API_KEY` | Clave de Qdrant. La usan el contenedor y el cliente. Elige una cualquiera. |
+| `TELEGRAM_BOT_TOKEN` | Token del bot que da @BotFather (solo para el bot). |
+| `TELEGRAM_USUARIOS_PERMITIDOS` | IDs numéricos de usuario separados por comas. Vacío = nadie. |
+| `TELEGRAM_GRUPOS_PERMITIDOS` | IDs de grupo (empiezan por `-100`). Vacío = ningún grupo. |
+
+Estas variables, opcionales, se exportan en la shell y tienen prioridad sobre `config/rag.yaml`:
+
+| Variable | Sustituye a |
+|---|---|
+| `QDRANT_URL` | `qdrant.url` (por defecto `http://127.0.0.1:6333`) |
+| `OLLAMA_HOST` | `llm.host` (por defecto `http://127.0.0.1:11434`); no afecta a `juez.host` |
+| `CORPUS` | juego activo, `config/corpus/<CORPUS>.yaml` (por defecto `tow`) |
+
+## 4. Servicios: Qdrant y Ollama
+
+Qdrant (escucha solo en `127.0.0.1:6333`, datos en el volumen `qdrant_data`):
+
+```bash
+docker compose up -d vectordb
+```
+
+Si Qdrant arranca sin puerto en WSL con Docker Desktop ("ports are not available"), es el
+rango de puertos que Windows reserva. Desde un PowerShell de administrador:
+`net stop winnat; netsh int ipv4 add excludedportrange protocol=tcp startport=6333 numberofports=1; net start winnat`
+y vuelve a lanzar el `docker compose up`.
+
+Ollama, en una de estas dos formas:
+
+**a) En esta máquina** (contenedor con GPU en `127.0.0.1:11434`, el valor por defecto):
+
+```bash
+docker compose up -d ollama
+docker exec ollama ollama pull llama3.1:8b-instruct-q8_0
+docker exec ollama ollama pull qwen2.5:14b-instruct   # solo para el juez de la evaluación
+```
+
+**b) En otro servidor con GPU.** Allí se levanta el mismo `docker compose up -d ollama` y se
+descargan los modelos. El puerto de Ollama no tiene autenticación, así que no se abre a la red:
+se llega por un túnel SSH y se apunta el RAG a él.
+
+```bash
+ssh -N -L 127.0.0.1:11435:127.0.0.1:11434 usuario@servidor &
+export OLLAMA_HOST=http://127.0.0.1:11435
+```
+
+El modelo del LLM se cambia en `llm.modelo` de `config/rag.yaml` o con `--modelo` en la CLI.
+
+## 5. Datos: los PDF
+
+Copia los PDF en `data/pdf/` con exactamente estos nombres (son las claves de
+`config/corpus/tow/documentos.yaml`):
+
+- `Warhammer The Old World - Rulebook.pdf`
+- `Forces of Fantasy.pdf`
+- `Ravening Hordes.pdf`
+- `Warhammer The Old World - FAQ y Erratas.pdf`
+- `Forces Of Fantasy - FAQ y Erratas.pdf`
+- `Ravening Hordes - FAQ y Erratas.pdf`
+- `Ravening Hordes – Tomb Kings - FAQ y Erratas.pdf`
+- `Armies Of Grand Cathay - FAQ y Erratas.pdf`
+- `Arcane Journal - The War of Settra’s Fury.pdf`
+
+`config/corpus/tow/documentos.yaml` indica de cada PDF su tipo, el rango de páginas, el desfase con la
+numeración impresa y cómo se fragmenta. Las correcciones manuales de la exploración están en
+`config/corpus/tow/ingest/override/`.
+
+## 6. Ingesta: de PDF a fragmentos
+
+```bash
+tfg-ingest
+```
+
+Ejecuta los cuatro pasos sobre todos los PDF de `data/pdf/`:
+
+| Paso | Qué hace | Salida |
+|---|---|---|
+| `explore` | Analiza la maquetación (márgenes, cabeceras, versión) | `config/corpus/tow/ingest/<pdf>.yaml`, `data/exploracion/` |
+| `extract` | Extrae los bloques de texto | `data/bloques/<pdf>.jsonl` |
+| `verify` | Comprueba la cobertura frente al texto del PDF | `data/verificacion/` |
+| `chunk` | Fragmenta por secciones o entradas de FAQ (tokens de bge-m3) | `data/fragmentos/<pdf>.jsonl` |
+
+Opciones: `--pdf NOMBRE` (sin extensión) para un solo PDF, `--desde PASO` para retomar,
+`--forzar` para repetir la exploración y `--sin-verificar`. Cada paso tiene también su
+comando (`tfg-explore`, `tfg-extract`, `tfg-verify`, `tfg-chunk`).
+
+Para repetir la ingesta desde cero tras una corrección:
+
+```bash
+tfg-clean                 # muestra lo que borraría
+tfg-clean --si            # lo borra (nunca toca data/pdf, data/eval ni los override)
+```
+
+## 7. Indexación en Qdrant
+
+Con Qdrant levantado y `QDRANT_API_KEY` en `.env`:
+
+```bash
+tfg-embeddings
+```
+
+Calcula los embeddings de `data/fragmentos/` y los sube a la colección del corpus
+(`tfg-rag-bot`), que se crea si no existe. Al terminar compara el número de puntos con el
+de fragmentos. Si cambias el modelo de embeddings en `config/rag.yaml`, hay que reindexar.
+
+## 8. Uso
+
+### Línea de comandos
+
+```bash
+tfg-ask "¿Puede marchar una unidad que está a 8 pulgadas de un enemigo?"
+tfg-ask "Can a unit march near the enemy?" --idioma en
+```
+
+Opciones: `--idioma es|en`, `--modelo M`, `--top-k N`, `--json` (registro completo) y
+`--sin-log`. Cada consulta se guarda en `data/logs/consultas.jsonl`.
+
+Si ningún fragmento supera `recuperacion.umbral`, responde que no lo encuentra sin llamar
+al LLM.
+
+### Bot de Telegram
+
+Con `TELEGRAM_BOT_TOKEN` y los IDs permitidos en `.env`:
+
+```bash
+tfg-bot
+```
+
+Carga los modelos al arrancar y responde por *polling* solo a los usuarios y grupos
+permitidos.
+
+## 9. Tests
+
+```bash
+pytest               # rápidos (necesitan los extras dev y rag)
+pytest -m lento      # extraen los PDF completos de data/pdf (unos dos minutos)
+```
+
+## 10. Evaluación
+
+Las preguntas están en `eval/` y los resultados se escriben en `data/eval/`. Todas necesitan
+Qdrant indexado; las de respuestas necesitan además Ollama.
+
+| Qué | Comando | Salida |
+|---|---|---|
+| Recuperación (página correcta en el top K) | `python -m eval.recuperacion [--conjunto faq\|reglamento\|todos] [--rerank]` | `recuperacion_reglas.json` (`_rerank_rrf` con `--rerank`) |
+| Calibrar el umbral de abstención | `python -m eval.umbral [--desde-json]` | `umbral.json` |
+| Generar respuestas | `python -m eval.respuestas [--idioma es\|en] [--modelo M] [--incluir-faq] [--limite N]` | `respuestas_<modelo>_<idioma>.json` |
+| Juez LLM (nota 0–2) | `python -m eval.juez --archivo respuestas_<modelo>_<idioma>.json [--modelo M]` | el mismo JSON |
+| Métricas: abstención, citas, latencia | `python -m eval.informe --archivo respuestas_<modelo>_<idioma>.json` | por pantalla |
+| Validación manual del juez | `python -m eval.validacion exportar --archivo …` y, tras puntuar el CSV, `python -m eval.validacion comparar --archivo …` | `validacion_manual.csv` |
+
+El juez usa `juez.modelo` y `juez.host` de `config/rag.yaml` (`OLLAMA_HOST` no le afecta).
+
+## 11. Otro juego (corpus)
+
+El juego activo se elige con la variable `CORPUS` (por defecto `tow`). Cada
+`config/corpus/<nombre>.yaml` define su carpeta de datos, su `documentos.yaml`, la carpeta de
+los YAML de ingesta y la colección de Qdrant, así que ingesta, indexación, CLI y bot se lanzan
+igual anteponiendo la variable, por ejemplo `CORPUS=mansiones tfg-ingest`. El corpus de
+*Las Mansiones de la Locura* (`CORPUS=mansiones`) usa su propio `documentos.yaml` y preguntas en `eval/mansiones/`.
