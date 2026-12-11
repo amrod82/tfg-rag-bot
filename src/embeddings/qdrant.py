@@ -47,7 +47,7 @@ def _asegurar_coleccion(qdrant: QdrantClient) -> None:
         if actual != dimension:
             raise ValueError(
                 f"La colección {nombre} tiene vectores de {actual} y config/rag.yaml dice {dimension}. "
-                "Cambia qdrant.coleccion o borra la colección y reindexa."
+                "Cambia 'coleccion' en el corpus (config/corpus/<corpus>.yaml) o borra la colección y reindexa."
             )
         return
 

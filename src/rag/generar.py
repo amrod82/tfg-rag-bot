@@ -30,14 +30,16 @@ def generar(mensajes: List[Dict[str, Any]], mapa: Dict[str, Any], config: RagCon
         )
 
     ns = 1e9
+    eval_s = (response.eval_duration or 0) / ns
+    eval_count = response.eval_count or 0
     return {
         "contenido": response.message.content,
         "modelo": config.llm.modelo,
-        "t_total": response.total_duration / ns,
-        "t_carga": response.load_duration / ns,              # >0 solo en frío
-        "t_prompt": response.prompt_eval_duration / ns,
-        "t_generacion": response.eval_duration / ns,
-        "tokens_prompt": response.prompt_eval_count,
-        "tokens_respuesta": response.eval_count,
-        "tokens_por_s": response.eval_count / (response.eval_duration / ns),
+        "t_total": (response.total_duration or 0) / ns,
+        "t_carga": (response.load_duration or 0) / ns,              # >0 solo en frío
+        "t_prompt": (response.prompt_eval_duration or 0) / ns,
+        "t_generacion": eval_s,
+        "tokens_prompt": response.prompt_eval_count or 0,
+        "tokens_respuesta": eval_count,
+        "tokens_por_s": (eval_count / eval_s) if eval_s > 0 else 0.0,
     }

@@ -1,7 +1,7 @@
 """
 Borra lo que genera la ingesta para poder repetirla desde cero tras una corrección.
 
-Uso: tow-clean [--pdf NOMBRE] [--desde PASO] [--con-config] [--si]
+Uso: tfg-clean [--pdf NOMBRE] [--desde PASO] [--con-config] [--si]
 
 Sin --si solo muestra lo que borraría. Con --si lo borra.
 
@@ -12,7 +12,7 @@ data/eval, config/corpus/<corpus>/documentos.yaml, config/rag.yaml ni config/cor
 Con --con-config borra también los YAML que explore.py deja en config/corpus/<corpus>/ingest/
 (solo los que empiezan por su cabecera "# Generado por explore.py"). Sin ellos,
 explore vuelve a analizar los PDF aunque no hayan cambiado, igual que con
-tow-ingest --forzar.
+tfg-ingest --forzar.
 """
 import argparse
 import logging

@@ -17,10 +17,12 @@ def formatear_cita(cita: Dict[str, Any], max_texto: Optional[int] = None) -> str
     texto = f"[{cita['etiqueta']}] {documento}, {paginas}"
 
     if cita.get("seccion_txt"):
-        extracto = cita["texto"]
+        texto += f" · {cita['seccion_txt']}"
+    extracto = cita.get("texto") or ""
+    if extracto:
         if max_texto is not None and len(extracto) > max_texto:
             extracto = extracto[:max_texto].rstrip() + "…"
-        texto += f" · {cita['seccion_txt']} · {extracto}"
+        texto += f" · {extracto}"
     return texto
 
 

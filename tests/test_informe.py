@@ -7,7 +7,7 @@ preguntas usan "numeracion": "impresa", así que la página esperada es la que s
 """
 import pytest
 
-from eval.informe import capa, cita_correcta, resumen_dentro, resumen_fuera, resumen_juez
+from eval.informe import capa, cita_correcta, latencia, resumen_dentro, resumen_fuera, resumen_juez
 
 RULEBOOK = "Warhammer The Old World - Rulebook.pdf"
 LIBRO = "Warhammer: The Old World (reglamento)"   # LIBRO_A_DOCUMENTO lo traduce a RULEBOOK
@@ -95,3 +95,25 @@ def test_resumen_juez():
     assert j["correcta"] == pytest.approx(1 / 3)
     assert j["media"] == pytest.approx(1.0)               # (2 + 1 + 0) / 3
     assert j["correctas_total"] == pytest.approx(1 / 4)   # 1 correcta de 4 preguntas
+
+
+def test_resumen_dentro_ignora_sin_paginas_en_citas():
+    regs = [
+        reg(citas=[cita(100)]),
+        reg(paginas=[], citas=[cita(50)]),   # sin páginas esperadas: no penaliza cita_correcta/precision
+    ]
+    s = resumen_dentro(regs)
+    assert s["n"] == 2
+    assert s["respondidas"] == 1.0
+    assert s["cita_correcta"] == 1.0
+    assert s["util"] == 1.0
+    assert s["precision_citas"] == 1.0
+
+
+def test_latencia_casos_borde():
+    # Un solo registro (o ninguno con LLM): no debe lanzar StatisticsError
+    uno = [{"tiempos": {"total": 1.5}}]
+    assert latencia(uno) == {"total_mediana": 1.5, "total_p90": 1.5, "llm_mediana": 0.0, "llm_p90": 0.0}
+
+    dos = [{"tiempos": {"total": 5.0}}, {"tiempos": {"total": 2.0, "llm": 1.2}}]
+    assert latencia(dos) == {"total_mediana": 2.0, "total_p90": 2.0, "llm_mediana": 1.2, "llm_p90": 1.2}

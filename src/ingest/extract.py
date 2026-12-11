@@ -13,7 +13,7 @@ import re
 import pymupdf
 from dataclasses import replace
 
-from ingest.config import LayoutConfig, ruta_raiz, cargar_config
+from ingest.config import LayoutConfig, cargar_config, pagina_excluida
 from ingest.utils import bloque_en_zona, configurar_logging, es_cursiva, es_negrita, fusionar_zonas, solape
 from ingest.corpus import ruta_datos
  
@@ -171,14 +171,8 @@ def procesar_pdf(ruta: Path, output_dir: Path, layout_config: LayoutConfig) -> N
         saltadas = 0 # Páginas excluidas saltadas
         ruta_actual: Dict[int, str] = {}
 
-        # Obtenemos las paginas excluidas
-        excluidas = config.get("paginas_excluidas", [])
-
         for pagina in doc.pages(inicio - 1, fin):
-            # Obtenemos el número de la página impreso en el pdf para comprobar si debemos excluir
-            # la página
-            n_pagina_impresa = pagina.number + 1 + config.get("desfase_pagina_impresa", 0)
-            if any(a <= n_pagina_impresa <= b for a, b in excluidas):
+            if pagina_excluida(pagina.number + 1, config):
                 saltadas += 1
                 continue
 
@@ -415,7 +409,7 @@ def clasificar_bloque(bloque: Dict[str, Any], niveles: Dict[float, int]) -> List
             "nivel": nivel,            
             "texto": " ".join(re.sub(r"\s*\.{4,}\s*", " – ", l["texto"]) for l in resto[:i]),
             "bbox": bbox,
-            "cursiva": all(l["cursiva"] for l in resto),
+            "cursiva": all(l["cursiva"] for l in resto[:i]),
             "negrita_inicial": resto[0]["negrita"],
         })
  

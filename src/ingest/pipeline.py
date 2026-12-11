@@ -1,7 +1,7 @@
 """
 Ingesta completa de los PDF de data/pdf: explora, extrae, verifica y fragmenta.
 
-Uso: tow-ingest [--pdf NOMBRE] [--desde PASO] [--forzar] [--sin-verificar]
+Uso: tfg-ingest [--pdf NOMBRE] [--desde PASO] [--forzar] [--sin-verificar]
 Termina con código 1 si algún PDF falla en algún paso.
 """
 import argparse
@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional
 from tokenizers import Tokenizer
 
 from ingest import chunk, explore, extract, verify
-from ingest.config import LayoutConfig, ruta_raiz
+from ingest.config import LayoutConfig
 from ingest.resumen import escribir_resumen_general
 from ingest.utils import configurar_logging
 from ingest.corpus import ruta_datos
@@ -25,7 +25,6 @@ PASOS = ["explore", "extract", "verify", "chunk"]
 
 
 def rutas_datos() -> Dict[str, Path]:
-    datos = ruta_raiz() / "data"
     return {n: ruta_datos(n) for n in ("pdf", "exploracion", "bloques", "verificacion", "fragmentos")}
 
 

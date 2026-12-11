@@ -240,7 +240,7 @@ def nivel_corte(reg: Dict[str, Any], config: ChunkConfig, secciones_por_regla: S
     return n
 
 
-def agrupar_bloques(registros: List[Dict[str, Any]], config: ChunkConfig, secciones_fuera = list(),
+def agrupar_bloques(registros: List[Dict[str, Any]], config: ChunkConfig, secciones_fuera: Sequence[str] = (),
                     secciones_por_regla: Sequence[str] = ()) -> List[List[Dict[str, Any]]]:
     """
     Agrupa los registros en grupos de como mucho 'config.maximo' tokens.

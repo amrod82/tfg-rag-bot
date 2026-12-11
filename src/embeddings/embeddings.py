@@ -5,10 +5,8 @@ import json
 import logging
 from typing import Any, List, Dict
 from datetime import datetime
-from qdrant_client import models
 
-from ingest.config import ruta_raiz
-from ingest.utils import configurar_logging, id_fragmento
+from ingest.utils import configurar_logging
 from ingest.corpus import ruta_datos
 from embeddings.qdrant import obtener_cliente, subir_puntos
 from embeddings.config import cargar_config_rag
@@ -30,27 +28,29 @@ def crear_embeddings(
     
     config = cargar_config_rag().embeddings
     
-    with ruta.open(encoding="utf-8") as f:        
+    with ruta.open(encoding="utf-8") as f:
         fragmentos = [json.loads(linea) for linea in f if linea.strip()]
 
-        textos = [frag["texto_embed"] for frag in fragmentos]
-        vectores = embedding_model.encode(
-            textos,
-            batch_size=config.batch_size, 
-            normalize_embeddings=config.normalizar, 
-            show_progress_bar=False,
-            device=config.dispositivo
-        )
+    if not fragmentos:
+        return lista_embeddings
 
-        for fragmento, vector in zip(fragmentos, vectores):
-            
-            punto = {k: fragmento[k] for k in CAMPOS_PAYLOAD}
-            punto["id"] = fragmento["id"]
-            punto["vector"] = vector
-            punto["fecha"] = fecha
-            punto["modelo_embeddings"] = config.modelo
+    textos = [frag["texto_embed"] for frag in fragmentos]
+    vectores = embedding_model.encode(
+        textos,
+        batch_size=config.batch_size,
+        normalize_embeddings=config.normalizar,
+        show_progress_bar=False,
+        device=config.dispositivo,
+    )
 
-            lista_embeddings.append(punto)
+    for fragmento, vector in zip(fragmentos, vectores):
+        punto = {k: fragmento[k] for k in CAMPOS_PAYLOAD}
+        punto["id"] = fragmento["id"]
+        punto["vector"] = vector
+        punto["fecha"] = fecha
+        punto["modelo_embeddings"] = config.modelo
+
+        lista_embeddings.append(punto)
 
     return lista_embeddings
 

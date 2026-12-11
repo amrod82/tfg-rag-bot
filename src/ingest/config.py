@@ -55,7 +55,7 @@ def fusionar(base, cambios):
 def cargar_config(pdf, carpeta=None):
     """Devuelve la configuración de un PDF. Falla si aún no se ha explorado."""
     base_ruta = ruta_config(pdf, carpeta)
-    override_ruta = ruta_override(pdf)
+    override_ruta = ruta_override(pdf, f"{carpeta}/override" if carpeta else None)
 
     if not base_ruta.exists():
         raise FileNotFoundError(f"Falta {base_ruta}: ejecuta antes python -m ingest.explore")

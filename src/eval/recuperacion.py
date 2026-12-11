@@ -221,9 +221,12 @@ def main() -> None:
         comprobar_libros(preguntas)
         resultados[nombre] = {}
         for idioma, campo in IDIOMAS.items():
-            consultas = [p[campo] for p in preguntas]
+            preguntas_idioma = [p for p in preguntas if campo in p]
+            if not preguntas_idioma:
+                continue
+            consultas = [p[campo] for p in preguntas_idioma]
             resultados[nombre][idioma] = evaluar(
-                qdrant, config.qdrant.coleccion, codificar(consultas), preguntas,
+                qdrant, config.qdrant.coleccion, codificar(consultas), preguntas_idioma,
                 f"{nombre}/{idioma}", consultas, args.rerank, config,
             )
 

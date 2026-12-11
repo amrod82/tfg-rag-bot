@@ -58,7 +58,10 @@ def main() -> None:
     config = aplicar_argumentos(cargar_config_rag(), args.modelo, None)
     print(f"Evaluando {config.llm.modelo} en {args.idioma} con umbral {config.recuperacion.umbral}")
 
-    preguntas_seleccionadas = seleccionar_preguntas()[:args.limite]   # [:None] = todas
+    campo = IDIOMAS[args.idioma]
+    preguntas_seleccionadas = [
+        (conjunto, p) for conjunto, p in seleccionar_preguntas() if campo in p
+    ][:args.limite]   # [:None] = todas
 
     evaluaciones = []
 

@@ -6,6 +6,7 @@ import pytest
 from ingest.extract import (
     actualizar_ruta,
     agrupar_filas,
+    clasificar_bloque,
     limpiar_texto,
     marcar_citas,
     nivel_linea,
@@ -199,3 +200,16 @@ def test_agrupar_filas():
     assert [e["texto"] for e in filas[0]] == ["Col1-Fila1", "Col2-Fila1"]
     # Fila 2 ordenada por x
     assert [e["texto"] for e in filas[1]] == ["Col1-Fila2", "Col2-Fila2"]
+
+
+def test_clasificar_bloque_cursiva_solo_de_encabezado():
+    bloque = {
+        "bbox": [50.0, 50.0, 200.0, 120.0],
+        "lineas": [
+            {"texto": "Encabezado", "tamano": 18.0, "negrita": True, "cursiva": True, "fuente": "B"},
+            {"texto": "Párrafo normal", "tamano": 9.0, "negrita": False, "cursiva": False, "fuente": "R"},
+        ],
+    }
+    regs = clasificar_bloque(bloque, {18.0: 2})
+    assert regs[0]["tipo"] == "encabezado" and regs[0]["cursiva"] is True
+    assert regs[1]["tipo"] == "parrafo" and regs[1]["cursiva"] is False

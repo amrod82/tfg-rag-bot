@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Set, Tuple
-from ingest.config import LayoutConfig, ruta_raiz, ruta_config, cargar_documento
+from ingest.config import LayoutConfig, ruta_config, cargar_documento
 from ingest.resumen import escribir_resumen, escribir_resumen_general
 from ingest.utils import calcular_sha256, configurar_logging, contar_bloques, es_negrita, normalizar
 from ingest.corpus import ruta_datos
@@ -105,16 +105,11 @@ def analizar_documento(doc: pymupdf.Document, config: LayoutConfig, inicio: int,
                 clave_ln = (round(mayor["size"] * 2) / 2, es_negrita(mayor, config))
                 titulos[clave_ln] += len(ln["texto"])
                 paginas_titulo[clave_ln].add(pagina.number)
-                version_detected = ""
-
                 # detectar version del documento. Si no detecta ninguna asumir version 1.0.0
-                if pagina.number == 0:
-                    m = re.search(r"version\s?(?P<w1>\d+).(?P<w2>\d+).(?P<w3>\d+)", ln["texto"], re.IGNORECASE)
-
+                if pagina.number == inicio - 1:
+                    m = re.search(r"version\s?(?P<w1>\d+)\.(?P<w2>\d+)\.(?P<w3>\d+)", ln["texto"], re.IGNORECASE)
                     if m:
-                        for i in m.groups():
-                            version_detected += i + "."
-                        version = version_detected[:-1]
+                        version = ".".join(m.groups())
             
             x0, y0, _, y1 = ln["bbox"]
             norm = normalizar(ln["texto"])

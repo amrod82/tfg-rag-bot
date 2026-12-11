@@ -28,6 +28,7 @@ def trocear_pdf(ruta, tokenizer, config):
     desfase = config.get("desfase_pagina_impresa", 0)
     trozos = []
     with pymupdf.open(ruta) as pdf:
+        ultima = ultima or len(pdf)
         for i, pagina in enumerate(pdf, start=1):
             if not primera <= i <= ultima or pagina_excluida(i, config):
                 continue

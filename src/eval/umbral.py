@@ -100,6 +100,8 @@ def puntuar(config) -> List[Dict[str, Any]]:
 
         for pregunta in preguntas:
             for idioma, campo in IDIOMAS.items():
+                if campo not in pregunta:
+                    continue
                 texto = pregunta[campo]
                 vector = codificar_pregunta(texto, modelo, config)
                 candidatos = buscar(vector, qdrant, config)

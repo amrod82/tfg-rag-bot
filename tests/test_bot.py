@@ -150,6 +150,17 @@ def test_preguntar_sin_username_registra_nombre_e_id(update, contexto, rag, capl
     assert "Ana (98765)" in caplog.text
 
 
+def test_preguntar_ignora_mensaje_sin_texto_o_editado(update, contexto, rag):
+    update.message = None
+    asyncio.run(bot.preguntar(update, contexto))
+    assert rag.responder == []
+
+    update.message = MagicMock()
+    update.message.text = None
+    asyncio.run(bot.preguntar(update, contexto))
+    assert rag.responder == []
+
+
 def test_preguntar_recorta_al_limite_de_telegram(update, contexto, rag):
     rag.salida = "A" * (bot.LIMITE_TELEGRAM + 250)
     asyncio.run(bot.preguntar(update, contexto))

@@ -53,6 +53,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 async def preguntar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Responde a un mensaje de texto con el RAG y guarda el registro de la consulta."""
+    if update.message is None or not update.message.text:
+        return
+
     config = cargar_config_rag()
     pregunta = update.message.text
 
@@ -116,7 +119,7 @@ def main() -> None:
 
     app = ApplicationBuilder().token(os.environ["TELEGRAM_BOT_TOKEN"]).build()
     app.add_handler(CommandHandler("start", start, filters=acceso))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND & acceso, preguntar))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND & ~filters.UpdateType.EDITED_MESSAGE & acceso, preguntar))
     app.add_error_handler(manejar_error)
 
     logger.info("Bot en ejecución")
