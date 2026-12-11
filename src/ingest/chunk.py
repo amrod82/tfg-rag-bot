@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Optional, Sequence
  
 from tokenizers import Tokenizer
  
-from ingest.config import cargar_config, ruta_raiz
+from ingest.config import cargar_config
 from ingest.utils import configurar_logging, id_fragmento
 from ingest.corpus import ruta_datos
 
