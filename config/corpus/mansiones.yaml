@@ -4,3 +4,9 @@ documentos: config/corpus/mansiones/documentos.yaml
 ingest: config/corpus/mansiones/ingest
 coleccion: mansiones
 idioma_documentos: es
+libros:
+  "Las Mansiones de la Locura (guía de referencia)": "Guia_Referencia_Mansiones_de_la_Locura.pdf"
+preguntas:
+  reglamento: eval/mansiones/questions_reglamento.jsonl
+  faq: eval/mansiones/questions_faq.jsonl
+  fuera: eval/mansiones/questions_fuera_dominio.jsonl
