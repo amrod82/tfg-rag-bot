@@ -22,6 +22,7 @@ llm:
   num_ctx: 8192
   keep_alive: 10m
   seed: 42
+  max_tokens: 1024
 
 recuperacion:
   candidatos: 20

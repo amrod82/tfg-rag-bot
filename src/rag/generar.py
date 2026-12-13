@@ -25,6 +25,7 @@ def generar(mensajes: List[Dict[str, Any]], mapa: Dict[str, Any], config: RagCon
             "temperature": config.llm.temperatura,
             "num_ctx": config.llm.num_ctx,
             "seed": config.llm.seed,
+            "num_predict": config.llm.max_tokens,
         },
         keep_alive=config.llm.keep_alive,
         )

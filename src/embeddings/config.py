@@ -33,6 +33,7 @@ class LlmConfig:
     num_ctx: int = 8192
     keep_alive: str = "10m"
     seed: int = 42
+    max_tokens: int = 1024
 
 @dataclass (frozen=True)
 class RecuperacionConfig:
