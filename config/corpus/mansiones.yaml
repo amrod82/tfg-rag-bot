@@ -4,6 +4,7 @@ documentos: config/corpus/mansiones/documentos.yaml
 ingest: config/corpus/mansiones/ingest
 coleccion: mansiones
 idioma_documentos: es
+umbral: 0.15   # calibrado con CORPUS=mansiones python -m eval.umbral, las preguntas cortas puntúan más bajo
 libros:
   "Las Mansiones de la Locura (guía de referencia)": "Guia_Referencia_Mansiones_de_la_Locura.pdf"
 preguntas:

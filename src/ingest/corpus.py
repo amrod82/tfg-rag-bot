@@ -29,6 +29,9 @@ class Corpus:
     libros: Dict[str, str] = field(default_factory=dict)      # valor de "libro" en las preguntas → nombre del PDF
     preguntas: Dict[str, str] = field(default_factory=dict)   # conjunto → ruta del jsonl, desde la raíz del repositorio
     glosario: Optional[str] = None                            # YAML de términos (es → en); None = sin glosario (Mansiones)
+    # Umbral de abstención propio del corpus (T13). Si falta, se usa recuperacion.umbral de rag.yaml.
+    # Mansiones no traduce, las pregunta y documentos están en español, y el reranker puntúa distinto.
+    umbral: Optional[float] = None
 
 
 @cache

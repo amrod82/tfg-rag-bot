@@ -181,7 +181,8 @@ Cómo responde a una pregunta en español sobre reglamentos en inglés:
    en ella (`rag/traducir.py`). Si la pregunta ya está en el idioma de los documentos, no se traduce.
 2. Se busca dos veces, con la pregunta original y con la traducida; cada lista se reordena con
    el reranker y las dos se combinan con RRF (`fusionar()` en `rag/recuperacion.py`).
-3. Si ningún fragmento supera `recuperacion.umbral` (0,35, puntuación del reranker), responde
+3. Si ningún fragmento supera el umbral de abstención (puntuación del reranker: 0,35 en `config/rag.yaml`,
+   o el `umbral` propio del corpus si lo tiene), responde
    que no lo encuentra sin llamar al LLM. La frase de "no encontrado" sale en el idioma de la pregunta.
 4. Si no, el LLM responde en el idioma pedido con los `top_k` fragmentos y cita sus páginas.
 
@@ -235,5 +236,7 @@ igual anteponiendo la variable, por ejemplo `CORPUS=mansiones tfg-ingest`. El co
 
 Cada corpus declara también el idioma de sus documentos (`idioma_documentos`) y, si lo tiene, su
 glosario (`glosario`). Las preguntas solo se traducen cuando están en otro idioma que los
-documentos: en Mansiones, con el reglamento en español, no se traduce nada. El umbral es el
-mismo para los dos juegos.
+documentos: en Mansiones, con el reglamento en español, no se traduce nada. Cada corpus puede
+fijar su propio `umbral` de abstención, calibrado con `CORPUS=<nombre> python -m eval.umbral`;
+Mansiones usa 0,15 porque sus preguntas, cortas y coloquiales, puntúan más bajo en el reranker.
+

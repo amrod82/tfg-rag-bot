@@ -86,6 +86,11 @@ def cargar_config_rag(archivo: str = "config/rag.yaml") -> RagConfig:
     from ingest.corpus import corpus_activo
     qdrant["coleccion"] = corpus_activo().coleccion
 
+    # Cada juego puede tener su propio umbral, calibrado con eval.umbral, si no, el de este fichero.
+    recuperacion = dict(datos["recuperacion"])
+    if corpus_activo().umbral is not None:
+        recuperacion["umbral"] = corpus_activo().umbral
+
     llm = dict(datos["llm"])
     llm["host"] = os.getenv("OLLAMA_HOST", llm["host"])
 
@@ -93,7 +98,7 @@ def cargar_config_rag(archivo: str = "config/rag.yaml") -> RagConfig:
         embeddings=EmbeddingsConfig(**datos["embeddings"]),
         qdrant=QdrantConfig(**qdrant),
         llm=LlmConfig(**llm),
-        recuperacion=RecuperacionConfig(**datos["recuperacion"]),
+        recuperacion=RecuperacionConfig(**recuperacion),
         reranker=RerankerConfig(**datos.get("reranker", {})),
         juez=JuezConfig(**datos.get("juez", {})),
     )
