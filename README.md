@@ -7,7 +7,9 @@ responde citando las páginas. Se usa desde la línea de comandos o como bot de 
 ```
 PDF → tfg-ingest (explore · extract · verify · chunk) → data/fragmentos
     → tfg-embeddings (bge-m3) → Qdrant
-pregunta → bge-m3 + Qdrant → reranker bge-reranker-v2-m3 → LLM (Ollama) → respuesta con citas
+pregunta → traducción al inglés (LLM + glosario)
+         → bge-m3 + Qdrant + reranker bge-reranker-v2-m3, con la pregunta y con su traducción
+         → fusión RRF de las dos listas → umbral → LLM (Ollama) → respuesta con citas
 ```
 
 ## 1. Requisitos
@@ -117,6 +119,12 @@ Copia los PDF en `data/pdf/` con exactamente estos nombres (son las claves de
 numeración impresa y cómo se fragmenta. Las correcciones manuales de la exploración están en
 `config/corpus/tow/ingest/override/`.
 
+Opcionalmente, el glosario español → inglés de términos oficiales va en
+`data/glosario/glosario.yaml` (lo genera `data/glosario/build.py`; tampoco se incluye porque
+parte de la traducción de la comunidad). Se indica en la clave `glosario` de
+`config/corpus/tow.yaml`. Si no lo tienes, borra esa línea: la pregunta se traduce igual, solo
+que sin los términos oficiales.
+
 ## 6. Ingesta: de PDF a fragmentos
 
 ```bash
@@ -167,8 +175,15 @@ tfg-ask "Can a unit march near the enemy?" --idioma en
 Opciones: `--idioma es|en`, `--modelo M`, `--top-k N`, `--json` (registro completo) y
 `--sin-log`. Cada consulta se guarda en `data/logs/consultas.jsonl`.
 
-Si ningún fragmento supera `recuperacion.umbral`, responde que no lo encuentra sin llamar
-al LLM.
+Cómo responde a una pregunta en español sobre reglamentos en inglés:
+
+1. El LLM traduce la pregunta al inglés con los términos oficiales del glosario que aparezcan
+   en ella (`rag/traducir.py`). Si la pregunta ya está en el idioma de los documentos, no se traduce.
+2. Se busca dos veces, con la pregunta original y con la traducida; cada lista se reordena con
+   el reranker y las dos se combinan con RRF (`fusionar()` en `rag/recuperacion.py`).
+3. Si ningún fragmento supera `recuperacion.umbral` (0,35, puntuación del reranker), responde
+   que no lo encuentra sin llamar al LLM. La frase de "no encontrado" sale en el idioma de la pregunta.
+4. Si no, el LLM responde en el idioma pedido con los `top_k` fragmentos y cita sus páginas.
 
 ### Bot de Telegram
 
@@ -196,13 +211,19 @@ Qdrant indexado; las de respuestas necesitan además Ollama.
 | Qué | Comando | Salida |
 |---|---|---|
 | Recuperación (página correcta en el top K) | `python -m eval.recuperacion [--conjunto faq\|reglamento\|todos] [--rerank]` | `recuperacion_reglas.json` (`_rerank_rrf` con `--rerank`) |
-| Calibrar el umbral de abstención | `python -m eval.umbral [--desde-json]` | `umbral.json` |
+| Comparar con un RAG genérico (G0) | `python -m eval.g0` | `g0.json` |
+| Expansión de la consulta con el glosario | `python -m eval.expansion` | `expansion.json` |
+| Calibrar el umbral de abstención (busca como el bot, con traducción) | `python -m eval.umbral [--desde-json]` | `umbral.json` |
 | Generar respuestas | `python -m eval.respuestas [--idioma es\|en] [--modelo M] [--incluir-faq] [--limite N]` | `respuestas_<modelo>_<idioma>.json` |
 | Juez LLM (nota 0–2) | `python -m eval.juez --archivo respuestas_<modelo>_<idioma>.json [--modelo M]` | el mismo JSON |
 | Métricas: abstención, citas, latencia | `python -m eval.informe --archivo respuestas_<modelo>_<idioma>.json` | por pantalla |
 | Validación manual del juez | `python -m eval.validacion exportar --archivo …` y, tras puntuar el CSV, `python -m eval.validacion comparar --archivo …` | `validacion_manual.csv` |
 
 El juez usa `juez.modelo` y `juez.host` de `config/rag.yaml` (`OLLAMA_HOST` no le afecta).
+
+`eval.recuperacion` y `eval.g0` miden solo la búsqueda con la pregunta tal cual, sin traducción;
+`eval.umbral` y `eval.respuestas` usan el sistema completo. Los scripts guardan siempre con el
+mismo nombre: aparta los JSON anteriores antes de repetir una evaluación si quieres compararlos.
 
 ## 11. Otro juego (corpus)
 
@@ -211,3 +232,8 @@ El juego activo se elige con la variable `CORPUS` (por defecto `tow`). Cada
 los YAML de ingesta y la colección de Qdrant, así que ingesta, indexación, CLI y bot se lanzan
 igual anteponiendo la variable, por ejemplo `CORPUS=mansiones tfg-ingest`. El corpus de
 *Las Mansiones de la Locura* (`CORPUS=mansiones`) usa su propio `documentos.yaml` y preguntas en `eval/mansiones/`.
+
+Cada corpus declara también el idioma de sus documentos (`idioma_documentos`) y, si lo tiene, su
+glosario (`glosario`). Las preguntas solo se traducen cuando están en otro idioma que los
+documentos: en Mansiones, con el reglamento en español, no se traduce nada. El umbral es el
+mismo para los dos juegos.

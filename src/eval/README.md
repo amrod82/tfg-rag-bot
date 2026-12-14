@@ -10,7 +10,10 @@ Cada archivo se lanza con `python -m eval.<nombre>`.
 |---|---|---|
 | `recuperacion.py` | Comprueba si la página esperada está entre los 10 primeros fragmentos, sin contar los FAQ. Calcula hit@1, 3, 5 y 10 y MRR, y muestra las preguntas falladas. Con `--rerank` incluye el reranker. | `recuperacion_reglas.json` |
 | `g0.py` | Compara el sistema con G0, un RAG genérico de referencia: trozos fijos de 500 tokens y búsqueda por coseno. Mide hit@1, hit@5 y MRR de los dos. | `g0.json` |
-| `umbral.py` | Ayuda a elegir `recuperacion.umbral`: para cada valor muestra cuántas preguntas válidas se conservan y cuántas de fuera de dominio se rechazan. | `umbral.json` |
+| `expansion.py` | Mide si añadir a la pregunta los términos del glosario en inglés mejora la búsqueda (hit@1, hit@5 y MRR frente a la pregunta sola y a la original en inglés). | `expansion.json` |
+| `umbral.py` | Ayuda a elegir `recuperacion.umbral`: para cada valor muestra cuántas preguntas válidas se conservan y cuántas de fuera de dominio se rechazan. Busca como el bot, con la pregunta y su traducción. | `umbral.json` |
+
+`recuperacion.py`, `g0.py` y `expansion.py` buscan con la pregunta tal cual, sin traducción.
 
 ## Respuestas: ¿es correcto lo que contesta?
 

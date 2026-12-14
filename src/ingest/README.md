@@ -31,7 +31,7 @@ Las rutas de datos dependen del corpus activo (variable `CORPUS`). Aquí se indi
 | Archivo | Qué hace |
 |---|---|
 | `config.py` | Localiza la raíz del proyecto y carga la configuración de cada PDF: el YAML de `explore.py` con las correcciones del override encima. Define `LayoutConfig`, los parámetros para analizar la maquetación. |
-| `corpus.py` | Elige el juego activo según `CORPUS` y lee `config/corpus/<CORPUS>.yaml`. Lo usan también el RAG y la evaluación. |
+| `corpus.py` | Elige el juego activo según `CORPUS` y lee `config/corpus/<CORPUS>.yaml`: datos, colección, idioma de los documentos, glosario y preguntas. Lo usan también el RAG y la evaluación. |
 | `resumen.py` | Escribe los informes en Markdown de la exploración: `resumen.md` por PDF y `resumen_general.md`. |
 | `utils.py` | Funciones comunes: trazas, detección de negrita y cursiva, huella SHA-256, geometría de zonas y columnas, e id de los fragmentos. |
 | `__init__.py` | Vacío: marca la carpeta como paquete. |
