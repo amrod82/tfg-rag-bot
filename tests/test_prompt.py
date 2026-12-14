@@ -17,3 +17,8 @@ def test_sistema_sin_huecos():
     s = sistema(corpus("en"))
     assert "{nombre}" not in s and "{regla_idioma}" not in s and "{no_encontrado}" not in s
     assert '{"respuesta": "...", "citas": ["F1"]}' in s       # llaves del ejemplo, simples
+
+def test_sistema_no_encontrado_en_el_idioma_de_la_respuesta():
+    from rag.prompt import NO_ENCONTRADO_EN
+    assert NO_ENCONTRADO_EN in sistema(corpus("en"), "en")
+    assert NO_ENCONTRADO in sistema(corpus("en"), "es")

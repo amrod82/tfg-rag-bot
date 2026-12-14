@@ -86,3 +86,12 @@ def test_validar_rf6_con_citas_emite_aviso():
     assert res["encontrada"] is False
     assert res["citas"] == []
     assert res["avisos"] == ["rf6_con_citas"]
+
+
+def test_no_encontrado_en_ingles():
+    from rag.prompt import NO_ENCONTRADO_EN
+    # El LLM puede contestar la frase en inglés: también es "no encontrado".
+    assert es_no_encontrado(NO_ENCONTRADO_EN) is True
+    # Y la respuesta por defecto sale en el idioma pedido.
+    assert sin_informacion("umbral", idioma="en")["respuesta"] == NO_ENCONTRADO_EN
+    

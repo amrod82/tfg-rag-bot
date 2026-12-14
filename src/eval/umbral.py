@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional
 from ingest.config import ruta_raiz
 from ingest.corpus import corpus_activo, ruta_datos
 from rag.recuperacion import cargar_modelo, codificar_pregunta, buscar, reordenar
-
+from rag.traducir import traducir
 from embeddings.qdrant import obtener_cliente
 from embeddings.config import cargar_config_rag
 
@@ -103,9 +103,15 @@ def puntuar(config) -> List[Dict[str, Any]]:
                 if campo not in pregunta:
                     continue
                 texto = pregunta[campo]
-                vector = codificar_pregunta(texto, modelo, config)
-                candidatos = buscar(vector, qdrant, config)
-                reordenados = reordenar(texto, candidatos, config)
+
+                traducida = traducir(texto, idioma, config)      # igual que el bot (T13)
+                consultas = [texto] if traducida == texto else [texto, traducida]
+
+                candidatos, reordenados = [], []
+                for consulta in consultas:
+                    lista = buscar(codificar_pregunta(consulta, modelo, config), qdrant, config)
+                    candidatos += lista
+                    reordenados += reordenar(consulta, lista, config)
 
                 mejor = max(reordenados, key=lambda f: f["score_rerank"])
                 registros.append({
@@ -114,6 +120,7 @@ def puntuar(config) -> List[Dict[str, Any]]:
                     "categoria": pregunta.get("categoria"),
                     "solapa_tow": pregunta.get("solapa_tow", False),
                     "idioma": idioma,
+                    "traducida": traducida,
                     "coseno_max": max(f["score"] for f in candidatos),
                     "rerank_max": mejor["score_rerank"],
                     "seccion_mejor": mejor["seccion_txt"],

@@ -4,6 +4,7 @@ documentos: config/corpus/tow/documentos.yaml
 ingest: config/corpus/tow/ingest           # yaml de explore; los override en ingest/override
 coleccion: tfg-rag-bot
 idioma_documentos: en
+glosario: data/glosario/glosario.yaml
 libros:   # "libro" de las preguntas → PDF de su página esperada (solo libros de reglas, los FAQ no hacen falta)
   "Warhammer: The Old World (reglamento)": "Warhammer The Old World - Rulebook.pdf"
   "Forces of Fantasy": "Forces of Fantasy.pdf"

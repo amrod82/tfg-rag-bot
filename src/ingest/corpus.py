@@ -7,7 +7,7 @@ import os
 from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
-from typing import Dict
+from typing import Dict, Optional
 
 import yaml
 
@@ -28,6 +28,7 @@ class Corpus:
     atributos: Dict[str, str] = field(default_factory=dict)
     libros: Dict[str, str] = field(default_factory=dict)      # valor de "libro" en las preguntas → nombre del PDF
     preguntas: Dict[str, str] = field(default_factory=dict)   # conjunto → ruta del jsonl, desde la raíz del repositorio
+    glosario: Optional[str] = None                            # YAML de términos (es → en); None = sin glosario (Mansiones)
 
 
 @cache

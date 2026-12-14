@@ -114,3 +114,27 @@ def reordenar(pregunta: str, fragmentos: List[Dict[str, Any]], config: RagConfig
 
     clave = "score_rrf" if config.reranker.fusion == "rrf" else "score_rerank"
     return sorted(resultado, key=lambda f: f[clave], reverse=True)
+
+
+def fusionar(listas: List[List[Dict[str, Any]]], rrf_k: int) -> List[Dict[str, Any]]:
+    """
+    Une con RRF las listas de candidatos de varias consultas (la pregunta y su traducción, T13).
+
+    Cada fragmento suma 1 / (rrf_k + puesto) por cada lista en la que aparece, así que sube
+    el que sale bien colocado en las dos. Se queda la copia con mayor score_rerank, porque
+    con esa puntuación se compara después el umbral.
+    """
+    if len(listas) == 1:
+        return listas[0]
+
+    puntos: Dict[str, float] = {}
+    mejor: Dict[str, Dict[str, Any]] = {}
+    for lista in listas:
+        for puesto, f in enumerate(lista, start=1):
+            puntos[f["id"]] = puntos.get(f["id"], 0.0) + 1 / (rrf_k + puesto)
+            campo = "score_rerank" if "score_rerank" in f else "score"
+            if f["id"] not in mejor or f[campo] > mejor[f["id"]][campo]:
+                mejor[f["id"]] = f
+
+    orden = sorted(puntos, key=puntos.get, reverse=True)
+    return [{**mejor[i], "score_fusion": puntos[i]} for i in orden]

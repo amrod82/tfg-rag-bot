@@ -1,6 +1,12 @@
 NO_ENCONTRADO = ("No encuentro ninguna referencia a tu pregunta en el reglamento. "
                  "¿Puedes formularla de otra forma o darme más detalles?")
 
+NO_ENCONTRADO_EN = ("I can't find any reference to your question in the rulebook. "
+                    "Could you rephrase it or give me more details?")
+# La frase depende del idioma de la respuesta (T13): antes salía en español también en inglés.
+
+FRASES_NO_ENCONTRADO = {"es": NO_ENCONTRADO, "en": NO_ENCONTRADO_EN}
+
 SISTEMA = """\
 Eres un asistente experto en las reglas de {nombre}. Tu tarea es explicar
 las reglas a un jugador de forma clara y completa, basándote solo en el material que se te da.
@@ -142,6 +148,8 @@ def construir_mensajes(
     return mensajes, mapa
 
 
-def sistema(corpus: Corpus) -> str:
-    idioma = REGLA_IDIOMA_EN if corpus.idioma_documentos == "en" else REGLA_IDIOMA_ES
-    return SISTEMA.format(nombre=corpus.nombre, regla_idioma=idioma, no_encontrado=NO_ENCONTRADO)
+def sistema(corpus: Corpus, idioma: str = "es") -> str:
+    """Instrucciones del LLM; la frase de "no encontrado" va en el idioma de la respuesta."""
+    regla = REGLA_IDIOMA_EN if corpus.idioma_documentos == "en" else REGLA_IDIOMA_ES
+    return SISTEMA.format(nombre=corpus.nombre, regla_idioma=regla,
+                          no_encontrado=FRASES_NO_ENCONTRADO[idioma])

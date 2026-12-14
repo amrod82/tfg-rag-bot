@@ -3,7 +3,7 @@ from typing import Any, Dict, List, Optional
 from pydantic import ValidationError
 
 from rag.esquema import RespuestaReglas
-from rag.prompt import NO_ENCONTRADO
+from rag.prompt import FRASES_NO_ENCONTRADO
 
 CAMPOS_CITA = ("documento", "pagina_inicio", "pagina_fin", "seccion_txt", "texto")
 
@@ -14,22 +14,25 @@ def _normalizar(texto: str) -> str:
 
 
 def es_no_encontrado(respuesta: str) -> bool:
-    return _normalizar(respuesta) == _normalizar(NO_ENCONTRADO)
+    """True si el LLM contestó la frase de "no encontrado" en cualquiera de los idiomas."""
+    return any(_normalizar(respuesta) == _normalizar(f) for f in FRASES_NO_ENCONTRADO.values())
 
 
 def sin_informacion(motivo: Optional[str] = None,
-                    respuesta_descartada: Optional[str] = None) -> Dict[str, Any]:
+                    respuesta_descartada: Optional[str] = None,
+                    idioma: str = "es") -> Dict[str, Any]:
     return {
-        "respuesta": NO_ENCONTRADO,
+        "respuesta": FRASES_NO_ENCONTRADO[idioma],
         "encontrada": False,
         "citas": [],
         "avisos": [motivo] if motivo else [],
-        "respuesta_descartada": respuesta_descartada,
+        "respuesta_descartada": respuesta_descartada,        
     }
 
 
 def validar(contenido: str, mapa: Dict[str, str],
-            fragmentos: List[Dict[str, Any]]) -> Dict[str, Any]:
+            fragmentos: List[Dict[str, Any]],
+            idioma: str = "es") -> Dict[str, Any]:
     """
     contenido: JSON devuelto por el LLM.
     mapa: etiqueta -> id del fragmento ({"F1": "uuid", ...}), de construir_mensajes.
@@ -39,7 +42,7 @@ def validar(contenido: str, mapa: Dict[str, str],
     try:
         salida = RespuestaReglas.model_validate_json(contenido)
     except ValidationError:
-        return sin_informacion("json_invalido")
+        return sin_informacion("json_invalido", idioma=idioma)
 
     avisos: List[str] = []
 
@@ -54,13 +57,13 @@ def validar(contenido: str, mapa: Dict[str, str],
     if es_no_encontrado(salida.respuesta):
         if validas:
             avisos.append("rf6_con_citas")
-        resultado = sin_informacion()
+        resultado = sin_informacion(idioma=idioma)
         resultado["avisos"] = avisos
         return resultado
 
     # La respuesta no tiene ninguna cita válida - no tiene base -> RF6
     if not validas:
-        resultado = sin_informacion("sin_citas", respuesta_descartada=salida.respuesta)
+        resultado = sin_informacion("sin_citas", respuesta_descartada=salida.respuesta, idioma=idioma)
         resultado["avisos"] = avisos + resultado["avisos"]
         return resultado
 
