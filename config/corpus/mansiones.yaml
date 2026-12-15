@@ -5,6 +5,8 @@ ingest: config/corpus/mansiones/ingest
 coleccion: mansiones
 idioma_documentos: es
 umbral: 0.15   # calibrado con CORPUS=mansiones python -m eval.umbral, las preguntas cortas puntúan más bajo
+ejemplo_en: "What happens when an investigator is Eliminated?"
+ejemplo_es: "¿Qué ocurre cuando un investigador queda Eliminado?"
 libros:
   "Las Mansiones de la Locura (guía de referencia)": "Guia_Referencia_Mansiones_de_la_Locura.pdf"
 preguntas:

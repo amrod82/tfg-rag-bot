@@ -29,6 +29,64 @@ LIMITE_TELEGRAM = 4096      # caracteres por mensaje
 MAX_TEXTO_CITA = 200        # caracteres del fragmento citado en cada fuente
 
 
+TEXTO_START_ES = (
+    "Hola, soy un asistente de reglas de {juego}. Escríbeme tu duda y te "
+    "responderé citando la página donde está la regla.\n"
+    "Escribe /ayuda para ver cómo usarme."
+)
+TEXTO_START_EN = (
+    "Hi, I'm a rules assistant for {juego}. Send me your question and I'll "
+    "answer citing the page where the rule is.\n"
+    "Type /help to see how to use me."
+)
+
+TEXTO_AYUDA_ES = (
+    "Cómo usarme\n\n"
+    "• Escribe tu pregunta de reglas de {juego} en un solo mensaje, en español o en inglés.\n"
+    "{linea_ejemplo}"
+    "• Respondo solo con lo que dicen los documentos oficiales (reglamento, suplementos y FAQ) "
+    "y cito la página de cada dato.\n"
+    "• Si no encuentro la respuesta en esos documentos, te lo digo en lugar de inventarla. "
+    "Prueba a reformular con el nombre exacto de la regla.\n"
+    "• Soy un asistente experimental: ante una duda importante en partida, comprueba la página citada.\n\n"
+    "Comandos\n"
+    "/ayuda: muestra este mensaje"
+)
+TEXTO_AYUDA_EN = (
+    "How to use me\n\n"
+    "• Send your {juego} rules question in a single message, in English or Spanish.\n"
+    "{linea_ejemplo}"
+    "• I only answer from the official documents (rulebook, supplements and FAQ) "
+    "and cite the page for each point.\n"
+    "• If I can't find the answer in those documents, I'll say so instead of making it up. "
+    "Try rephrasing with the exact rule name.\n"
+    "• I'm an experimental assistant: for important rulings during a game, check the cited page.\n\n"
+    "Commands\n"
+    "/help: shows this message"
+)
+LINEA_EJEMPLO_ES = "  Ejemplo: {ejemplo}\n"
+LINEA_EJEMPLO_EN = "  Example: {ejemplo}\n"
+
+
+def es_ingles(language_code: str | None) -> bool:
+    """True si el cliente de Telegram del usuario está en inglés."""
+    return (language_code or "").lower().startswith("en")
+
+
+def texto_start(language_code: str | None, juego: str) -> str:
+    plantilla = TEXTO_START_EN if es_ingles(language_code) else TEXTO_START_ES
+    return plantilla.format(juego=juego)
+
+
+def texto_ayuda(language_code: str | None, juego: str, ejemplo: str | None = None) -> str:
+    ingles = es_ingles(language_code)
+    plantilla = TEXTO_AYUDA_EN if ingles else TEXTO_AYUDA_ES
+    linea = ""
+    if ejemplo:
+        linea = (LINEA_EJEMPLO_EN if ingles else LINEA_EJEMPLO_ES).format(ejemplo=ejemplo)
+    return plantilla.format(juego=juego, linea_ejemplo=linea)
+
+
 def ids_permitidos(white_list: str) -> set[int]:
     """Devuelve los IDs de usuarios y grupos permitidos a usar el bot."""
     ids = set()
@@ -43,12 +101,18 @@ def ids_permitidos(white_list: str) -> set[int]:
     return ids
 
 
+async def ayuda(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    u = update.effective_user    
+    logger.info("Ayuda pedida por %s", u.language_code)
+    corpus = corpus_activo()
+    ejemplo = corpus.ejemplo_en if es_ingles(u.language_code) else corpus.ejemplo_es
+    await update.message.reply_text(texto_ayuda(u.language_code, corpus.nombre, ejemplo))
+
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.reply_text(
-        f"Hola. Respondo dudas de reglas de {corpus_activo().nombre} a partir de su reglamento "
-        "y las FAQ oficiales. Escríbeme tu pregunta en español o en inglés y "
-        "te responderé y diré de qué página sale la respuesta."
-    )  
+    u = update.effective_user
+    logger.info("Start pedido por %s", u.language_code)
+    await update.message.reply_text(texto_start(u.language_code, corpus_activo().nombre))
 
 
 async def preguntar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -62,7 +126,7 @@ async def preguntar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     u = update.effective_user
     usuario = f"@{u.username}" if u.username else f"{u.first_name} ({u.id})"
     logger.info("Pregunta de %s: %s", usuario, pregunta)
-    idioma = "en" if (u.language_code or "").startswith("en") else "es"
+    idioma = "en" if es_ingles(u.language_code) else "es"
 
     await update.message.chat.send_action(ChatAction.TYPING)
 
@@ -119,6 +183,7 @@ def main() -> None:
 
     app = ApplicationBuilder().token(os.environ["TELEGRAM_BOT_TOKEN"]).build()
     app.add_handler(CommandHandler("start", start, filters=acceso))
+    app.add_handler(CommandHandler(["ayuda", "help"], ayuda, filters=acceso))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND & ~filters.UpdateType.EDITED_MESSAGE & acceso, preguntar))
     app.add_error_handler(manejar_error)
 

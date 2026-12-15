@@ -110,12 +110,40 @@ def test_ids_permitidos_ignora_invalidos_con_aviso(caplog):
 
 # start
 
-def test_start_da_la_bienvenida(update, contexto):
+@pytest.mark.parametrize("language_code, saludo, comando", [
+    ("es", "Hola", "/ayuda"), (None, "Hola", "/ayuda"), ("fr", "Hola", "/ayuda"),
+    ("en", "Hi", "/help"), ("en-GB", "Hi", "/help"),
+])
+def test_start_da_la_bienvenida_en_su_idioma(update, contexto, language_code, saludo, comando):
+    update.effective_user.language_code = language_code
     asyncio.run(bot.start(update, contexto))
 
     texto = texto_enviado(update)
-    assert "Warhammer: The Old World" in texto
-    assert "español" in texto and "inglés" in texto
+    assert texto.startswith(saludo)
+    assert bot.corpus_activo().nombre in texto
+    assert comando in texto
+
+
+# ayuda
+
+@pytest.mark.parametrize("language_code, titulo", [
+    ("es", "Cómo usarme"), (None, "Cómo usarme"), ("en-US", "How to use me"),
+])
+def test_ayuda_en_su_idioma_con_ejemplo(update, contexto, language_code, titulo):
+    update.effective_user.language_code = language_code
+    asyncio.run(bot.ayuda(update, contexto))
+
+    texto = texto_enviado(update)
+    corpus = bot.corpus_activo()
+    ejemplo = corpus.ejemplo_en if bot.es_ingles(language_code) else corpus.ejemplo_es
+    assert texto.startswith(titulo)
+    assert corpus.nombre in texto
+    assert ejemplo and ejemplo in texto
+
+
+def test_texto_ayuda_sin_ejemplo_no_deja_linea_vacia():
+    texto = bot.texto_ayuda("es", "Juego", None)
+    assert "Ejemplo" not in texto and "{" not in texto
 
 
 # preguntar
@@ -250,7 +278,7 @@ def test_main_arranca_con_reranker(monkeypatch, config, arranque):
     arranque.modelo.assert_called_once_with(config)
     arranque.reranker.assert_called_once_with(config)
     arranque.builder.token.assert_called_once_with("token-falso")
-    assert arranque.app.add_handler.call_count == 2
+    assert arranque.app.add_handler.call_count == 3
     arranque.app.add_error_handler.assert_called_once_with(bot.manejar_error)
     arranque.app.run_polling.assert_called_once_with()
 

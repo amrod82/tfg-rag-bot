@@ -32,6 +32,8 @@ class Corpus:
     # Umbral de abstención propio del corpus (T13). Si falta, se usa recuperacion.umbral de rag.yaml.
     # Mansiones no traduce, las pregunta y documentos están en español, y el reranker puntúa distinto.
     umbral: Optional[float] = None
+    ejemplo_en: Optional[str] = None
+    ejemplo_es: Optional[str] = None
 
 
 @cache

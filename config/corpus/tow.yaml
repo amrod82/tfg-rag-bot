@@ -4,6 +4,8 @@ documentos: config/corpus/tow/documentos.yaml
 ingest: config/corpus/tow/ingest           # yaml de explore; los override en ingest/override
 coleccion: tfg-rag-bot
 idioma_documentos: en
+ejemplo_en: "What is the difference between the 'Movement' and 'Weapon Skill' attributes in the game?"
+ejemplo_es: "¿Cuál es la diferencia entre los atributos 'Movimiento' y 'Habilidad con armas' en el juego?"
 glosario: data/glosario/glosario.yaml
 libros:   # "libro" de las preguntas → PDF de su página esperada (solo libros de reglas, los FAQ no hacen falta)
   "Warhammer: The Old World (reglamento)": "Warhammer The Old World - Rulebook.pdf"
