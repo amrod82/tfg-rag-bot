@@ -195,7 +195,17 @@ tfg-bot
 ```
 
 Carga los modelos al arrancar y responde por *polling* solo a los usuarios y grupos
-permitidos.
+permitidos. Cualquier mensaje de texto que no sea un comando se trata como una pregunta. Los
+textos del bot salen en inglés si el cliente de Telegram del usuario está en inglés y, si no, en
+español.
+
+| Comando | Qué hace |
+|---|---|
+| `/start` | Saludo con el nombre del juego del corpus activo. |
+| `/ayuda` o `/help` | Cómo usar el bot, con una pregunta de ejemplo del corpus (`ejemplo_es` y `ejemplo_en` en `config/corpus/<nombre>.yaml`). |
+| `/fuentes` o `/sources` | Los fragmentos citados en la última respuesta del chat, un mensaje por cita, con documento, página, sección y texto. Avisa si aún no ha respondido nada o si la última respuesta fue una abstención. |
+
+Las citas de `/fuentes` se guardan en memoria por chat y se pierden al reiniciar el bot.
 
 ## 9. Tests
 

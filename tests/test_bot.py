@@ -46,7 +46,8 @@ def update():
 
 @pytest.fixture
 def contexto():
-    return SimpleNamespace(error=RuntimeError("Fallo simulado"))
+    """Contexto de python-telegram-bot: error simulado y chat_data (memoria por chat)."""
+    return SimpleNamespace(error=RuntimeError("Fallo simulado"), chat_data={})
 
 
 @pytest.fixture
@@ -84,6 +85,11 @@ def rag(monkeypatch, config, registro):
 
 def texto_enviado(update) -> str:
     return update.message.reply_text.call_args.args[0]
+
+
+def textos_enviados(update) -> list[str]:
+    """Todos los mensajes enviados, en orden (/fuentes manda uno por cita)."""
+    return [llamada.args[0] for llamada in update.message.reply_text.call_args_list]
 
 
 # ids_permitidos
@@ -223,6 +229,101 @@ def test_preguntar_servicio_caido(update, contexto, config, rag, caplog, error, 
     assert direccion in caplog.text
 
 
+def test_preguntar_guarda_las_citas_para_fuentes(update, contexto, registro, rag):
+    cita = {"etiqueta": "F1", "documento": "Rulebook.pdf", "pagina_inicio": 200,
+            "pagina_fin": 200, "seccion_txt": None, "texto": "Charge!"}
+    registro["resultado"]["citas"] = [cita]
+    asyncio.run(bot.preguntar(update, contexto))
+    assert contexto.chat_data["ultimas_citas"] == [cita]
+
+
+def test_preguntar_guarda_abstencion_como_lista_vacia(update, contexto, rag):
+    asyncio.run(bot.preguntar(update, contexto))       # el registro de prueba no tiene citas
+    assert contexto.chat_data["ultimas_citas"] == []
+
+
+def test_preguntar_servicio_caido_no_toca_las_citas_anteriores(update, contexto, rag):
+    contexto.chat_data["ultimas_citas"] = ["anteriores"]
+    rag.error = ConnectionError("Connection refused")
+    asyncio.run(bot.preguntar(update, contexto))
+    assert contexto.chat_data["ultimas_citas"] == ["anteriores"]
+
+
+# recortar
+
+def test_recortar_deja_igual_lo_que_cabe():
+    assert bot.recortar("abc", 3) == "abc"
+
+
+def test_recortar_corta_con_puntos_suspensivos():
+    assert bot.recortar("abcdef", 4) == "abc…"
+    assert len(bot.recortar("x" * (bot.LIMITE_TELEGRAM + 1))) == bot.LIMITE_TELEGRAM
+
+
+# fuentes
+
+def cita(etiqueta="F1", texto="Chargers move first.", **campos):
+    return {"etiqueta": etiqueta, "id": f"id-{etiqueta}", "documento": "Rulebook.pdf",
+            "pagina_inicio": 200, "pagina_fin": 200, "seccion_txt": "CHARGES", "texto": texto, **campos}
+
+
+@pytest.mark.parametrize("language_code, esperado", [
+    ("es", bot.FUENTES_SIN_RESPUESTA_ES), (None, bot.FUENTES_SIN_RESPUESTA_ES),
+    ("en-US", bot.FUENTES_SIN_RESPUESTA_EN),
+])
+def test_fuentes_sin_pregunta_previa(update, contexto, language_code, esperado):
+    update.effective_user.language_code = language_code
+    asyncio.run(bot.fuentes(update, contexto))
+    assert textos_enviados(update) == [esperado]
+
+
+@pytest.mark.parametrize("language_code, esperado", [
+    ("es", bot.FUENTES_ABSTENCION_ES), ("en", bot.FUENTES_ABSTENCION_EN),
+])
+def test_fuentes_tras_una_abstencion(update, contexto, language_code, esperado):
+    update.effective_user.language_code = language_code
+    contexto.chat_data["ultimas_citas"] = []
+    asyncio.run(bot.fuentes(update, contexto))
+    assert textos_enviados(update) == [esperado]
+
+
+@pytest.mark.parametrize("language_code, cabecera", [
+    ("es", bot.FUENTES_CABECERA_ES), ("en", bot.FUENTES_CABECERA_EN),
+])
+def test_fuentes_muestra_las_citas_de_la_ultima_respuesta(update, contexto, language_code, cabecera):
+    update.effective_user.language_code = language_code
+    contexto.chat_data["ultimas_citas"] = [cita("F1"), cita("F3", pagina_inicio=12, pagina_fin=13)]
+    asyncio.run(bot.fuentes(update, contexto))
+
+    cabecera_enviada, f1, f3 = textos_enviados(update)
+    assert cabecera_enviada == cabecera
+    assert f1 == "[F1] Rulebook, p. 200 · CHARGES · Chargers move first."
+    assert f3.startswith("[F3] Rulebook, p. 12–13")
+
+
+def test_fuentes_tras_preguntar(update, contexto, registro, rag):
+    registro["resultado"]["citas"] = [cita("F2")]
+    asyncio.run(bot.preguntar(update, contexto))
+    asyncio.run(bot.fuentes(update, contexto))
+    assert textos_enviados(update)[-1].startswith("[F2] Rulebook")
+
+
+def test_mensajes_fuentes_recorta_cada_extracto(monkeypatch):
+    # Límite pequeño para que lo note el extracto y no el límite de Telegram del mensaje
+    monkeypatch.setattr(bot, "MAX_EXTRACTO_FUENTES", 50)
+    _, f1, f2 = bot.mensajes_fuentes([cita("F1", texto="x" * 80), cita("F2", texto="z" * 30)], "es")
+    assert f1.endswith("x" * 50 + "…") and "x" * 51 not in f1
+    assert f2.endswith("z" * 30)
+
+
+def test_mensajes_fuentes_una_cita_por_mensaje_dentro_del_limite():
+    muchas = [cita(f"F{i}", texto="y" * (bot.LIMITE_TELEGRAM + 100)) for i in range(1, 15)]
+    mensajes = bot.mensajes_fuentes(muchas, "es")
+    assert len(mensajes) == 1 + 14                       # cabecera + todas las citas, ninguna se pierde
+    assert all(len(m) <= bot.LIMITE_TELEGRAM for m in mensajes)
+    assert mensajes[1].startswith("[F1]") and mensajes[-1].startswith("[F14]")
+
+
 # manejar_error
 
 def test_manejar_error_avisa_al_usuario(update, contexto, caplog):
@@ -278,9 +379,22 @@ def test_main_arranca_con_reranker(monkeypatch, config, arranque):
     arranque.modelo.assert_called_once_with(config)
     arranque.reranker.assert_called_once_with(config)
     arranque.builder.token.assert_called_once_with("token-falso")
-    assert arranque.app.add_handler.call_count == 3
+    assert arranque.app.add_handler.call_count == 4    # start, ayuda/help, fuentes/sources y preguntas
     arranque.app.add_error_handler.assert_called_once_with(bot.manejar_error)
     arranque.app.run_polling.assert_called_once_with()
+
+
+def test_main_registra_los_comandos(monkeypatch, arranque):
+    permitir(monkeypatch, "111", "")
+    bot.main()
+
+    comandos = {}
+    for llamada in arranque.app.add_handler.call_args_list:
+        handler = llamada.args[0]
+        for comando in getattr(handler, "commands", ()):
+            comandos[comando] = handler.callback
+    assert comandos == {"start": bot.start, "ayuda": bot.ayuda, "help": bot.ayuda,
+                        "fuentes": bot.fuentes, "sources": bot.fuentes}
 
 
 def test_main_sin_reranker_no_lo_carga(monkeypatch, config, arranque):

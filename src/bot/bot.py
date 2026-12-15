@@ -20,6 +20,7 @@ from rag.formato import formatear_salida
 from rag.servicio import guardar_registro, responder
 from rag.recuperacion import cargar_modelo, cargar_reranker
 from ingest.corpus import corpus_activo
+from rag.formato import formatear_cita
 
 load_dotenv()
 configurar_logging()
@@ -51,6 +52,7 @@ TEXTO_AYUDA_ES = (
     "• Soy un asistente experimental: ante una duda importante en partida, comprueba la página citada.\n\n"
     "Comandos\n"
     "/ayuda: muestra este mensaje"
+    "/fuentes: muestra los fragmentos usados en mi última respuesta"
 )
 TEXTO_AYUDA_EN = (
     "How to use me\n\n"
@@ -63,9 +65,20 @@ TEXTO_AYUDA_EN = (
     "• I'm an experimental assistant: for important rulings during a game, check the cited page.\n\n"
     "Commands\n"
     "/help: shows this message"
+    "/sources: shows the passages used in my last answer"
 )
 LINEA_EJEMPLO_ES = "  Ejemplo: {ejemplo}\n"
 LINEA_EJEMPLO_EN = "  Example: {ejemplo}\n"
+
+
+MAX_EXTRACTO_FUENTES = 4096   
+
+FUENTES_SIN_RESPUESTA_ES = "Todavía no he respondido ninguna pregunta en este chat."
+FUENTES_SIN_RESPUESTA_EN = "I haven't answered any question in this chat yet."
+FUENTES_ABSTENCION_ES = "Mi última respuesta no se basó en ningún fragmento porque no encontré la información."
+FUENTES_ABSTENCION_EN = "My last answer wasn't based on any passage because I couldn't find the information."
+FUENTES_CABECERA_ES = "Fragmentos usados en mi última respuesta:"
+FUENTES_CABECERA_EN = "Passages used in my last answer:"
 
 
 def es_ingles(language_code: str | None) -> bool:
@@ -101,12 +114,47 @@ def ids_permitidos(white_list: str) -> set[int]:
     return ids
 
 
+def recortar(texto: str, limite: int = LIMITE_TELEGRAM) -> str:
+    """Corta el texto al límite de Telegram, terminando en '…' si sobra."""
+    if len(texto) <= limite:
+        return texto
+    return texto[:limite - 1] + "…"
+
+
+def texto_fuentes(citas: list | None, language_code: str | None) -> str:
+    ingles = es_ingles(language_code)
+    if citas is None:
+        return FUENTES_SIN_RESPUESTA_EN if ingles else FUENTES_SIN_RESPUESTA_ES
+    if not citas:
+        return FUENTES_ABSTENCION_EN if ingles else FUENTES_ABSTENCION_ES
+    cabecera = FUENTES_CABECERA_EN if ingles else FUENTES_CABECERA_ES
+    bloques = [formatear_cita(c, max_texto=MAX_EXTRACTO_FUENTES) for c in citas]
+    return recortar("\n\n".join([cabecera] + bloques))
+
+
+def mensajes_fuentes(citas: list | None, language_code: str | None) -> list[str]:
+    ingles = es_ingles(language_code)
+    if citas is None:
+        return [FUENTES_SIN_RESPUESTA_EN if ingles else FUENTES_SIN_RESPUESTA_ES]
+    if not citas:
+        return [FUENTES_ABSTENCION_EN if ingles else FUENTES_ABSTENCION_ES]
+    cabecera = FUENTES_CABECERA_EN if ingles else FUENTES_CABECERA_ES
+    return [cabecera] + [recortar(formatear_cita(c, max_texto=MAX_EXTRACTO_FUENTES)) for c in citas]
+
+
 async def ayuda(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     u = update.effective_user    
     logger.info("Ayuda pedida por %s", u.language_code)
     corpus = corpus_activo()
     ejemplo = corpus.ejemplo_en if es_ingles(u.language_code) else corpus.ejemplo_es
     await update.message.reply_text(texto_ayuda(u.language_code, corpus.nombre, ejemplo))
+
+
+async def fuentes(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    u = update.effective_user
+    logger.info("Fuentes pedidas por %s", u.language_code)
+    for mensaje in mensajes_fuentes(context.chat_data.get("ultimas_citas"), u.language_code):
+        await update.message.reply_text(mensaje)
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -148,9 +196,10 @@ async def preguntar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     mensaje["canal"] = "telegram"
     guardar_registro(mensaje)
 
-    texto = formatear_salida(mensaje["resultado"], max_texto_cita=MAX_TEXTO_CITA)
-    if len(texto) > LIMITE_TELEGRAM:
-        texto = texto[:LIMITE_TELEGRAM - 1] + "…"
+    context.chat_data["ultimas_citas"] = mensaje["resultado"]["citas"]
+
+    texto = recortar(formatear_salida(mensaje["resultado"], max_texto_cita=MAX_TEXTO_CITA))
+
     await update.message.reply_text(texto)
 
 
@@ -184,6 +233,7 @@ def main() -> None:
     app = ApplicationBuilder().token(os.environ["TELEGRAM_BOT_TOKEN"]).build()
     app.add_handler(CommandHandler("start", start, filters=acceso))
     app.add_handler(CommandHandler(["ayuda", "help"], ayuda, filters=acceso))
+    app.add_handler(CommandHandler(["fuentes", "sources"], fuentes, filters=acceso))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND & ~filters.UpdateType.EDITED_MESSAGE & acceso, preguntar))
     app.add_error_handler(manejar_error)
 
