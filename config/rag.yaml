@@ -15,12 +15,12 @@ qdrant:
   distancia: cosine            # cosine, dot, euclid o manhattan
 
 llm:
-  #modelo: llama3.1:8b
-  modelo: llama3.1:8b-instruct-q8_0
+  modelo: llama3.1:8b
+  #modelo: llama3.1:8b-instruct-q8_0
   host: http://127.0.0.1:11434
   temperatura: 0.1
   num_ctx: 8192
-  keep_alive: 10m
+  keep_alive: 24h
   seed: 42
   max_tokens: 1024
 

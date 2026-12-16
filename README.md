@@ -14,7 +14,7 @@ pregunta → traducción al inglés (LLM + glosario)
 
 ## 1. Requisitos
 
-- Linux o WSL2 con Python 3.10 o superior.
+- Linux o WSL2 con Python 3.11 o superior.
 - Docker con el plugin `compose` (Qdrant y, opcionalmente, Ollama).
 - GPU NVIDIA con CUDA para los embeddings y el reranker (`dispositivo: cuda` en
   `config/rag.yaml`). Sin GPU, cambia `dispositivo` a `cpu` en `embeddings` y `reranker`.
