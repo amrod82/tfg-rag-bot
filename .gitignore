@@ -1,6 +1,13 @@
 # Datos: PDF con copyright, exploraciones y salidas regenerables
-data/
+/data/*
 output_*.txt
+
+# Se incluye todo lo necesario para generar el glosario de términos de Warhammer: The Old World,
+# salvo el texto de la traducción de la comunidad, que no es nuestro y no se redistribuye.
+!/data/glosario/
+
+# Restos de Windows al copiar ficheros desde el explorador
+*:Zone.Identifier
 
 # Python
 __pycache__/

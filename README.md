@@ -20,6 +20,8 @@ pregunta → traducción al inglés (LLM + glosario)
   `config/rag.yaml`). Sin GPU, cambia `dispositivo` a `cpu` en `embeddings` y `reranker`.
 - Un servidor Ollama con el LLM (en local o en otra máquina, ver el paso 4).
 - Los PDF de reglas. **No se incluyen en el repositorio** porque tienen copyright.
+- El glosario español → inglés `data/glosario/glosario.yaml`, obligatorio para el corpus `tow`.
+  Viene en el repositorio; para regenerarlo hace falta además la traducción de la comunidad (paso 5).
 
 ## 2. Instalación
 
@@ -100,7 +102,7 @@ export OLLAMA_HOST=http://127.0.0.1:11435
 
 El modelo del LLM se cambia en `llm.modelo` de `config/rag.yaml` o con `--modelo` en la CLI.
 
-## 5. Datos: los PDF
+## 5. Datos: los PDF y el glosario
 
 Copia los PDF en `data/pdf/` con exactamente estos nombres (son las claves de
 `config/corpus/tow/documentos.yaml`):
@@ -119,11 +121,58 @@ Copia los PDF en `data/pdf/` con exactamente estos nombres (son las claves de
 numeración impresa y cómo se fragmenta. Las correcciones manuales de la exploración están en
 `config/corpus/tow/ingest/override/`.
 
-Opcionalmente, el glosario español → inglés de términos oficiales va en
-`data/glosario/glosario.yaml` (lo genera `data/glosario/build.py`; tampoco se incluye porque
-parte de la traducción de la comunidad). Se indica en la clave `glosario` de
-`config/corpus/tow.yaml`. Si no lo tienes, borra esa línea: la pregunta se traduce igual, solo
-que sin los términos oficiales.
+### Glosario español → inglés (obligatorio)
+
+El corpus `tow` necesita `data/glosario/glosario.yaml`, indicado en la clave `glosario` de
+`config/corpus/tow.yaml`. 
+Antes de buscar, el LLM traduce la pregunta al inglés con los términos
+oficiales del glosario que aparecen en ella. Si falta el fichero, `tfg-ask`,
+`tfg-bot`, `eval.umbral` y `eval.respuestas` fallan al cargarlo. Viene en el repositorio, junto con
+lo necesario para regenerarlo. El corpus `mansiones` no lo necesita, porque sus documentos están en español y no
+necesitan traducción.
+
+#### Cómo se hizo: propuestas de Gemini
+
+Las formas en español de cada término las propuso Gemini 4 Neon, en diciembre de
+2026, a partir del reglamento oficial en inglés y de una traducción al español no oficial hecha
+por la comunidad, con las instrucciones de `instrucciones_gem.md`. Se le pasaron los términos en
+inglés bloque a bloque (`bloques/`) y, como material de consulta:
+
+- el reglamento oficial en inglés;
+- `WARHAMMER TOW v5.pdf.txt`: el texto completo de la traducción de la comunidad;
+- `pares_indice.json`: pares inglés → español sacados de los índices alfabéticos de los dos
+  reglamentos.
+
+Sus respuestas se pasaron a `fuente/*.txt`, una línea por término:
+`en | es1; es2 | tipo | F | contexto | flags`. `F` es la procedencia que declaró Gemini (`C`
+traducción de la comunidad, `J` uso de los jugadores, `P` propuesta), y los `flags` marcan
+descartes, ambigüedades y excepciones.
+
+Gemini no es fiable por sí solo: cerca del 10 % de los nombres de reglas que propuso eran
+inventados. Por eso `build.py` comprueba lo que se puede comprobar:
+
+| `fuente` en el glosario | Cómo se decide | ¿Comprobado? | ¿Lo usa el RAG? |
+|---|---|---|---|
+| `traduccion_comunidad` | La primera forma en español aparece en el texto de la comunidad. Si Gemini dijo `C` y no aparece, baja a `propuesta`. | Sí, contra el texto de la comunidad | Sí |
+| `uso_jugadores` | Gemini dijo `J` | No: es lo que afirmó Gemini | Sí |
+| `propuesta` | Gemini dijo `P`, o dijo `C` y no se encontró en el texto | No | No |
+
+El RAG solo usa las entradas `traduccion_comunidad` y `uso_jugadores` que no son ambiguas
+(`rag/glosario.py`).
+
+#### Regenerarlo
+```bash
+python data/glosario/build.py        # escribe data/glosario/glosario.yaml
+python data/glosario/verificar.py    # lo comprueba; con --corregir baja a "propuesta" lo que no está en el txt
+```
+
+| Fichero de `data/glosario/` | Qué es |
+|---|---|
+| `bloques/bloque_NN.txt` | Los términos en inglés agrupados por tema (lista en `bloques/INDICE.txt`). |
+| `fuente/*.txt` | Las propuestas de Gemini, una línea por término. |
+| `pares_encabezados.json` | Pares inglés → español de los encabezados de los dos reglamentos. |
+| `instrucciones_gem.md`, `pares_indice.json` | Las instrucciones y uno de los ficheros de conocimiento que se dieron a Gemini. |
+| `WARHAMMER TOW v5.pdf.txt` | La traducción de la comunidad. **No se incluye.** |
 
 ## 6. Ingesta: de PDF a fragmentos
 

@@ -1,0 +1,4937 @@
+# Glosario inglés -> español de Warhammer: The Old World (generado por build.py)
+- en: Attacks (A)
+  es: [ataques, ataque]
+  tipo: atributo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [atributo de ataques, número de ataques]
+  bloque: 1
+- en: Ballistic Skill (BS)
+  es: [habilidad de proyectiles, HP]
+  tipo: atributo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Categories Of Troop Type
+  es: [categorías de tipos de tropa, tipos de tropa, tipo de tropa]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Characteristic Tests
+  es: [chequeos de atributo, chequeo de atributo]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Characteristics Of Zero
+  es: [atributos de valor 0, atributos de cero, atributo a cero]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Characteristics Profile
+  es: [perfil de atributos, perfil de la miniatura]
+  tipo: atributo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Heavy Cavalry
+  es: [caballería pesada]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Heavy Chariot Rules
+  es: [reglas de los carros pesados]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Heavy Chariots
+  es: [carros pesados, carro pesado]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Initiative (I)
+  es: [iniciativa]
+  tipo: atributo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [atributo de iniciativa, chequeo de iniciativa]
+  bloque: 1
+- en: Leadership (Ld)
+  es: [liderazgo]
+  tipo: atributo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [chequeo de liderazgo, atributo de liderazgo, valor de liderazgo]
+  bloque: 1
+- en: Light Cavalry
+  es: [caballería ligera]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Light Chariots
+  es: [carros ligeros, carro ligero]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Monstrous Cavalry
+  es: [caballería monstruosa]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Monstrous Infantry
+  es: [infantería monstruosa]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Movement (M)
+  es: [movimiento]
+  tipo: atributo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [atributo de movimiento, valor de movimiento]
+  bloque: 1
+- en: Other Model Information
+  es: [otra información de las miniaturas]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+  descartar: true
+- en: Regular Infantry
+  es: [infantería regular]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Split Profiles
+  es: [perfiles combinados, perfil combinado]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Strength (S)
+  es: [fuerza]
+  tipo: atributo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [atributo de fuerza, fuerza del ataque, fuerza del impacto]
+  bloque: 1
+- en: Toughness (T)
+  es: [resistencia]
+  tipo: atributo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [atributo de resistencia, resistencia de la miniatura]
+  bloque: 1
+- en: Troop Type Table
+  es: [tabla de tipos de tropas, tabla de tipos de tropa]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Troop Type Tables
+  es: [tablas de tipos de tropa]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Unit Strength
+  es: [potencia de unidad]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Weapon Skill (WS)
+  es: [habilidad de armas, HA, habilidad con armas]
+  tipo: atributo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 1
+- en: Wounds (W)
+  es: [heridas, herida]
+  tipo: atributo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [atributo de heridas, número de heridas, heridas en el perfil]
+  bloque: 1
+- en: Break Test
+  es: [chequeo de desmoralización, desmoralización, chequeo de huida]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Calculate Combat Result
+  es: [calcular el resultado del combate, resultado del combate, resolución del combate]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Challenges
+  es: [desafíos, desafío, reto]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [lanzar un desafío, aceptar un desafío, rechazar un desafío]
+  bloque: 2
+- en: Champions
+  es: [campeones, campeón]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [campeón de unidad, campeón de la unidad]
+  bloque: 2
+- en: Character Models
+  es: [miniatura de personajes, personaje, personajes]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Characters & Formations
+  es: [personajes y formaciones]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Characters & Troop Type
+  es: [personajes y tipo de tropa]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Characters & Units
+  es: [personajes y unidades, personaje en una unidad, unirse a una unidad]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Choose & Fight Combat
+  es: [elegir combate y luchar]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+  otros_bloques: [20]
+- en: Choose Combat & Determine Who Can Fight
+  es: [elegir combate y determinar quién puede luchar]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Combat Results & Multiple Units In Combat
+  es: [resultados del combate y múltiples unidades en combate]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Common Causes Of Panic
+  es: [causas comunes de pánico]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Fast Dice Rolling
+  es: [tirada de dados rápida, lanzamiento rápido de dados]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Follow Up & Pursuit
+  es: [presionar y perseguir, persecución, presionar]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Lone Characters
+  es: [personajes solitarios, personaje solitario]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Loser Gives Ground
+  es: [perdedor cede terreno, ceder terreno]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Mounted Characters
+  es: [personajes montados, personaje montado]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Multiple Units In Combat
+  es: [múltiples unidades en combate]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Multiple Wound Models
+  es: [miniaturas con múltiples heridas, miniatura con varias heridas]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Musicians
+  es: [músicos, músico]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Oddball Stuff (Combat)
+  es: [situaciones inusuales (combate)]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+  descartar: true
+- en: Panic Tests
+  es: [chequeos de pánico, chequeo de pánico, pánico]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Position Within The Unit
+  es: [posición dentro de la unidad]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Pursuit Into A Fresh Enemy
+  es: [perseguir hasta una nueva unidad enemiga, persecución contra una nueva unidad]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Remove Casualties
+  es: [retirar las bajas, retirar bajas]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Removing Casualties From Units
+  es: [retirar bajas de unidades]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Roll To Hit
+  es: [tirar para impactar, tirada para impactar]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+  otros_bloques: [3]
+- en: Roll To Wound
+  es: [tirar para herir, tirada para herir]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+  otros_bloques: [3]
+- en: Roll To Wound & Make Armour Saves
+  es: [tirar para herir y realizar salvaciones por armadura, salvación por armadura, tirada de salvación por armadura]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+  otros_bloques: [3]
+- en: Single Wound Models
+  es: [miniaturas con una sola herida]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Standard Bearers
+  es: [portaestandartes, portaestandarte]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: Terrain & Combat
+  es: [escenografía y combate]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: The Battle Standard
+  es: [estandarte de batalla, portaestandarte de batalla, BSB]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: The Combat Phase Sequence
+  es: [secuencia de la fase de combate]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+- en: The General
+  es: [general]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [el general del ejército, liderazgo del general, aura de mando]
+  bloque: 2
+- en: What’s In A Title?
+  es: ['¿qué hay detrás del título?']
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 2
+  descartar: true
+- en: 7+ To Hit
+  es: [7+ para impactar, impactar a 7+]
+  tipo: disparo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+- en: Basing War Machines
+  es: [peanas de las máquinas de guerra]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+- en: Black Powder Misfire Table
+  es: [tabla de problemas de armas de pólvora, tabla de problemas, tabla de fallos]
+  tipo: disparo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+- en: Bolt Throwers
+  es: [lanzavirotes]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+  otros_bloques: [25]
+- en: Cannon
+  es: [cañón, cañones]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+  otros_bloques: [25]
+- en: Choose Unit & Declare Target
+  es: [elegir unidad y declarar objetivo, declarar objetivo]
+  tipo: disparo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+- en: Fire Throwers
+  es: [lanzallamas]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+- en: Mortars
+  es: [morteros, mortero]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+  otros_bloques: [29]
+- en: Oddball Stuff (Shooting)
+  es: [situaciones inusuales (disparo)]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+  descartar: true
+- en: Organ Guns
+  es: [cañón órgano, cañones órgano]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+  otros_bloques: [25]
+- en: Remove Casualties & Make Panic Tests
+  es: [retirar las bajas y realizar chequeos de pánico, realizar chequeos de pánico]
+  tipo: disparo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+- en: Repeater Bolt Thrower Special Rules
+  es: [lanzavirotes de repetición]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+- en: Stone Thrower Misfire Table
+  es: [tabla de problemas de la catapulta]
+  tipo: disparo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+- en: Stone Throwers
+  es: [catapultas, catapulta, lanzapiedras]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+- en: The Shooting Phase Sequence
+  es: [secuencia de la fase de disparo]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 3
+- en: Bound Spells
+  es: [hechizos vinculados, hechizo vinculado]
+  tipo: magia
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 4
+- en: Casting Spells
+  es: [lanzamiento de hechizos, lanzar hechizos, lanzar un hechizo]
+  tipo: magia
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 4
+- en: Dispel
+  es: [dispersar hechizos, dispersar, dispersión]
+  tipo: magia
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [dispersar un hechizo, tirada de dispersión]
+  bloque: 4
+- en: Outclassed In The Art & Unbinding
+  es: [superado en poder y dispersión absoluta, dispersión absoluta]
+  tipo: magia
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 4
+- en: Spell Categories
+  es: [categorías de hechizos]
+  tipo: magia
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 4
+- en: Spell Resolution
+  es: [resolución de hechizos]
+  tipo: magia
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 4
+- en: Spells & Spell Generation
+  es: [hechizos y generación de hechizos, generación de hechizos]
+  tipo: magia
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 4
+- en: Wizards
+  es: [hechiceros, hechicero, mago]
+  tipo: magia
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 4
+- en: Accidental Contact
+  es: [contacto accidental]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Accidental Contact During A Charge
+  es: [contacto accidental durante una carga]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Adopting & Changing Formation
+  es: [adoptar y cambiar una formación, cambiar de formación]
+  tipo: formacion
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Basic Movement
+  es: [movimiento básico]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Charge Moves
+  es: [movimientos de carga, movimiento de carga]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Close Order Formation
+  es: [formación cerrada]
+  tipo: formacion
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Compulsory Moves
+  es: [movimientos obligatorios, movimiento obligatorio]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Declare Charges & Charge Reactions
+  es: [declarar cargas y reacciones a las cargas, reacción a la carga, declarar una carga, reacciones a la carga]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Flank & Rear Charges
+  es: [cargas por flanco y retaguardia, carga por el flanco, carga por la retaguardia]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Flee!
+  es: [huir, huida]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [huir como reacción a la carga, unidad que huye, movimiento de huida, dirección de la huida]
+  bloque: 5
+- en: Formation Types
+  es: [tipos de formación]
+  tipo: formacion
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Give Ground & Fall Back In Good Order
+  es: [ceder terreno y retroceder en buen orden, ceder terreno, retroceder en buen orden]
+  tipo: combate
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Highly Manoeuvrable
+  es: [altamente maniobrable]
+  tipo: formacion
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Line Of Sight
+  es: [línea de visión, LDV]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Manoeuvres
+  es: [maniobras, maniobra]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Marching Column
+  es: [disposición de marcha, columna de marcha]
+  tipo: formacion
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Oddball Stuff (Movement)
+  es: [situaciones inusuales (movimiento)]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+  descartar: true
+- en: Open Order Formation
+  es: [formación abierta]
+  tipo: formacion
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Remaining Moves
+  es: [resto de movimientos, movimientos restantes]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Skirmish Formation
+  es: [formación de hostigadores, formación dispersa]
+  tipo: formacion
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Terrain & Movement
+  es: [terreno y movimiento]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: The 1" Rule
+  es: [regla de 1", regla de la pulgada]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: The Charge Move
+  es: [movimiento de carga]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: The Movement Phase Sequence
+  es: [secuencia de la fase de movimiento]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+- en: Unusual Situations (Charging)
+  es: [situaciones inusuales (cargas)]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 5
+  descartar: true
+- en: A Befuddlement Of Mischiefs
+  es: [desconcierto de diabluras, a befuddlement of mischiefs]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: A Blight Of Terrors
+  es: [plaga de terrores, a blight of terrors]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: A Lamentation Of Despairs
+  es: [lamento de desesperanzas, a lamentation of despairs]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: A Murder Of Spites
+  es: [bandada de rencores, a murder of spites]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: A Muster Of Malevolents
+  es: [hueste de malévolos, a muster of malevolents]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: A Resplendence Of Luminescents
+  es: [resplandor de luminiscentes, a resplendence of luminescents]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Acid Ichor
+  es: [icor ácido, acid ichor]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: An Annoyance Of Netlings
+  es: [molestia de enredaderas, an annoyance of netlings]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Anointed Of Asuryan
+  es: [ungido de asuryan, anointed of asuryan]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Armour
+  es: [armadura]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [valor de armadura, tipo de armadura, armadura ligera, armadura pesada]
+  bloque: 6
+- en: Armour Runes
+  es: [runas de armadura, armour runes]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Asrai Longbow
+  es: [arco largo asrai, asrai longbow]
+  tipo: equipo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Aura of Pain
+  es: [aura de dolor, aura of pain]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Blood Of Caledor
+  es: [sangre de caledor, blood of caledor]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Bow Of Avelorn
+  es: [arco de avelorn, bow of avelorn]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Ceremonial Halberd
+  es: [alabarda ceremonial, ceremonial halberd]
+  tipo: equipo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Chracian Great Blade
+  es: [gran hoja de cracia, gran hacha de cracia, chracian great blade]
+  tipo: equipo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Chracian Hunter
+  es: [cazador de cracia, chracian hunter]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Combat Weapons
+  es: [armas de combate, arma de combate]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 6
+- en: Crown of Horns
+  es: [corona de cuernos, crown of horns]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Daemon-flesh
+  es: [carne demoníaca, daemon-flesh]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Dark Majesty
+  es: [majestad oscura, dark majesty]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Diabolic Splendour
+  es: [esplendor diabólico, diabolic splendour]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Enchanted Arrows
+  es: [flechas encantadas, enchanted arrows]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Enchanting Aura
+  es: [aura encantadora, enchanting aura]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Engineering Runes
+  es: [runas de ingeniería, engineering runes]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Extra Arm
+  es: [brazo extra, brazo adicional, extra arm]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Gnarled Hide
+  es: [piel nudosa, gnarled hide]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Gouge-tusks
+  es: [colmillos desgarradores, gouge-tusks]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Grenade Launching Blunderbuss
+  es: [trabuco lanzagranadas, grenade launching blunderbuss]
+  tipo: equipo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Hochland Long Rifle
+  es: [rifle largo de hochland, hochland long rifle]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 6
+- en: Loremaster
+  es: [maestro del saber, loremaster]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Many-limbed Fiend
+  es: [engendro de muchos miembros, many-limbed fiend]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Master of Mortals
+  es: [señor de los mortales, master of mortals]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Missile Weapons
+  es: [armas de proyectiles, arma de proyectiles]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 6
+- en: Muscular Monstrosity
+  es: [monstruosidad musculosa, muscular monstrosity]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Pelt of Midnight
+  es: [piel de medianoche, pelt of midnight]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Pigeon Bomb Table
+  es: [tabla de palomas bomba, pigeon bomb table]
+  tipo: equipo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Pigeon Bombs
+  es: [palomas bomba, pigeon bombs]
+  tipo: equipo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Poisonous Slime
+  es: [baba venenosa, poisonous slime]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Pure Of Heart
+  es: [puro de corazón, pure of heart]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Rune Magic
+  es: [magia rúnica, rune magic]
+  tipo: magia
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 6
+- en: Rune of the Beast Ascendant
+  es: [runa de la bestia ascendente, rune of the beast ascendant]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Sea Guard
+  es: [guardia del mar, sea guard]
+  tipo: objeto_magico
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 6
+- en: Shadow Stalker
+  es: [acechador de las sombras, shadow stalker]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Slug-skin
+  es: [piel de babosa, slug-skin]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Standard Runes
+  es: [runas de estandarte, standard runes]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Sword Of Hoeth
+  es: [espada de hoeth, sword of hoeth]
+  tipo: objeto_magico
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 6
+- en: Talismanic Runes
+  es: [runas talismánicas, talismanic runes]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: The Grail Vow
+  es: [voto del grial, the grail vow]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 6
+- en: The Knight’s Vow
+  es: [voto del caballero, the knight's vow]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 6
+- en: The Questing Vow
+  es: [voto de la búsqueda, voto del caballero andante, the questing vow]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 6
+- en: Thrusting Spear
+  es: [lanza (infantería), lanza de infantería, thrusting spear]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 6
+- en: Uncanny Senses
+  es: [sentidos sobrenaturales, uncanny senses]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Unusual Armour
+  es: [armaduras no convencionales]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 6
+- en: Using Magic Items
+  es: [uso de los objetos mágicos, objetos mágicos]
+  tipo: objeto_magico
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 6
+- en: Virtue Of Audacity
+  es: [virtud de la audacia, virtue of audacity]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Virtue Of Confidence
+  es: [virtud de la confianza, virtue of confidence]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Virtue Of Discipline
+  es: [virtud de la disciplina, virtue of discipline]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Virtue Of Duty
+  es: [virtud del deber, virtue of duty]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 6
+- en: Virtue Of Empathy
+  es: [virtud de la empatía, virtue of empathy]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Virtue Of Heroism
+  es: [virtud del heroísmo, virtue of heroism]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Virtue Of Knightly Temper
+  es: [virtud del temple caballeresco, virtue of knightly temper]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Virtue Of Noble Disdain
+  es: [virtud del noble desdén, virtue of noble disdain]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Virtue Of Purity
+  es: [virtud de la pureza, virtue of purity]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Virtue Of Stoicism
+  es: [virtud del estoicismo, virtue of stoicism]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Virtue Of The Ideal
+  es: [virtud del ideal, virtue of the ideal]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Virtue Of The Impetuous Knight
+  es: [virtud del caballero impetuoso, virtue of the impetuous knight]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Virtue Of The Joust
+  es: [virtud de la justa, virtue of the joust]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Virtue Of The Penitent
+  es: [virtud del penitente, virtue of the penitent]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Warden Of Saphery
+  es: [guardián de saphery, warden of saphery]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Weapon Profiles
+  es: [perfiles de armas, perfil de arma]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 7
+- en: Weapon Runes
+  es: [runas de arma, weapon runes]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: What’s In A Name?
+  es: ['¿qué hay en el nombre?']
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 7
+  descartar: true
+- en: Wizards & Armour
+  es: [hechiceros y armadura, hechiceros y armaduras]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 7
+- en: Wollopa’s One Hit Wunda
+  es: [maravilla de un golpe de wollopa, wollopa's one hit wunda]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 7
+- en: Ancestral Grudge
+  es: [rencor ancestral, ancestral grudge]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Ancestral Shield
+  es: [escudo ancestral, ancestral shield]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Arise!
+  es: [¡alzaos!, arise!]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Artillery Master
+  es: [maestro de artillería, artillery master]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Aura of the Lady
+  es: [aura de la dama, aura of the lady]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Banner of the King
+  es: [estandarte del rey, banner of the king]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Beguiling Aura
+  es: [aura seductora, beguiling aura]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Bestial Charge
+  es: [carga bestial, bestial charge]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Bombing Run
+  es: [pasada de bombardeo, bombardeo, bombing run]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Brayhorn
+  es: [cuerno de la manada, brayhorn]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Braystaff
+  es: [báculo de la manada, braystaff]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Caged Fury
+  es: [furia enjaulada, caged fury]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Chracian Warriors
+  es: [guerreros de cracia, chracian warriors]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Cloud of Dust
+  es: [nube de polvo, cloud of dust]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Clouds of Soot & Smoke
+  es: [nubes de hollín y humo, clouds of soot & smoke]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Covenant of Power
+  es: [pacto de poder, covenant of power]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Crown of Antlers
+  es: [corona de astas, crown of antlers]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Dances of Loec
+  es: [danzas de loec, dances of loec]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Daughters of Eternity
+  es: [hijas de la eternidad, daughters of eternity]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Deflect Shots
+  es: [desviar disparos, deflect shots]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Dispersed Formation
+  es: [formación dispersa, dispersed formation]
+  tipo: formacion
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Dive Bomb
+  es: [ataque en picado, dive bomb]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Doom Diver
+  es: [goblin volador, doom diver]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Entrenchment
+  es: [atrincheramiento, entrenchment]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Eternal Taskmaster
+  es: [capataz eterno, eternal taskmaster]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Fanatical Zeal
+  es: [celo fanático, fanatical zeal]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Feel No Pain
+  es: [no sentir dolor, feel no pain]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Forgefire
+  es: [fuego de forja, forgefire]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: From Beneath the Sands
+  es: [desde debajo de las arenas, bajo las arenas, from beneath the sands]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: From the Ashes
+  es: [de las cenizas, renacer de las cenizas, from the ashes]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Ghostsight
+  es: [visión fantasmal, ghostsight]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Grinding Wheels
+  es: [ruedas moledoras, grinding wheels]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Guardians of the Wildwood
+  es: [guardianes del bosque salvaje, guardians of the wildwood]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Hawk-eyed Archer
+  es: [arquero de ojo de halcón, hawk-eyed archer]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Holy Fervour
+  es: [fervor sagrado, holy fervour]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Immovable Object
+  es: [objeto inamovible, immovable object]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Inner Circle
+  es: [círculo interior, inner circle]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Ithilmar Armour
+  es: [armadura de ithilmar, ithilmar armour]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Ithilmar Barding
+  es: [barda de ithilmar, ithilmar barding]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Ker-splat
+  es: [¡chof!, ker-splat]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: King’s Guard
+  es: [guardia del rey, king's guard]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Living Saints
+  es: [santos vivientes, living saints]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Lore of Athel Loren
+  es: [saber de athel loren, lore of athel loren]
+  tipo: magia
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Lore of Beasts
+  es: [saber de las bestias, lore of beasts]
+  tipo: magia
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Lore of Chaos
+  es: [saber del caos, lore of chaos]
+  tipo: magia
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Lore of Gork
+  es: [saber de gorko, saber de gork, lore of gork]
+  tipo: magia
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Lore of Mork
+  es: [saber de morko, saber de mork, lore of mork]
+  tipo: magia
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Lore of Nehekhara
+  es: [saber de nehekhara, lore of nehekhara]
+  tipo: magia
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Lore of Saphery
+  es: [saber de saphery, lore of saphery]
+  tipo: magia
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Lore of the Lady
+  es: [saber de la dama, lore of the lady]
+  tipo: magia
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Maddening Aura
+  es: [aura enloquecedora, maddening aura]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Magic Resistance
+  es: [resistencia a la magia, resistencia mágica, magic resistance]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 8
+- en: Mark of Chaos
+  es: [marca del caos, mark of chaos]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 8
+- en: Master of Ballistics
+  es: [maestro de balística, master of ballistics]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Master of Battle
+  es: [maestro de la batalla, master of battle]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Mob Rule
+  es: [ley de la turba, mob rule]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: My Will Be Done
+  es: [hágase mi voluntad, my will be done]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Naval Discipline
+  es: [disciplina naval, naval discipline]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Ogre Charge
+  es: [carga ogra, carga de ogro, ogre charge]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Peasant’s Duty
+  es: [deber del campesino, peasant's duty]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 8
+- en: Rampant Mutation
+  es: [mutación desenfrenada, rampant mutation]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Royal Guard
+  es: [guardia real, royal guard]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Runes of Warding
+  es: [runas de salvaguarda, runes of warding]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Shield of the Lady
+  es: [escudo de la dama, shield of the lady]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Skulking Menace
+  es: [amenaza acechante, skulking menace]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Slaughterer’s Call
+  es: [llamada del carnicero, slaughterer's call]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Slayer of Daemons
+  es: [matador de demonios, slayer of daemons]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Sons of Caledor
+  es: [hijos de caledor, sons of caledor]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Soul-eater
+  es: [devorador de almas, soul-eater]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: true
+  contexto: [regla devorador de almas, devorador de almas del dragón]
+  bloque: 9
+- en: Spiked Ball & Chains
+  es: [bola y cadena con pinchos, bola con cadena, spiked ball & chains]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Spurting Bile Blood
+  es: [sangre biliosa a chorros, spurting bile blood]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Squigs Go Wild
+  es: [garrapatos desbocados, squigs go wild]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Steam Power
+  es: [potencia de vapor, energía de vapor, steam power]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Stoic Defenders
+  es: [defensores estoicos, stoic defenders]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Stony Stare
+  es: [mirada pétrea, stony stare]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Strike the Runes
+  es: [golpear las runas, strike the runes]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Swallow Whole
+  es: [tragar entero, swallow whole]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Sworn Protector
+  es: [protector juramentado, sworn protector]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Symbol of Might
+  es: [símbolo de poder, symbol of might]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Temperamental
+  es: [temperamental]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: true
+  contexto: [regla temperamental, máquina temperamental]
+  bloque: 9
+- en: Troubadour of Loec
+  es: [trovador de loec, troubadour of loec]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Two-headed Dragon
+  es: [dragón bicéfalo, dragón de dos cabezas, two-headed dragon]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Unbound Spirits
+  es: [espíritus liberados, unbound spirits]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Unstoppable Assault
+  es: [asalto imparable, unstoppable assault]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Venerable
+  es: [venerable]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: true
+  contexto: [regla venerable]
+  bloque: 9
+- en: Vortex of Souls
+  es: [vórtice de almas, vortex of souls]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Warriors of Nagarythe
+  es: [guerreros de nagarythe, warriors of nagarythe]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Warriors of the White Tower
+  es: [guerreros de la torre blanca, warriors of the white tower]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Wilful Beast
+  es: [bestia obstinada, wilful beast]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Witch Bane
+  es: [azote de brujas, witch bane]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Witness to Destiny
+  es: [testigo del destino, witness to destiny]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 9
+- en: Blood Greed
+  es: [ansia de sangre, blood greed]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 10
+- en: Blood Rage
+  es: [furia sanguinaria, blood rage]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 10
+- en: Bull-gors
+  es: [toros gor, bull-gors]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 10
+- en: Drunken
+  es: [borracho, ebrio, drunken]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: true
+  contexto: [regla borracho, tabla de borrachera]
+  bloque: 10
+- en: Drunken Table
+  es: [tabla de borrachera, drunken table]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 10
+- en: Ensorcelled Weapons
+  es: [armas hechizadas, ensorcelled weapons]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 10
+  otros_bloques: [16]
+- en: Foe Render
+  es: [desgarraenemigos, foe render]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 10
+- en: Gaze of the Gods
+  es: [mirada de los dioses, gaze of the gods]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 10
+  otros_bloques: [16]
+- en: Gaze of the Gods Table
+  es: [tabla de la mirada de los dioses, gaze of the gods table]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 10
+  otros_bloques: [16]
+- en: Mark of Chaos Undivided
+  es: [marca del caos indiviso, caos indiviso, mark of chaos undivided]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 10
+- en: Primal Fury
+  es: [furia primigenia, primal fury]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 10
+- en: Razor Tusks
+  es: [colmillos afilados, razor tusks]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 10
+- en: The Quickening Storm
+  es: [tormenta inminente, the quickening storm]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 10
+- en: Deathblow
+  es: [golpe mortal, golpe de la muerte, deathblow]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: true
+  contexto: [golpe mortal de los matadores, regla golpe mortal]
+  bloque: 11
+- en: Dwarf Crafted
+  es: [artesanía enana, forjado por enanos, dwarf crafted]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 11
+- en: Gromril Armour
+  es: [armadura de gromril, gromril armour]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 11
+- en: Gromril Weapons
+  es: [armas de gromril, gromril weapons]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 11
+- en: Resolute
+  es: [resuelto, resolutos, resolute]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: true
+  contexto: [regla resuelto]
+  bloque: 11
+- en: Rune Lore
+  es: [saber rúnico, rune lore]
+  tipo: magia
+  fuente: propuesta
+  ambiguo: false
+  bloque: 11
+- en: Arrows Of Isha
+  es: [flechas de isha, arrows of isha]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 12
+- en: Blessings Of Asuryan
+  es: [bendiciones de asuryan, blessings of asuryan]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 12
+- en: Dragon Armour
+  es: [armadura de dragón, dragon armour]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 12
+- en: Elven Reflexes
+  es: [reflejos élficos, elven reflexes]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 12
+  otros_bloques: [17]
+- en: Ithilmar Armour/Ithilmar Barding
+  es: [armadura de ithilmar, barda de ithilmar, ithilmar armour/ithilmar barding]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 12
+- en: Ithilmar Weapons
+  es: [armas de ithilmar, ithilmar weapons]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 12
+- en: Lileath’s Blessing
+  es: [bendición de lileath, lileath's blessing]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 12
+- en: Lion Cloak
+  es: [capa de león, piel de león, lion cloak]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 12
+- en: Martial Prowess
+  es: [destreza marcial, martial prowess]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 12
+- en: Valour Of Ages
+  es: [valor de las eras, valor ancestral, valour of ages]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 12
+- en: Blessings Of The Lady
+  es: [bendición de la dama, bendiciones de la dama, blessings of the lady]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 13
+- en: Finest Warhorses
+  es: [mejores caballos de guerra, mejores corceles, finest warhorses]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 13
+- en: Lance Formation
+  es: [formación de lanza, formación en cuña, lance formation]
+  tipo: formacion
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 13
+- en: Peasantry
+  es: [campesinado, campesinos, peasantry]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: true
+  contexto: [regla campesinado, unidades de campesinos]
+  bloque: 13
+- en: Big ’Uns
+  es: [grandotez, big 'uns]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 14
+- en: Choppas
+  es: [rebanadoraz, rebanadoras, choppas]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 14
+- en: Da Boyz
+  es: [loz chicoz, da boyz]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 14
+- en: Fear of Elves
+  es: [miedo a los elfos, fear of elves]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 14
+- en: Ignore Goblin Panic
+  es: [ignorar el pánico goblin, ignore goblin panic]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 14
+- en: Ignore Panic
+  es: [ignorar el pánico, ignore panic]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 14
+- en: Quell Impetuosity
+  es: [sofocar la impetuosidad, reprimir la impetuosidad, quell impetuosity]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 14
+- en: Tusker Charge
+  es: [carga de colmilludos, carga de jabalíes, tusker charge]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 14
+- en: Waaagh!
+  es: [¡waaagh!, waaagh]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 14
+  otros_bloques: [21]
+- en: Warpaint
+  es: [pintura de guerra, warpaint]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 14
+- en: Arrows of Asaph
+  es: [flechas de asaph, arrows of asaph]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 15
+- en: Cleaving Blow
+  es: [golpe hendiente, tajo, cleaving blow]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: true
+  contexto: [regla golpe hendiente, khopesh golpe hendiente]
+  bloque: 15
+- en: Curse of the Necropolis
+  es: [maldición de la necrópolis, curse of the necropolis]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 15
+- en: Dry as Dust
+  es: [seco como el polvo, dry as dust]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 15
+- en: Indomitable (X)
+  es: [indomable, indomitable]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 15
+- en: Khopesh
+  es: [khopesh]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 15
+- en: Nehekharan Phalanx
+  es: [falange nehekharana, nehekharan phalanx]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 15
+- en: Nehekharan Undead
+  es: [no muertos de nehekhara, no muertos nehekharanos, nehekharan undead]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 15
+- en: Resurrecting the Fallen
+  es: [resucitar a los caídos, resurrecting the fallen]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 15
+- en: Chaos Armour (X)
+  es: [armadura del caos, chaos armour]
+  tipo: equipo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 16
+- en: Marks Of Chaos
+  es: [marcas del caos, marks of chaos]
+  tipo: regla_especial
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 16
+- en: Talismanic Tattoos
+  es: [tatuajes talismánicos, talismanic tattoos]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 17
+- en: Tree Spirit
+  es: [espíritu arbóreo, espíritu del bosque, tree spirit]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 17
+- en: Tree Whack
+  es: [porrazo de árbol, golpe de árbol, tree whack]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 17
+- en: Woodland Ambush
+  es: [emboscada forestal, emboscada en el bosque, woodland ambush]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 17
+- en: Ambushers
+  es: [emboscadores, emboscador]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Armour Bane (X)
+  es: [perforacorazas, perforante, perforar armaduras]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Armoured Hide (X)
+  es: [pellejo duro, piel escamosa, piel dura]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Breath Weapon
+  es: [arma de aliento, ataque de aliento, aliento]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Chariot Runners
+  es: [auxiliares de carros, auxiliares de carro, corredores de carro]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Close Order
+  es: [formación cerrada]
+  tipo: formacion
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Counter Charge
+  es: [contracarga]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Cumbersome
+  es: [aparatoso]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla aparatoso, arma aparatosa]
+  bloque: 18
+- en: Detachment
+  es: [destacamento, destacamentos]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla destacamento, unidad de destacamento]
+  bloque: 18
+- en: Dragged Along
+  es: [arrastrado]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla arrastrado, arrastrado por la unidad]
+  bloque: 18
+- en: Drilled
+  es: [entrenado, entrenada]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla entrenado, unidad entrenada]
+  bloque: 18
+- en: Ethereal
+  es: [etéreo, etérea]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Evasive
+  es: [evasivo]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Extra Attacks (+X)
+  es: [ataques adicionales, ataques extra, ataque adicional]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Fast Cavalry
+  es: [caballería rápida]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Fear
+  es: [miedo, causa miedo]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [causar miedo, causa miedo, chequeo de miedo, inmune al miedo]
+  bloque: 18
+- en: Feigned Flight
+  es: [huida simulada, retirada fingida]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Fight In Extra Rank
+  es: [lucha con una fila extra, luchar con una fila extra, fila extra]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Fire & Flee
+  es: [disparar y huir]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: First Charge
+  es: [primera carga]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Flaming Attacks
+  es: [ataques flamígeros, ataque flamígero, ataques de fuego]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Flammable
+  es: [inflamable]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Fly (X)
+  es: [volar, vuelo, volador]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla volar, unidad voladora, movimiento de vuelo, puede volar]
+  bloque: 18
+- en: Frenzy
+  es: [furia asesina, frenesí]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Furious Charge
+  es: [carga devastadora, carga furiosa]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Hatred (X)
+  es: [odio]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla odio, tiene odio, odio a]
+  bloque: 18
+- en: Horde
+  es: [horda]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla horda, formación de horda]
+  bloque: 18
+- en: Howdah
+  es: [howdah]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Ignores Cover
+  es: [ignora cobertura, ignorar cobertura]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Immune To Psychology
+  es: [inmune a la psicología, inmunidad a la psicología]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Impact Hits (X)
+  es: [impactos por carga, impactos de carga]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Impetuous
+  es: [impetuosos, impetuoso]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Killing Blow
+  es: [golpe letal]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Large Target
+  es: [objetivo grande]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Levies
+  es: [levas, leva]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Loner
+  es: [solitario]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla solitario, personaje solitario]
+  bloque: 18
+- en: Magic Resistance (-X)
+  es: [resistencia a la magia, resistencia mágica]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Magical Attacks
+  es: [ataques mágicos, ataque mágico]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Mercenaries
+  es: [mercenarios, mercenario]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+  otros_bloques: [20]
+- en: Monster Handlers
+  es: [cuidadores de monstruos, cuidador de monstruos, adiestradores]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Monster Slayer
+  es: [cazamonstruos, matamonstruos]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Motley Crew
+  es: [armamento variado]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Move & Shoot
+  es: [mover y disparar]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Move Or Shoot
+  es: [mover o disparar]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Move Through Cover
+  es: [mover a través de cobertura]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Multiple Shots (X)
+  es: [disparos múltiples]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Multiple Wounds (X)
+  es: [heridas múltiples]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Open Order
+  es: [formación abierta]
+  tipo: formacion
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Poisoned Attacks
+  es: [ataques envenenados, ataque envenenado, veneno]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [ataques envenenados, arma envenenada]
+  bloque: 18
+- en: Ponderous
+  es: [pesado]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla pesado, unidad pesada]
+  bloque: 18
+- en: Quick Shot
+  es: [disparo rápido]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Rallying Cry
+  es: [grito de guerra]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Random Attacks
+  es: [ataques aleatorios]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Random Movement
+  es: [movimiento aleatorio]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Regeneration (X)
+  es: [regeneración]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Regimental Unit
+  es: [unidad regimental, unidad principal]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Requires Two Hands
+  es: [requiere ambas manos, a dos manos]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Reserve Move
+  es: [movimiento de reserva]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Scouts
+  es: [exploradores, explorador]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Shieldwall
+  es: [muro de escudos]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 18
+- en: Skirmishers
+  es: [hostigadores, hostigador]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Stomp Attacks (X)
+  es: [golpetazo, ataques de golpetazo, pisotón]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Strike First
+  es: [golpea primero, golpear primero, siempre ataca primero]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Strike Last
+  es: [golpea último, golpear último, siempre ataca último]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Stubborn
+  es: [tozudo, tozudez]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Stupidity
+  es: [estupidez]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Swiftstride
+  es: [zancada veloz]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Terror
+  es: [terror, causa terror]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [causa terror, causar terror, chequeo de terror]
+  bloque: 19
+- en: Timmm-berrr!
+  es: [¡árbol vaaa!, árbol vaaa, timber]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Unbreakable
+  es: [indesmoralizable, indesmoralizables]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Universal Special Rules
+  es: [reglas especiales universales, regla especial universal]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Unstable
+  es: [inestable]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla inestable, unidad inestable]
+  bloque: 19
+- en: Vanguard
+  es: [vanguardia]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [regla vanguardia, movimiento de vanguardia]
+  bloque: 19
+- en: Veteran
+  es: [veteranos, veterano]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Volley Fire
+  es: [andanada, fuego en andanada]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Warband
+  es: [partida de guerra]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: Warp-spawned
+  es: [nacidos de la disformidad]
+  tipo: regla_especial
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+- en: What Are Special Rules?
+  es: ['¿qué son las reglas especiales?']
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+  descartar: true
+- en: What Special Rules Does It Have?
+  es: ['¿qué reglas especiales tiene?']
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 19
+  descartar: true
+- en: A Game Of Rounds & Turns
+  es: [rondas y turnos, ronda de juego]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: Aftermath
+  es: [resultado de la batalla, final de la partida]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: Allied Contingents
+  es: [contingentes aliados, contingente aliado, ejército aliado]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Arcane Monolith
+  es: [monolito arcano]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Army Lists
+  es: [libro de ejército, lista de ejército]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Calling The Brayherd
+  es: [llamada de la manada]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: Categories Of Terrain
+  es: [categorías de terreno]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Champions Of Chaos
+  es: [campeones del caos, campeón del caos, champions of chaos]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  otros_bloques: [31]
+- en: Characters Joining A Lance
+  es: [personajes que se unen a una lanza, personaje en formación de lanza]
+  tipo: formacion
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+- en: Choose Scenario
+  es: [elige un escenario, elegir escenario]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Combat Phase
+  es: [fase de combate]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Command
+  es: [subfase de mando, mando]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [subfase de mando, fase de mando]
+  bloque: 20
+- en: Conjuration
+  es: [subfase de conjuración, conjuración, subfase de magia]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Controlling A Special Feature
+  es: [controlar un elemento de escenografía especial, control de escenografía especial]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Creeds & Tenets
+  es: [credos y preceptos]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: Dark Ruins
+  es: [ruinas oscuras]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Deploy Armies
+  es: [despliega los ejércitos, desplegar los ejércitos]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Deployment
+  es: [despliegue]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Detachment Special Rules
+  es: [reglas especiales de destacamentos]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Dice
+  es: [dados, dado, D6]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [tirada de dados, repetir la tirada, dados de artillería]
+  bloque: 20
+- en: First Turn
+  es: [primer turno]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Forming The Lance
+  es: [formar la lanza, formación de lanza, formación en cuña]
+  tipo: formacion
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+- en: Game Length
+  es: [duración de la partida]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: How Much Terrain?
+  es: ['¿cuánta escenografía?']
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: Measurement
+  es: [medir, medición, medidas]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [medir distancias, medir antes de declarar]
+  bloque: 20
+- en: Monument Of Glory
+  es: [monumento de gloria]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Movement Phase
+  es: [fase de movimiento]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Moving Through Units
+  es: [mover a través de unidades]
+  tipo: movimiento
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Muster Your Forces!
+  es: [reúne tus fuerzas]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: Number Of Units
+  es: [número de unidades]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Percentages
+  es: [porcentajes]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Pitched Battles
+  es: [batallas campales, batalla campal]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Placing Terrain
+  es: [colocación de la escenografía, colocar escenografía]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Points Values & Size Of Game
+  es: [valor en puntos y tamaño de la partida, valor en puntos, tamaño de la partida]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Prepare For Battle
+  es: [prepárate para la batalla]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: Rally Fleeing Units
+  es: [reagrupar unidades que huyen, reagrupar, reagruparse]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Regimental Units & Detachments
+  es: [unidades principales y destacamentos]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Set Up The Battlefield
+  es: [prepara el campo de batalla, preparar el campo de batalla]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Setting Up Your Battlefield
+  es: [preparando tu campo de batalla]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Shooting Phase
+  es: [fase de disparo]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Sigmar’s Empire
+  es: [imperio de sigmar]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: Special Features
+  es: [escenografía especial, elemento de escenografía especial]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Start Of Turn
+  es: [inicio del turno]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Strategy Phase
+  es: [fase de estrategia]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Take-backs & Changing One’s Mind
+  es: [recapacitar y cambiar de opinión]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: Templates
+  es: [plantillas, plantilla]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+- en: The Armies Of State
+  es: [ejércitos estatales]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Beasts Of The Forest
+  es: [bestias del bosque]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Deepwood Host
+  es: [hueste del bosque profundo]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Elves Of Ulthuan
+  es: [elfos de ulthuan]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Empire Of Man
+  es: [imperio del hombre, imperio, the empire]
+  tipo: otro
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 20
+- en: The Forest Realm
+  es: [reino del bosque]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Green Menace
+  es: [amenaza verde]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Horde Rises
+  es: [la horda se alza]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Hordes Of Chaos
+  es: [hordas del caos]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Hosts Of Ulthuan
+  es: [huestes de ulthuan]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Land Of Chivalry
+  es: [tierra de la caballería]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Land Of The Dead
+  es: [tierra de los muertos]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 20
+  descartar: true
+- en: The Legions Of Khemri
+  es: [legiones de khemri]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 21
+  descartar: true
+- en: The Mountain Clans
+  es: [clanes de las montañas]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 21
+  descartar: true
+- en: The Mountain Realm
+  es: [reino de las montañas]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 21
+  descartar: true
+- en: The Muster List
+  es: [lista de ejército, lista del ejército]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 21
+- en: The Rulers Of The Dead
+  es: [señores de los muertos]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 21
+  descartar: true
+- en: The Strategy Phase Sequence
+  es: [secuencia de la fase de estrategia]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 21
+- en: The Turn Sequence
+  es: [secuencia del turno]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 21
+- en: To Battle!
+  es: [¡a la batalla!]
+  tipo: otro
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 21
+  descartar: true
+- en: Tower
+  es: [torre]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [controlar una torre, torre de escenografía especial]
+  bloque: 21
+- en: Turn Summary
+  es: [resumen del turno]
+  tipo: fase
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 21
+- en: Victory Points
+  es: [puntos de victoria, PV]
+  tipo: escenario
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 21
+- en: Warbosses
+  es: [kaudillos, kaudillo, jefe de guerra, warboss]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 21
+- en: “In Service Of The Lady…”
+  es: [al servicio de la dama]
+  tipo: otro
+  fuente: propuesta
+  ambiguo: false
+  bloque: 21
+  descartar: true
+- en: Acquiescence (Mark of Slaanesh)
+  es: [aquiescencia, acquiescence (mark of slaanesh)]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Arcane Urgency
+  es: [urgencia arcana, arcane urgency]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Bad Moon Rizin’
+  es: [alzamiento de la luna malvada, luna malvada, luna mala, bad moon rizin']
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Battle Lust
+  es: [ansia de batalla, battle lust]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Blue Fire (Mark of Tzeentch)
+  es: [fuego azul, blue fire (mark of tzeentch)]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Brain Bursta
+  es: [revientacerebroz, revientacerebros, brain bursta]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Burning Gaze
+  es: [mirada ardiente, burning gaze]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Column Of Crystal
+  es: [columna de cristal, column of crystal]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Confounding Convocation
+  es: [convocación desconcertante, confounding convocation]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Corporeal Unmaking
+  es: [desintegración, corporeal unmaking]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [hechizo desintegración, desintegración de alta magia]
+  bloque: 22
+- en: Courage Of Aenarion
+  es: [coraje de aenarion, valor de aenarion, courage of aenarion]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Curse Of Arrow Attraction
+  es: [maldición de la atracción de flechas, curse of arrow attraction]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Curse Of Cowardly Flight
+  es: [maldición de la huida cobarde, curse of cowardly flight]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Curse Of Years
+  es: [maldición de los años, curse of years]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Daemonic Familiars
+  es: [lacayos demoníacos, familiares demoníacos, daemonic familiars]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Daemonic Vessel
+  es: [recipiente demoníaco, daemonic vessel]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Daemonic Vigour
+  es: [vigor demoníaco, daemonic vigour]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Deathly Cabal
+  es: [cábala mortal, deathly cabal]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Devolve
+  es: [involución, involucionar, devolve]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Djaf’s Incantation Of Cursed Blades
+  es: [encantamiento de djaf de las hojas malditas, encantamiento de las hojas malditas, djaf's incantation of cursed blades]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Doombolt (Signature Spell)
+  es: [rayo funesto, doombolt]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Drain Magic (Signature Spell)
+  es: [disipación de magia, drenar magia, drain magic]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Earthen Ramparts
+  es: [murallas de tierra, earthen ramparts]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Evil Sun Shinin’
+  es: [deztello del zol malvado, destello del sol malvado, sol malvado, evil sun shinin']
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Fiery Convocation
+  es: [convocación ardiente, fiery convocation]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Fireball
+  es: [bola de fuego, fireball]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Fist Of Gork (Or Mork) (Signature Spell)
+  es: [puño de gorko (o morko), puño de gorko, puño de gork, fist of gork (or mork)]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Flaming Sword
+  es: [espada llameante, flaming sword]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Fleshy Abundance (Mark of Nurgle)
+  es: [abundancia carnal, fleshy abundance (mark of nurgle)]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Flock Of Doom
+  es: [bandada funesta, bandada de la perdición, flock of doom]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Foot Of Gork (Or Mork)
+  es: [pie de gorko (o morko), pie de gorko, pie de gork, foot of gork (or mork)]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Forest Walker
+  es: [caminante del bosque, forest walker]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Fury Of Khaine
+  es: [furia de khaine, fury of khaine]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Gathering Darkness
+  es: [reuniendo la oscuridad, gathering darkness]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Gaze of Gork
+  es: [mirada de gorko, mirada de gork, gaze of gork]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Glittering Robe (Signature Spell)
+  es: [túnica brillante, glittering robe]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Hammerhand (Signature Spell)
+  es: [manomartillo, mano de martillo, hammerhand]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Hand Of Khaine
+  es: [mano de khaine, hand of khaine]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Hand Of Mork (Or Gork)
+  es: [mano de morko (o gorko), mano de morko, mano de mork, hand of mork (or gork)]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Infernal Gateway
+  es: [portal infernal, infernal gateway]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Itchy Nuisance
+  es: [picor molesto, piojoz pikantez, itchy nuisance]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Khsar’s Incantation Of The Desert Wind
+  es: [encantamiento de khsar del viento del desierto, encantamiento del viento del desierto, khsar's incantation of the desert wind]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Mantle of Ghorok
+  es: [manto de ghorok, mantle of ghorok]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Miasmic Mirage
+  es: [espejismo miasmático, miasmic mirage]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Mind Razor
+  es: [navaja mental, mind razor]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Mork’s Curse
+  es: [maldición de morko, maldición de mork, mork's curse]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 22
+- en: Oaken Shield
+  es: [escudo de roble, oaken shield]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Phantasmagoria
+  es: [fantasmagoría, phantasmagoria]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [hechizo fantasmagoría]
+  bloque: 22
+- en: Pillar Of Fire
+  es: [pilar de fuego, pillar of fire]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Plague Of Rust
+  es: [plaga de óxido, plague of rust]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Shield Of Saphery
+  es: [escudo de saphery, shield of saphery]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Shimmering Dragon
+  es: [dragón resplandeciente, shimmering dragon]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Soul Eater
+  es: [devorador de almas, soul eater]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Spectral Doppelganger
+  es: [doble espectral, spectral doppelganger]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Spectral Steed
+  es: [corcel espectral, spectral steed]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Spirit Leech
+  es: [sorber el espíritu, spirit leech]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Spiritual Vortex
+  es: [vórtice espiritual, spiritual vortex]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Steed Of Shadows
+  es: [corcel de sombras, steed of shadows]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Storm Call (Signature Spell)
+  es: [llamar a la tormenta, storm call]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Stream Of Corruption
+  es: [torrente de corrupción, stream of corruption]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 22
+- en: Summon Elemental Spirit
+  es: [invocar espíritu elemental, summon elemental spirit]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 23
+- en: Tempest
+  es: [tempestad, tempest]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [hechizo tempestad, tempestad de alta magia]
+  bloque: 23
+- en: The Dwellers Below (Signature Spell)
+  es: [los que habitan bajo tierra, the dwellers below]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 23
+- en: The Lady’s Gift
+  es: [don de la dama, regalo de la dama, the lady's gift]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 23
+- en: The Lady’s Wrath
+  es: [ira de la dama, the lady's wrath]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 23
+- en: The Summoning (Signature Spell)
+  es: [la invocación, invocación, the summoning]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [hechizo la invocación, invocación de demonología]
+  bloque: 23
+- en: Travel Mystical Pathway
+  es: [viajar por la senda mística, travel mystical pathway]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 23
+- en: Tree Singing
+  es: [canto de los árboles, cantar a los árboles, tree singing]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 23
+- en: Unquiet Spirits
+  es: [espíritus inquietos, unquiet spirits]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 23
+- en: Usekhp’s Incantation Of Desiccation
+  es: [encantamiento de usekhp de la desecación, encantamiento de desecación, usekhp's incantation of desiccation]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 23
+- en: Vaul’s Unmaking
+  es: [deshacimiento de vaul, destrucción de vaul, vaul's unmaking]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 23
+- en: Viletide
+  es: [marea vil, viletide]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 23
+- en: Vindictive Glare
+  es: [mirada azezina, mirada asesina, vindictive glare]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 23
+- en: Vortex Of Chaos
+  es: [vórtice del caos, vortex of chaos]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 23
+- en: Walk Between Worlds
+  es: [caminar entre dos mundos, caminar entre mundos, walk between worlds]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 23
+- en: Wind Blast
+  es: [vendaval, wind blast]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [hechizo vendaval, vendaval de elementalismo]
+  bloque: 23
+- en: Winds of Chaos (Mark of Chaos Undivided)
+  es: [vientos del caos, winds of chaos (mark of chaos undivided)]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 23
+- en: Word Of Pain
+  es: [palabra de dolor, word of pain]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 23
+- en: ’Ere We Go!
+  es: [¡¡¡¡allá vamoz!!!!, allá vamoz, allá vamos, '''ere we go!']
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 23
+- en: Beastmen Chieftains
+  es: [caudillos hombres bestia, caudillo hombre bestia, jefe hombre bestia, beastmen chieftains]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 24
+- en: Beastmen Shamans
+  es: [chamanes hombres bestia, chamán hombre bestia, beastmen shamans]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Bestigor Herds
+  es: [bestigors, manada de bestigors, bestigor herds]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Centigor Chieftains
+  es: [caudillos centigor, caudillo centigor, centigor chieftains]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 24
+- en: Centigor Herds
+  es: [centigors, manada de centigors, centigor herds]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Chaos Giant
+  es: [gigante del caos, chaos giant]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Chaos Warhounds
+  es: [mastines del caos, chaos warhounds]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+  otros_bloques: [31]
+- en: Chariot
+  es: [carro, carros]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [tipo de tropa carro, carro pesado, carro ligero]
+  bloque: 24
+  otros_bloques: [26, 28, 30, 31]
+- en: Cockatrice
+  es: [cocatriz, cockatrice]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Cygor
+  es: [cygor]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Dragon Ogre Shaggoth
+  es: [shaggoth, ogro dragón shaggoth, dragon ogre shaggoth]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Dragon Ogres
+  es: [ogros dragón, ogro dragón, dragon ogres]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 24
+- en: Ghorgon
+  es: [ghorgon]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Gor Herds
+  es: [gors, manada de gors, gor herds]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Grand Army Composition List
+  es: [lista general, lista de composición del ejército]
+  tipo: regla
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 24
+  otros_bloques: [25, 26, 27, 28, 29, 30, 31, 32]
+- en: Harpies
+  es: [arpías, harpies]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Jabberslythe
+  es: [jabberslythe]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Minotaur Champions
+  es: [campeones minotauros, campeón minotauro, minotaur champions]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 24
+- en: Minotaur Herds
+  es: [minotauros, manada de minotauros, minotaur herds]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Monster
+  es: [monstruo, monstruos]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [tipo de tropa monstruo, monstruo montado]
+  bloque: 24
+  otros_bloques: [26, 27, 28, 29, 30, 31, 32]
+- en: Pick Up And
+  es: [agarrar y..., coger y..., pick up and]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 24
+  otros_bloques: [28]
+- en: Razorgor Chariots
+  es: [carros de razorgor, razorgor chariots]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 24
+- en: Razorgor Herds
+  es: [razorgors, manada de razorgors, razorgor herds]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Storm Call
+  es: [llamar a la tormenta, storm call]
+  tipo: hechizo
+  fuente: traduccion_comunidad
+  ambiguo: true
+  contexto: [llamar a la tormenta del ogro dragón, hechizo vinculado llamar a la tormenta]
+  bloque: 24
+- en: Tuskgor Chariots
+  es: [carros de tuskgor, carros de colmilludos, tuskgor chariots]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Ungor Herds
+  es: [ungors, manada de ungors, ungor herds]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 24
+- en: Anvil Of Doom
+  es: [yunque rúnico, yunque de la perdición, anvil of doom]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 25
+- en: Dwarf Engineers
+  es: [ingenieros enanos, ingeniero enano, dwarf engineers]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 25
+- en: Dwarf Lords
+  es: [señores enanos, señor enano, dwarf lords]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 25
+- en: Dwarf Runesmiths
+  es: [herreros rúnicos, herrero rúnico, dwarf runesmiths]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 25
+- en: Flame Cannon
+  es: [cañón lanzallamas, flame cannon]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Grudge Throwers
+  es: [lanzapiedras del rencor, lanzador del rencor, grudge throwers]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 25
+- en: Gyrobombers
+  es: [girobombarderos, girobombardero, gyrobombers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Gyrocopters
+  es: [girocópteros, girocóptero, gyrocopters]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Hammerers
+  es: [martilladores, hammerers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Infantry Dwarf Warriors
+  es: [guerreros enanos, infantry dwarf warriors]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Ironbreakers
+  es: [rompehierros, ironbreakers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Irondrakes
+  es: [dracohierros, irondrakes]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Longbeards
+  es: [barbaslargas, longbeards]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Miners
+  es: [mineros, mineros enanos, miners]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [mineros enanos]
+  bloque: 25
+- en: Oathstone
+  es: [piedra del juramento, oathstone]
+  tipo: equipo
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Quarrellers & Thunderers
+  es: [ballesteros y atronadores, ballesteros enanos, atronadores, quarrellers & thunderers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Rangers
+  es: [montaraces, montaraces enanos, rangers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [montaraces enanos]
+  bloque: 25
+- en: Rune Of Haste & Urgency
+  es: [runa de prisa y urgencia, rune of haste & urgency]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 25
+- en: Rune Of Hearth & Home
+  es: [runa del hogar, rune of hearth & home]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 25
+- en: Rune Of Oath & Steel
+  es: [runa del juramento y el acero, rune of oath & steel]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 25
+- en: Rune Of Wrath & Ruin
+  es: [runa de ira y ruina, rune of wrath & ruin]
+  tipo: objeto_magico
+  fuente: propuesta
+  ambiguo: false
+  bloque: 25
+- en: Runes Of Protection
+  es: [runas de protección, runes of protection]
+  tipo: objeto_magico
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 25
+- en: Shieldbearers
+  es: [portadores de escudo, shieldbearers]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 25
+- en: Slayers
+  es: [matadores, matadores enanos, slayers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 25
+- en: Slayers Of Legend
+  es: [matadores legendarios, slayers of legend]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 25
+- en: War Machine
+  es: [máquina de guerra, máquinas de guerra]
+  tipo: tipo_tropa
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 25
+  otros_bloques: [26, 27, 28, 29, 30]
+- en: Barded Elven Steed
+  es: [corcel élfico con barda, barded elven steed]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 26
+- en: Character Handmaidens Of The Everqueen
+  es: [doncellas de la reina eterna, doncella de la reina eterna, character handmaidens of the everqueen]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 26
+- en: Dragon Mages
+  es: [magos dragón, mago dragón, dragon mages]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 26
+- en: Dragon Princes
+  es: [príncipes dragón, príncipes dragón de caledor, dragon princes]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 26
+- en: Dragons Of Ulthuan
+  es: [dragones de ulthuan, dragons of ulthuan]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 26
+- en: Eagle-Claw Bolt Throwers
+  es: [lanzavirotes garra de águila, eagle-claw bolt throwers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 26
+- en: Ellyrian Reavers
+  es: [batidores de ellyria, batidores ellyrianos, ellyrian reavers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 26
+- en: Elven Steed
+  es: [corcel élfico, elven steed]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 26
+  otros_bloques: [32]
+- en: Flamespyre Phoenix
+  es: [fénix de llamas, fénix flamígero, flamespyre phoenix]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 26
+- en: Frostheart Phoenix
+  es: [fénix corazón de hielo, frostheart phoenix]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 26
+- en: Great Eagles
+  es: [grandes águilas, gran águila, great eagles]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 26
+  otros_bloques: [32]
+- en: Griffon
+  es: [grifo, griffon]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [montado en grifo, grifo como montura]
+  bloque: 26
+- en: High Elf Lords
+  es: [señores altos elfos, príncipe alto elfo, high elf lords]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 26
+- en: High Elf Mages
+  es: [magos altos elfos, mago alto elfo, high elf mages]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 26
+- en: Horn Of Isha
+  es: [cuerno de isha, horn of isha]
+  tipo: equipo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 26
+- en: Lion Chariot Of Chrace
+  es: [carro de leones de cracia, lion chariot of chrace]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 26
+- en: Lothern Sea Guard
+  es: [guardia del mar de lothern, lothern sea guard]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 26
+- en: Lothern Skycutters
+  es: [surcacielos de lothern, lothern skycutters]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 26
+- en: Phoenix Guard
+  es: [guardia del fénix, phoenix guard]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 26
+- en: Shadow Warriors
+  es: [guerreros sombríos, shadow warriors]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 26
+- en: Silver Helms
+  es: [yelmos plateados, silver helms]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 26
+- en: Sisters Of Avelorn
+  es: [hermanas de avelorn, sisters of avelorn]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 26
+- en: Swordmasters Of Hoeth
+  es: [maestros de la espada de hoeth, maestros de la espada, swordmasters of hoeth]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 26
+- en: Tiranoc Chariots
+  es: [carros de tiranoc, tiranoc chariots]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 26
+- en: Ulthuan Militia
+  es: [milicia de ulthuan, lanceros altos elfos, arqueros altos elfos, ulthuan militia]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 26
+- en: Wake Of Fire
+  es: [estela de fuego, wake of fire]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 26
+- en: White Lions Of Chrace
+  es: [leones blancos de cracia, leones blancos, white lions of chrace]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 26
+- en: Barded Pegasus
+  es: [pegaso con barda, barded pegasus]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 27
+- en: Battle Pilgrims & Grail Reliquae
+  es: [peregrinos del grial y reliquia del grial, reliquia del grial, peregrinos del grial, battle pilgrims & grail reliquae]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 27
+- en: Blessed Triptych
+  es: [tríptico bendito, blessed triptych]
+  tipo: equipo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 27
+- en: Bretonnian Warhorse
+  es: [caballo de guerra bretoniano, bretonnian warhorse]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 27
+- en: Character Character Mounts
+  es: [monturas de personaje, character character mounts]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 27
+  otros_bloques: [28]
+- en: Field Trebuchet
+  es: [trebuchet, trebuchet de campaña, field trebuchet]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 27
+- en: Grail Knights
+  es: [caballeros del grial, grail knights]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 27
+- en: Handmaidens Of The Lady
+  es: [doncellas de la dama, handmaidens of the lady]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 27
+- en: Hippogryph
+  es: [hipogrifo, hippogryph]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 27
+- en: Knights Errant
+  es: [caballeros noveles, knights errant]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 27
+- en: Knights Of The Realm On Foot
+  es: [caballeros del reino a pie, knights of the realm on foot]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 27
+- en: Lords Of Bretonnia
+  es: [señores de bretonia, señor bretoniano, lords of bretonnia]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 27
+- en: Men-At-Arms
+  es: [hombres de armas, men-at-arms]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 27
+- en: Mounted Knights Of The Realm
+  es: [caballeros del reino, mounted knights of the realm]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 27
+- en: Mounted Yeomen
+  es: [jinetes villanos, mounted yeomen]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 27
+- en: Peasant Bowmen
+  es: [arqueros campesinos, arqueros bretonianos, peasant bowmen]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 27
+- en: Pegasus Knights
+  es: [caballeros pegaso, pegasus knights]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 27
+- en: Questing Knights
+  es: [caballeros andantes, questing knights]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 27
+- en: Royal Pegasus
+  es: [pegaso real, royal pegasus]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 27
+- en: Sergeants-At-Arms
+  es: [sargentos de armas, sergeants-at-arms]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 27
+- en: Squires
+  es: [escuderos, squires]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 27
+- en: Unicorn
+  es: [unicornio, unicorn]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 27
+  otros_bloques: [32]
+- en: Warhorse
+  es: [caballo de guerra, warhorse]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 27
+- en: Arachnarok Spiders
+  es: [arañas arachnarok, arachnarok, arachnarok spiders]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Black Orc Bosses
+  es: [jefes orcos negros, kaudillo orco negro, black orc bosses]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Black Orc Mobs
+  es: [orcos negros, black orc mobs]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 28
+- en: Doom Diver Catapults
+  es: [lanzagoblins, catapulta de goblins voladores, doom diver catapults]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Fanatics
+  es: [fanáticos, fanáticos goblin nocturno, fanatics]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Giant Cave Squig
+  es: [garrapato gigante de las cavernas, garrapato gigante, giant cave squig]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 28
+- en: Giants
+  es: [gigantes, gigante, giants]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [gigante orco, gigante del caos]
+  bloque: 28
+- en: Gigantic Spider
+  es: [araña gigantesca, gigantic spider]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 28
+- en: Goblin Bolt Throwas
+  es: [lanzavirotes goblin, goblin bolt throwas]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Goblin Bosses
+  es: [jefes goblin, jefe goblin, goblin bosses]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Goblin Mobs
+  es: [goblins, turba de goblins, goblin mobs]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [turba de goblins, regimiento de goblins]
+  bloque: 28
+- en: Goblin Rock Lobbers
+  es: [lanzapiedroz goblin, lanzapiedras goblin, goblin rock lobbers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Goblin Shamans
+  es: [chamanes goblin, chamán goblin, goblin shamans]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Goblin Spider Rider Mobs
+  es: [jinetes de araña goblin, jinetes de araña, goblin spider rider mobs]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Goblin Wolf Chariots
+  es: [carros de lobos goblin, carro de lobos, goblin wolf chariots]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Goblin Wolf Rider Mobs
+  es: [jinetes de lobo goblin, jinetes de lobo, goblin wolf rider mobs]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 28
+- en: Mangler Squigs
+  es: [garrapatos machacadores, mangler squigs]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 28
+- en: Nasty Skulkers
+  es: [acechadores malvados, nasty skulkers]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 28
+- en: Night Goblin Bosses
+  es: [jefes goblin nocturno, jefe goblin nocturno, night goblin bosses]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Night Goblin Mobs
+  es: [goblins nocturnos, night goblin mobs]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 28
+- en: Night Goblin Shamans
+  es: [chamanes goblin nocturno, chamán goblin nocturno, night goblin shamans]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Night Goblin Squig Herds
+  es: [manadas de garrapatos, pastores de garrapatos, night goblin squig herds]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Night Goblin Squig Hopper Mobs
+  es: [garrapatos saltarines, jinetes de garrapato saltarín, night goblin squig hopper mobs]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Orc Boar Boy Mobs
+  es: [jinetes de jabalí orcos, jinetes de jabalí, orc boar boy mobs]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 28
+- en: Orc Boar Chariots
+  es: [carros de jabalíes orcos, carro de jabalíes, orc boar chariots]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Orc Bosses
+  es: [jefes orcos, kaudillo orco, orc bosses]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Orc Bullies
+  es: [matones orcos, orc bullies]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 28
+- en: Orc Mobs
+  es: [orcos, turba de orcos, orc mobs]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [turba de orcos, regimiento de orcos, chicoz orcos]
+  bloque: 28
+- en: Orc Shamans
+  es: [chamanes orcos, chamán orco, orc shamans]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 28
+- en: Release the Fanatics!
+  es: [¡soltad a los fanáticos!, soltar los fanáticos, release the fanatics!]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 28
+- en: Snotling Mobs
+  es: [snotlings, snotling mobs]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Snotling Pump Wagons
+  es: [carros lanzasnotlings, carro bomba snotling, snotling pump wagons]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 28
+- en: Troll Mobs
+  es: [trolls, trol, troll mobs]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [turba de trolls, trolls orcos]
+  bloque: 28
+- en: War Boar
+  es: [jabalí de guerra, war boar]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 28
+- en: Barded Warhorse
+  es: [caballo de guerra con barda, barded warhorse]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 29
+- en: Character Witch Hunters
+  es: [cazadores de brujas, cazador de brujas, character witch hunters]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 29
+- en: Commanders Of The Empire
+  es: [comandantes del imperio, general del imperio, capitán del imperio, commanders of the empire]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 29
+- en: Demigryph
+  es: [semigrifo, demigryph]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Demigryph Knights
+  es: [caballeros semigrifo, demigryph knights]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Empire Archers
+  es: [arqueros del imperio, empire archers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Empire Greatswords
+  es: [grandes espaderos, empire greatswords]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 29
+- en: Empire Knights
+  es: [caballeros del imperio, empire knights]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Empire State Troops
+  es: [tropas estatales del imperio, tropas estatales, empire state troops]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 29
+- en: Empire Steam Tanks
+  es: [tanque de vapor, tanques de vapor, empire steam tanks]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 29
+- en: Empire Warhorse
+  es: [caballo de guerra del imperio, empire warhorse]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 29
+- en: Empire Wizards
+  es: [magos del imperio, mago del imperio, empire wizards]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Engineers
+  es: [ingenieros, ingeniero, engineers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [ingeniero del imperio, maestro ingeniero]
+  bloque: 29
+- en: Flagellants
+  es: [flagelantes, flagellants]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Free Company Militia
+  es: [milicia de compañías libres, compañía libre, free company militia]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Great Cannon
+  es: [gran cañón, great cannon]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 29
+- en: Griffons
+  es: [grifos, griffons]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [montado en grifo, grifos del imperio]
+  bloque: 29
+- en: Helblaster Volley Guns
+  es: [cañón de salvas helblaster, cañón de salvas, helblaster volley guns]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Helstorm Rocket Batteries
+  es: [batería de cohetes helstorm, batería de cohetes, helstorm rocket batteries]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Inner Circle Knights
+  es: [caballeros del círculo interior, inner circle knights]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Masters Of The Knightly Orders
+  es: [maestres de las órdenes de caballería, gran maestre, masters of the knightly orders]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 29
+- en: Outriders
+  es: [batidores, outriders]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Pegasus
+  es: [pegaso, pegasus]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Pistoliers
+  es: [pistoleros, pistoliers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Prayers Of Sigmar
+  es: [plegarias de sigmar, prayers of sigmar]
+  tipo: magia
+  fuente: propuesta
+  ambiguo: false
+  bloque: 29
+- en: Prayers Of Ulric
+  es: [plegarias de ulric, prayers of ulric]
+  tipo: magia
+  fuente: propuesta
+  ambiguo: false
+  bloque: 29
+- en: State Missile Troops
+  es: [tropas de proyectiles estatales, ballesteros y arcabuceros, state missile troops]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 29
+- en: Steam Gun
+  es: [cañón de vapor, steam gun]
+  tipo: equipo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 29
+- en: Suffer Not
+  es: [no permitirás, suffer not]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 29
+- en: War Altar Of Sigmar
+  es: [altar de guerra de sigmar, war altar of sigmar]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Warrior Priests Of Sigmar
+  es: [sacerdotes guerreros de sigmar, sacerdote guerrero de sigmar, warrior priests of sigmar]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Warrior Priests Of Ulric
+  es: [sacerdotes guerreros de ulric, sacerdote guerrero de ulric, warrior priests of ulric]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 29
+- en: Carrion
+  es: [carroñeros, buitres carroñeros, carrion]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [buitres carroñeros, unidad de carroñeros]
+  bloque: 30
+- en: Casket Of Souls
+  es: [arca de las almas, casket of souls]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Khemrian Warsphinx
+  es: [esfinge de guerra de khemri, esfinge de guerra, khemrian warsphinx]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 30
+- en: Liche Priests
+  es: [sacerdotes funerarios, sacerdote funerario, sacerdote liche, liche priests]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 30
+- en: Light Of Death
+  es: [luz de la muerte, light of death]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 30
+- en: Light Of Protection
+  es: [luz de protección, light of protection]
+  tipo: hechizo
+  fuente: propuesta
+  ambiguo: false
+  bloque: 30
+- en: Monarchs Of Nehekhara
+  es: [monarcas de nehekhara, rey funerario, príncipe funerario, monarchs of nehekhara]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 30
+- en: Necrolith Bone Dragon
+  es: [dragón de hueso necrolito, necrolith bone dragon]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 30
+- en: Necrolith Colossus
+  es: [coloso necrolito, necrolith colossus]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Necropolis Knights
+  es: [caballeros de la necrópolis, necropolis knights]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Necrosphinx
+  es: [necroesfinge, necrosphinx]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Necrotect
+  es: [necrotecto, necrotect]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Royal Heralds
+  es: [heraldos reales, heraldo real, royal heralds]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Screaming Skull Catapult
+  es: [catapulta de cráneos gritones, screaming skull catapult]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Sepulchral Stalkers
+  es: [acechadores sepulcrales, sepulchral stalkers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Skeletal Steed
+  es: [corcel esquelético, skeletal steed]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Skeleton Archers
+  es: [arqueros esqueletos, skeleton archers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Skeleton Chariot
+  es: [carro esquelético, skeleton chariot]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Skeleton Chariots
+  es: [carros esqueléticos, carros de guerra esqueléticos, skeleton chariots]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Skeleton Horse Archers
+  es: [arqueros a caballo esqueletos, skeleton horse archers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Skeleton Horsemen
+  es: [jinetes esqueletos, skeleton horsemen]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Skeleton Skirmishers
+  es: [hostigadores esqueletos, skeleton skirmishers]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 30
+- en: Skeleton Warriors
+  es: [guerreros esqueletos, skeleton warriors]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Tomb Guard
+  es: [guardia de la tumba, tomb guard]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Tomb Scorpion
+  es: [escorpión de la tumba, tomb scorpion]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Tomb Swarms
+  es: [enjambres de la tumba, tomb swarms]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Ushabti
+  es: [ushabti]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 30
+- en: Chaos Chariots
+  es: [carros del caos, chaos chariots]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 31
+- en: Chaos Dragon
+  es: [dragón del caos, chaos dragon]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Chaos Knights
+  es: [caballeros del caos, chaos knights]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Chaos Marauders
+  es: [bárbaros del caos, merodeadores del caos, chaos marauders]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 31
+- en: Chaos Ogres
+  es: [ogros del caos, chaos ogres]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Chaos Spawn
+  es: [engendro del caos, chaos spawn]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Chaos Steed
+  es: [corcel del caos, chaos steed]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Chaos Trolls
+  es: [trolls del caos, chaos trolls]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 31
+- en: Chaos Warhound Handler
+  es: [cuidador de mastines del caos, chaos warhound handler]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 31
+- en: Chaos Warriors
+  es: [guerreros del caos, chaos warriors]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 31
+- en: Chimera
+  es: [quimera, chimera]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: true
+  contexto: [quimera del caos, montado en quimera]
+  bloque: 31
+- en: Chosen Chaos Knights
+  es: [caballeros elegidos del caos, chosen chaos knights]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Chosen Chaos Warriors
+  es: [guerreros elegidos del caos, elegidos, chosen chaos warriors]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Daemon Princes
+  es: [príncipes demonio, príncipe demonio, daemon princes]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Daemonic Mount
+  es: [montura demoníaca, daemonic mount]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Forsaken
+  es: [renegados, forsaken]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: true
+  contexto: [unidad de renegados]
+  bloque: 31
+- en: Gorebeast Chariots
+  es: [carros de bestia sangrienta, gorebeast chariots]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 31
+- en: Hellcannon Monster
+  es: [cañón infernal, hellcannon monster]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Manticore
+  es: [mantícora, manticore]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Marauder Horsemen
+  es: [jinetes bárbaros, jinetes merodeadores, marauder horsemen]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Sorcerers Of Chaos
+  es: [hechiceros del caos, hechicero del caos, sorcerers of chaos]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 31
+- en: Branchwraiths
+  es: [espíritus de las ramas, dríade rama, branchwraiths]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 32
+- en: Character Waystalkers
+  es: [acechadores del camino, character waystalkers]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 32
+- en: Deepwood Coven
+  es: [aquelarre del bosque profundo, deepwood coven]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 32
+- en: Dryads
+  es: [dríades, dryads]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Eternal Guard
+  es: [guardia eterna, eternal guard]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Forest Dragons
+  es: [dragones del bosque, forest dragons]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Glade Riders
+  es: [jinetes del claro, glade riders]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Great Stag
+  es: [gran ciervo, great stag]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Shadowdancers
+  es: [danzantes sombríos, shadowdancers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Sisters Of The Thorn
+  es: [hermanas de la espina, sisters of the thorn]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: The Arrow Of Kurnous
+  es: [flecha de kurnous, the arrow of kurnous]
+  tipo: regla_especial
+  fuente: propuesta
+  ambiguo: false
+  bloque: 32
+- en: Tree Kin
+  es: [parientes arbóreos, hombres árbol menores, tree kin]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Treemen
+  es: [hombres árbol, hombre árbol, treemen]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 32
+- en: Treemen Ancients
+  es: [hombre árbol ancestral, anciano hombre árbol, treemen ancients]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Wardancers
+  es: [danzantes guerreros, wardancers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Warhawk
+  es: [halcón de guerra, warhawk]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 32
+- en: Warhawk Riders
+  es: [jinetes halcón de guerra, jinetes de halcón de guerra, warhawk riders]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 32
+- en: Waywatchers
+  es: [vigías del camino, waywatchers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Wild Riders
+  es: [jinetes salvajes, wild riders]
+  tipo: unidad
+  fuente: traduccion_comunidad
+  ambiguo: false
+  bloque: 32
+- en: Wildwood Rangers
+  es: [montaraces del bosque salvaje, wildwood rangers]
+  tipo: unidad
+  fuente: propuesta
+  ambiguo: false
+  bloque: 32
+- en: Wood Elf Archers
+  es: [arqueros elfos silvanos, guardianes del claro, wood elf archers]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Wood Elf Mages
+  es: [magos elfos silvanos, hechicera elfa silvana, wood elf mages]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32
+- en: Wood Elf Nobles
+  es: [nobles elfos silvanos, señor elfo silvano, wood elf nobles]
+  tipo: unidad
+  fuente: uso_jugadores
+  ambiguo: false
+  bloque: 32

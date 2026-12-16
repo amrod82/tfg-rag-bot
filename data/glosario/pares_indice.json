@@ -1,0 +1,1785 @@
+{
+ "pares": [
+  {
+   "paginas": [
+    3
+   ],
+   "en": [
+    "Index"
+   ],
+   "es": [
+    "Índice"
+   ]
+  },
+  {
+   "paginas": [
+    95
+   ],
+   "en": [
+    "Scatter"
+   ],
+   "es": [
+    "Dispersión"
+   ]
+  },
+  {
+   "paginas": [
+    98
+   ],
+   "en": [
+    "Unit Size"
+   ],
+   "es": [
+    "Tamaño de Unidad"
+   ]
+  },
+  {
+   "paginas": [
+    100
+   ],
+   "en": [
+    "Forming Units"
+   ],
+   "es": [
+    "Formación de Unidades"
+   ]
+  },
+  {
+   "paginas": [
+    101,
+    151,
+    153
+   ],
+   "en": [
+    "Rank Bonus"
+   ],
+   "es": [
+    "Bonificador por Filas"
+   ]
+  },
+  {
+   "paginas": [
+    106
+   ],
+   "en": [
+    "Levels of Wizardry"
+   ],
+   "es": [
+    "Niveles de Hechicería"
+   ]
+  },
+  {
+   "paginas": [
+    106,
+    319
+   ],
+   "en": [
+    "Spell Generation"
+   ],
+   "es": [
+    "Generación de Hechizos"
+   ]
+  },
+  {
+   "paginas": [
+    116
+   ],
+   "en": [
+    "Strategy Phase"
+   ],
+   "es": [
+    "Fase de Estrategia"
+   ]
+  },
+  {
+   "paginas": [
+    119,
+    120,
+    121
+   ],
+   "en": [
+    "Movement Phase Charging"
+   ],
+   "es": [
+    "Fase de Movimiento Carga"
+   ]
+  },
+  {
+   "paginas": [
+    122,
+    132,
+    133
+   ],
+   "en": [
+    "Compulsory Moves Flee!"
+   ],
+   "es": [
+    "Movimientos Obligatorios Huir"
+   ]
+  },
+  {
+   "paginas": [
+    124,
+    125
+   ],
+   "en": [
+    "Manoeuvres"
+   ],
+   "es": [
+    "Maniobras"
+   ]
+  },
+  {
+   "paginas": [
+    134,
+    154
+   ],
+   "en": [
+    "Loser FBIGO"
+   ],
+   "es": [
+    "El Perdedor Retrocede en Buen Orden"
+   ]
+  },
+  {
+   "paginas": [
+    134,
+    155
+   ],
+   "en": [
+    "Loser Gives Ground"
+   ],
+   "es": [
+    "El Perdedor Cede Terreno"
+   ]
+  },
+  {
+   "paginas": [
+    136
+   ],
+   "en": [
+    "Shooting Phase Sequence"
+   ],
+   "es": [
+    "Secuencia de la Fase de Disparo"
+   ]
+  },
+  {
+   "paginas": [
+    140
+   ],
+   "en": [
+    "Shooting"
+   ],
+   "es": [
+    "Disparo"
+   ]
+  },
+  {
+   "paginas": [
+    143
+   ],
+   "en": [
+    "Shooting"
+   ],
+   "es": [
+    "Situaciones Inusuales (Disparo)"
+   ]
+  },
+  {
+   "paginas": [
+    144
+   ],
+   "en": [
+    "Combat Phase Combat Phase Sequence"
+   ],
+   "es": [
+    "Secuencia de la Fase de Combate"
+   ]
+  },
+  {
+   "paginas": [
+    148
+   ],
+   "en": [
+    "To Hit roll(s) Combat"
+   ],
+   "es": [
+    "Tiradas para Impactar Combate"
+   ]
+  },
+  {
+   "paginas": [
+    149
+   ],
+   "en": [
+    "To Wound roll(s) Combat"
+   ],
+   "es": [
+    "Tiradas para Herir Combate"
+   ]
+  },
+  {
+   "paginas": [
+    151,
+    152,
+    153
+   ],
+   "en": [
+    "Combat Result"
+   ],
+   "es": [
+    "Resultado del Combate"
+   ]
+  },
+  {
+   "paginas": [
+    151,
+    152
+   ],
+   "en": [
+    "Modifiers"
+   ],
+   "es": [
+    "Modificadores"
+   ]
+  },
+  {
+   "paginas": [
+    155
+   ],
+   "en": [
+    "Loser is Surrounded"
+   ],
+   "es": [
+    "Rodeados"
+   ]
+  },
+  {
+   "paginas": [
+    156,
+    157
+   ],
+   "en": [
+    "Pursuit"
+   ],
+   "es": [
+    "Persecución"
+   ]
+  },
+  {
+   "paginas": [
+    158
+   ],
+   "en": [
+    "Oddball Stuff Combat"
+   ],
+   "es": [
+    "Situaciones Inusuales Situaciones Inusuales (Combate)"
+   ]
+  },
+  {
+   "paginas": [
+    159
+   ],
+   "en": [
+    "Terrain & Combat"
+   ],
+   "es": [
+    "Escenografía y Combate"
+   ]
+  },
+  {
+   "paginas": [
+    160,
+    161
+   ],
+   "en": [
+    "Psychology of War"
+   ],
+   "es": [
+    "Psicología de la Guerra, La"
+   ]
+  },
+  {
+   "paginas": [
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197
+   ],
+   "en": [
+    "Troop Special Rules"
+   ],
+   "es": [
+    "Reglas Especiales de Tropa"
+   ]
+  },
+  {
+   "paginas": [
+    190
+   ],
+   "en": [
+    "Steady in the Ranks"
+   ],
+   "es": [
+    "Firmes en Línea"
+   ]
+  },
+  {
+   "paginas": [
+    190,
+    191
+   ],
+   "en": [
+    "Infantry"
+   ],
+   "es": [
+    "Infantería"
+   ]
+  },
+  {
+   "paginas": [
+    192,
+    193
+   ],
+   "en": [
+    "Troop Type Cavalry"
+   ],
+   "es": [
+    "Caballería"
+   ]
+  },
+  {
+   "paginas": [
+    194,
+    195
+   ],
+   "en": [
+    "Chariots"
+   ],
+   "es": [
+    "Carros"
+   ]
+  },
+  {
+   "paginas": [
+    200
+   ],
+   "en": [
+    "Standard Bearer(s)"
+   ],
+   "es": [
+    "Portaestandarte(s)"
+   ]
+  },
+  {
+   "paginas": [
+    201
+   ],
+   "en": [
+    "Musician(s)"
+   ],
+   "es": [
+    "Músico(s)"
+   ]
+  },
+  {
+   "paginas": [
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211
+   ],
+   "en": [
+    "Character(s)"
+   ],
+   "es": [
+    "Personaje(s)"
+   ]
+  },
+  {
+   "paginas": [
+    207
+   ],
+   "en": [
+    "Characters & Units"
+   ],
+   "es": [
+    "Personajes y Unidades"
+   ]
+  },
+  {
+   "paginas": [
+    226,
+    227
+   ],
+   "en": [
+    "Cannon"
+   ],
+   "es": [
+    "Cañón"
+   ]
+  },
+  {
+   "paginas": [
+    227
+   ],
+   "en": [
+    "Needs More Nails"
+   ],
+   "es": [
+    "Necesita más Clavos"
+   ]
+  },
+  {
+   "paginas": [
+    273,
+    274,
+    275
+   ],
+   "en": [
+    "Special Features"
+   ],
+   "es": [
+    "Puntos de Victoria Escenografía Especial"
+   ]
+  },
+  {
+   "paginas": [
+    274
+   ],
+   "en": [
+    "Dark Ruins"
+   ],
+   "es": [
+    "Ruinas Oscuras"
+   ]
+  },
+  {
+   "paginas": [
+    275
+   ],
+   "en": [
+    "Tower"
+   ],
+   "es": [
+    "Torre"
+   ]
+  },
+  {
+   "paginas": [
+    278
+   ],
+   "en": [
+    "Percentage(s)"
+   ],
+   "es": [
+    "Porcentajes"
+   ]
+  },
+  {
+   "paginas": [
+    288,
+    289
+   ],
+   "en": [
+    "Open Battle"
+   ],
+   "es": [
+    "Batalla Abierta"
+   ]
+  },
+  {
+   "paginas": [
+    290,
+    291
+   ],
+   "en": [
+    "Pitched Battle Scenarios Break Point"
+   ],
+   "es": [
+    "Punto de Ruptura"
+   ]
+  },
+  {
+   "paginas": [
+    292,
+    293
+   ],
+   "en": [
+    "Flank Attack"
+   ],
+   "es": [
+    "Escenarios de Batalla Campal Ataque por Flanco"
+   ]
+  },
+  {
+   "paginas": [
+    294,
+    295
+   ],
+   "en": [
+    "Meeting Engagement"
+   ],
+   "es": [
+    "Encuentro Fortuito"
+   ]
+  },
+  {
+   "paginas": [
+    296,
+    297
+   ],
+   "en": [
+    "Mountain Pass"
+   ],
+   "es": [
+    "Paso de Montaña"
+   ]
+  },
+  {
+   "paginas": [
+    298,
+    299
+   ],
+   "en": [
+    "Command & Control"
+   ],
+   "es": [
+    "Mando y Control"
+   ]
+  },
+  {
+   "paginas": [
+    320,
+    321
+   ],
+   "en": [
+    "Battle Magic"
+   ],
+   "es": [
+    "Magia de Batalla"
+   ]
+  },
+  {
+   "paginas": [
+    324,
+    325
+   ],
+   "en": [
+    "Dark Magic"
+   ],
+   "es": [
+    "Magia Oscura"
+   ]
+  },
+  {
+   "paginas": [
+    326,
+    327
+   ],
+   "en": [
+    "Elementalism"
+   ],
+   "es": [
+    "Elementalismo"
+   ]
+  },
+  {
+   "paginas": [
+    330,
+    331
+   ],
+   "en": [
+    "Illusion"
+   ],
+   "es": [
+    "Ilusionismo"
+   ]
+  },
+  {
+   "paginas": [
+    332,
+    333
+   ],
+   "en": [
+    "Necromancy"
+   ],
+   "es": [
+    "Nigromancia"
+   ]
+  },
+  {
+   "paginas": [
+    334,
+    335
+   ],
+   "en": [
+    "Waaagh! Magic"
+   ],
+   "es": [
+    "Magia del ¡Waaagh!"
+   ]
+  },
+  {
+   "paginas": [
+    342
+   ],
+   "en": [
+    "Enchanted Items"
+   ],
+   "es": [
+    "Objetos Hechizados"
+   ]
+  },
+  {
+   "paginas": [
+    343
+   ],
+   "en": [
+    "Arcane Items"
+   ],
+   "es": [
+    "Objetos Arcanos"
+   ]
+  }
+ ],
+ "dudosos": [
+  {
+   "paginas": [
+    96
+   ],
+   "en": [
+    "Attacks (A)",
+    "Ballistic Skill (BS)",
+    "Initiative (I)",
+    "Leadership (Ld)",
+    "Movement (M)",
+    "Strength (S)",
+    "Toughness (T)",
+    "Weapon Skill (WS)",
+    "Wounds (W)"
+   ],
+   "es": [
+    "Fuerza (F)",
+    "Habilidad con Armas (HA)",
+    "Habilidad de Proyectiles (HP)",
+    "Heridas (H)",
+    "Iniciativa (I)",
+    "Liderazgo (L)",
+    "Movimiento (M)",
+    "Resistencia (R)"
+   ]
+  },
+  {
+   "paginas": [
+    101
+   ],
+   "en": [
+    "Disrupted Units",
+    "Disrupted Units",
+    "Marching Column"
+   ],
+   "es": [
+    "Disposición de Marcha",
+    "Unidades Desorganizadas"
+   ]
+  },
+  {
+   "paginas": [
+    102
+   ],
+   "en": [
+    "Removing Casualties Multiple Wound Models",
+    "Single Rank Units",
+    "Single Wound Models"
+   ],
+   "es": [
+    "Retirar Bajas Miniaturas con Una Sola Herida",
+    "Unidades de una Única Fila"
+   ]
+  },
+  {
+   "paginas": [
+    103
+   ],
+   "en": [
+    "Facing",
+    "Line of Sight"
+   ],
+   "es": [
+    "Encaramiento",
+    "Línea de Visión"
+   ]
+  },
+  {
+   "paginas": [
+    105
+   ],
+   "en": [
+    "Maximum Rank Bonus",
+    "Unit Strength"
+   ],
+   "es": [
+    "Potencia de Unidad"
+   ]
+  },
+  {
+   "paginas": [
+    108
+   ],
+   "en": [
+    "Casting Roll",
+    "Choosing a Target",
+    "Magic Resistance (-X)",
+    "Wizards Casting Spells"
+   ],
+   "es": [
+    "Lanzamiento de Hechizos",
+    "Elección del Objetivo",
+    "Resistencia a la Magia (-X)",
+    "Tirada de Lanzamiento"
+   ]
+  },
+  {
+   "paginas": [
+    109
+   ],
+   "en": [
+    "such as spells, phases and magical items. Miscasts",
+    "Perfect Invocations",
+    "Bound Spells",
+    "Casting Spells Bound Spells",
+    "Miscast Table",
+    "Miscast",
+    "Perfect Invocation"
+   ],
+   "es": [
+    "Hechiceros Disfunción Mágica",
+    "Fuerza Irresistible",
+    "Hechizos Vinculados",
+    "Lanzar Hechizos Disfunción Mágica",
+    "Fuerza Irresistible",
+    "Hechizos Vinculados",
+    "Tabla de Disfunción Mágica"
+   ]
+  },
+  {
+   "paginas": [
+    110
+   ],
+   "en": [
+    "Dispel Roll",
+    "Fated Dispel",
+    "Wizardly Dispel"
+   ],
+   "es": [
+    "Dispersión Predestinada",
+    "Dispersión Arcana",
+    "Tirada de Dispersión"
+   ]
+  },
+  {
+   "paginas": [
+    111
+   ],
+   "en": [
+    "Dispel Dispel and Perfect Invocation",
+    "Dispelling Remains in Play Spells"
+   ],
+   "es": [
+    "Dispersar Hechizos que Permanecen en Juego",
+    "Dispersar y Fuerza Irresistible"
+   ]
+  },
+  {
+   "paginas": [
+    115
+   ],
+   "en": [
+    "Active Player, the",
+    "Inactive Player, the"
+   ],
+   "es": [
+    "Jugador Activo",
+    "Jugador Inactivo"
+   ]
+  },
+  {
+   "paginas": [
+    120
+   ],
+   "en": [
+    "Charge Reaction Flee",
+    "Hold",
+    "Multiple Charging Units",
+    "Stand & Shoot",
+    "Charge Reactions"
+   ],
+   "es": [
+    "Reacciones a la Carga",
+    "Reacción a la Carga Aguantar y Disparar",
+    "Huir",
+    "Mantener la Posición",
+    "Unidades Múltiples Cargando"
+   ]
+  },
+  {
+   "paginas": [
+    122
+   ],
+   "en": [
+    "Compulsory Moves",
+    "Remaining Moves"
+   ],
+   "es": [
+    "Movimientos Obligatorios",
+    "Resto de Movimientos"
+   ]
+  },
+  {
+   "paginas": [
+    123
+   ],
+   "en": [
+    "Marching",
+    "Enemy Sighted",
+    "Marching"
+   ],
+   "es": [
+    "Marchar",
+    "Marchar",
+    "Enemigo a la Vista"
+   ]
+  },
+  {
+   "paginas": [
+    124
+   ],
+   "en": [
+    "Turn",
+    "Wheel"
+   ],
+   "es": [
+    "Maniobras Girar",
+    "Pivotar"
+   ]
+  },
+  {
+   "paginas": [
+    125
+   ],
+   "en": [
+    "Manoeuvres Ends of the World, the",
+    "Move Backwards",
+    "Move Sideways",
+    "Redress the Ranks",
+    "Reform",
+    "Pivot(ing)"
+   ],
+   "es": [
+    "Los Confines del Mundo",
+    "Mover Hacia Atrás",
+    "Moverse Lateralmente",
+    "Reformar",
+    "Reorganizar Filas",
+    "Rotar"
+   ]
+  },
+  {
+   "paginas": [
+    128
+   ],
+   "en": [
+    "Charging Through Terrain",
+    "Disordered Charge",
+    "Unable to Align"
+   ],
+   "es": [
+    "Incapaz de Alinearse"
+   ]
+  },
+  {
+   "paginas": [
+    129
+   ],
+   "en": [
+    "Redirecting a Charge",
+    "Running Down the Foe"
+   ],
+   "es": [
+    "Perseguir al Enemigo"
+   ]
+  },
+  {
+   "paginas": [
+    132
+   ],
+   "en": [
+    "Flee(ing) Compulsory Fleeing",
+    "Direction of Flight",
+    "Fleeing from the Enemy",
+    "Flee Move, the",
+    "Flee (Move)"
+   ],
+   "es": [
+    "Movimiento de Huida",
+    "Huir Dirección de la Huida",
+    "Huir como un Movimiento Obligatorio",
+    "Huir de una Unidad Enemiga",
+    "Movimiento de Huida"
+   ]
+  },
+  {
+   "paginas": [
+    133
+   ],
+   "en": [
+    "Fleeing through Enemy Units",
+    "Fleeing through Friendly Units",
+    "Fleeing through Terrain"
+   ],
+   "es": [
+    "Huida a Través del Terreno",
+    "Huir a Través de Unidades Enemigas"
+   ]
+  },
+  {
+   "paginas": [
+    134
+   ],
+   "en": [
+    "Fall Back in Good Order (FBIGO)",
+    "Give Ground",
+    "Movement"
+   ],
+   "es": [
+    "Retroceder en Buen Orden",
+    "Traslación"
+   ]
+  },
+  {
+   "paginas": [
+    137
+   ],
+   "en": [
+    "Shooting Phase How Many Shots?",
+    "We Can’t All Shoot"
+   ],
+   "es": [
+    "Fase de Disparo ¿Cuántos Disparos?",
+    "¡No Podemos Disparar Todos!"
+   ]
+  },
+  {
+   "paginas": [
+    138
+   ],
+   "en": [
+    "Higher than 6",
+    "Modifiers",
+    "Shooting"
+   ],
+   "es": [
+    "HP Mayor que 6",
+    "Modificadores",
+    "Disparo"
+   ]
+  },
+  {
+   "paginas": [
+    145
+   ],
+   "en": [
+    "Fighting Rank",
+    "Supporting Attacks"
+   ],
+   "es": [
+    "Fila de Combate, La"
+   ]
+  },
+  {
+   "paginas": [
+    146
+   ],
+   "en": [
+    "Fallen Warriors",
+    "How Many Attacks?",
+    "Simultaneous Combat",
+    "Stepping Forward",
+    "Who Strikes First?"
+   ],
+   "es": [
+    "Fase de Combate Avanzar Hacia Delante",
+    "Combate Simultáneo",
+    "¿Cuántos Ataques?",
+    "Guerreros Caídos",
+    "¿Quién Ataca Primero?"
+   ]
+  },
+  {
+   "paginas": [
+    147
+   ],
+   "en": [
+    "Multiple Units in Combat",
+    "Multiple Units in Combat Dividing Attacks",
+    "Fighting on Multiple Fronts"
+   ],
+   "es": [
+    "Múltiples Unidades en Combate",
+    "Múltiples Unidades en Combate Dividir Ataques",
+    "Luchar en Múltiples Frentes"
+   ]
+  },
+  {
+   "paginas": [
+    151
+   ],
+   "en": [
+    "Combat Result Score",
+    "Rank Bonus"
+   ],
+   "es": [
+    "Puntuación del Resultado del Combate"
+   ]
+  },
+  {
+   "paginas": [
+    156
+   ],
+   "en": [
+    "Follow Up",
+    "Overrun",
+    "Pursuit"
+   ],
+   "es": [
+    "Resultado del Combate Presionar",
+    "Arrasamiento",
+    "Perseguir"
+   ]
+  },
+  {
+   "paginas": [
+    157
+   ],
+   "en": [
+    "Catching a Fleeing Enemy",
+    "Pursuit into an Obstacle",
+    "Pursuit into an Enemy Unit",
+    "Pursuit off the Battlefield"
+   ],
+   "es": [
+    "¡¡Atrapados!!",
+    "Perseguir Fuera del Campo de Batalla",
+    "Perseguir Hasta un Obstáculo",
+    "Perseguir Hasta una Unidad Enemiga"
+   ]
+  },
+  {
+   "paginas": [
+    165
+   ],
+   "en": [
+    "Special Rules Cumulative Special Rules",
+    "Rule Priority"
+   ],
+   "es": [
+    "Reglas Especiales Prioridad de las Reglas",
+    "Reglas Especiales Acumulativas"
+   ]
+  },
+  {
+   "paginas": [
+    169
+   ],
+   "en": [
+    "Fight in Extra Rank",
+    "Fire & Flee",
+    "First Charge",
+    "Flaming Attacks",
+    "Flammable"
+   ],
+   "es": [
+    "Disparar y Huir"
+   ]
+  },
+  {
+   "paginas": [
+    170
+   ],
+   "en": [
+    "Fly (X)",
+    "Frenzy"
+   ],
+   "es": [
+    "Disparo Rápido",
+    "Disparos Múltiples",
+    "Emboscadores",
+    "Entrenado"
+   ]
+  },
+  {
+   "paginas": [
+    171
+   ],
+   "en": [
+    "Furious Charge",
+    "Hatred (X)",
+    "Horde",
+    "Howdah",
+    "Ignores Cover",
+    "Immune to Psychology"
+   ],
+   "es": [
+    "Estupidez",
+    "Etéreo",
+    "Evasivo",
+    "Exploradores",
+    "Formación Cerrada"
+   ]
+  },
+  {
+   "paginas": [
+    172
+   ],
+   "en": [
+    "Impact Hits (X)",
+    "Impetuous",
+    "Killing Blow",
+    "Large Target",
+    "Levies",
+    "Loner",
+    "Magical Attacks"
+   ],
+   "es": [
+    "Furia Asesina",
+    "Golpea Último",
+    "Golpe Letal",
+    "Golpea Primero",
+    "Golpetazo (X)"
+   ]
+  },
+  {
+   "paginas": [
+    173
+   ],
+   "en": [
+    "Magic Resistance (-X)",
+    "Monster Handlers",
+    "Monster Slayer"
+   ],
+   "es": [
+    "Grito de Guerra",
+    "Heridas Múltiples (X)",
+    "Horda",
+    "Howdah"
+   ]
+  },
+  {
+   "paginas": [
+    174
+   ],
+   "en": [
+    "Motley Crew",
+    "Move & Shoot",
+    "Move or Shoot",
+    "Move through Cover",
+    "Multiple Shots (X)"
+   ],
+   "es": [
+    "Huida Simulada",
+    "Ignora Cobertura",
+    "Impactos por Carga (X)",
+    "Impetuosos",
+    "Inestable",
+    "Inflamable"
+   ]
+  },
+  {
+   "paginas": [
+    175
+   ],
+   "en": [
+    "Multiple Wounds (X)",
+    "Poisoned Attacks",
+    "Ponderous",
+    "Quick Shot",
+    "Rallying Cry"
+   ],
+   "es": [
+    "Inmune a la Psicología",
+    "Indesmoralizables",
+    "Levas",
+    "Lucha con Una Fila Extra"
+   ]
+  },
+  {
+   "paginas": [
+    176
+   ],
+   "en": [
+    "Random Movement",
+    "Random Attacks",
+    "Random Movement",
+    "Regeneration (X+)",
+    "Requires Two Hands"
+   ],
+   "es": [
+    "Miedo",
+    "Mover a Través de Cobertura",
+    "Mover o Disparar",
+    "Mover y Disparar",
+    "Movimiento Aleatorio"
+   ]
+  },
+  {
+   "paginas": [
+    177
+   ],
+   "en": [
+    "Reserve Move",
+    "Scouts",
+    "Shieldwall",
+    "Stomp Attacks (X)",
+    "Strike First"
+   ],
+   "es": [
+    "Movimiento de Reserva",
+    "Muro de Escudos",
+    "Nacidos de la Disformidad",
+    "Objetivo Grande",
+    "Odio (X)",
+    "Partida de Guerra"
+   ]
+  },
+  {
+   "paginas": [
+    178
+   ],
+   "en": [
+    "Strike Last",
+    "Stubborn",
+    "Stupidity",
+    "Swiftstride"
+   ],
+   "es": [
+    "Pesado",
+    "Primera Carga",
+    "Regeneración (X)"
+   ]
+  },
+  {
+   "paginas": [
+    179
+   ],
+   "en": [
+    "Terror",
+    "Timmm-berrr!",
+    "Unbreakable"
+   ],
+   "es": [
+    "Requiere Ambas Manos",
+    "Resistencia a la Magia (X)",
+    "Solitario",
+    "Terror"
+   ]
+  },
+  {
+   "paginas": [
+    180
+   ],
+   "en": [
+    "Unstable",
+    "Vanguard",
+    "Veteran",
+    "Volley Fire",
+    "Warband",
+    "Warp-spawned"
+   ],
+   "es": [
+    "Vanguardia",
+    "Veteranos",
+    "Volar (X)"
+   ]
+  },
+  {
+   "paginas": [
+    191
+   ],
+   "en": [
+    "Clumsy",
+    "Insignificant",
+    "No One Cares",
+    "Undisciplined"
+   ],
+   "es": [
+    "Indisciplinado",
+    "Insignificante",
+    "Torpe"
+   ]
+  },
+  {
+   "paginas": [
+    192
+   ],
+   "en": [
+    "Cavalry Support",
+    "Split Profile (Cavalry)"
+   ],
+   "es": [
+    "Perfil Combinado (Caballería)"
+   ]
+  },
+  {
+   "paginas": [
+    194
+   ],
+   "en": [
+    "Churning Wheels",
+    "Firing Platform",
+    "Iron Shod Wheels",
+    "Split Profile (Chariot)"
+   ],
+   "es": [
+    "Perfil Combinado (Carros)",
+    "Plataforma de Disparo",
+    "Ruedas Reforzadas con Hierro",
+    "Ruedas Trituradoras"
+   ]
+  },
+  {
+   "paginas": [
+    195
+   ],
+   "en": [
+    "Lumbering",
+    "Scythed Wheels"
+   ],
+   "es": [
+    "Inmanejable",
+    "Ruedas con Cuchillas"
+   ]
+  },
+  {
+   "paginas": [
+    196
+   ],
+   "en": [
+    "Thunderstomp",
+    "Monsters"
+   ],
+   "es": [
+    "Golpetazo Atronador",
+    "Monstruos Montados",
+    "Monstruos"
+   ]
+  },
+  {
+   "paginas": [
+    197
+   ],
+   "en": [
+    "Split Profile (War Machine)",
+    "War Machines",
+    "Weapon of War",
+    "We’re Not Paid to Fight"
+   ],
+   "es": [
+    "No Nos Pagan por Luchar",
+    "Perfil Combinado (Máquina de Guerra)",
+    "Tipo de Tropa Máquinas de Guerra"
+   ]
+  },
+  {
+   "paginas": [
+    204
+   ],
+   "en": [
+    "Cavalry Mounts",
+    "Ridden Monsters",
+    "Split Profile (Ridden Monster)"
+   ],
+   "es": [
+    "Perfil Combinado (Montura Monstruosa)",
+    "Monturas de Caballería",
+    "Monturas Monstruosas"
+   ]
+  },
+  {
+   "paginas": [
+    205
+   ],
+   "en": [
+    "Chariot Mounts",
+    "Split Profile (Chariot Mount)"
+   ],
+   "es": [
+    "Perfil Combinado (Carro Como Montura)",
+    "Carros como Montura"
+   ]
+  },
+  {
+   "paginas": [
+    206
+   ],
+   "en": [
+    "Lone Characters",
+    "Evade"
+   ],
+   "es": [
+    "Evadir",
+    "Personajes Solitarios"
+   ]
+  },
+  {
+   "paginas": [
+    210
+   ],
+   "en": [
+    "Accepting a Challenge",
+    "Issuing a Challenge",
+    "Refusing a Challenge",
+    "Retiring"
+   ],
+   "es": [
+    "Lanzar un Desafío",
+    "Rechazar un Desafío",
+    "Retirarse"
+   ]
+  },
+  {
+   "paginas": [
+    211
+   ],
+   "en": [
+    "Challenges & Mounts",
+    "Fighting a Challenge",
+    "Overkill",
+    "To the Death!"
+   ],
+   "es": [
+    "Acobardamiento",
+    "Desafíos y Monturas",
+    "Luchando en un Desafío"
+   ]
+  },
+  {
+   "paginas": [
+    221
+   ],
+   "en": [
+    "Armour Barding",
+    "Shield",
+    "Wizards & Armour"
+   ],
+   "es": [
+    "Hechiceros y Armaduras"
+   ]
+  },
+  {
+   "paginas": [
+    223
+   ],
+   "en": [
+    "Rapid Fire",
+    "Through & Through",
+    "War Machines Bolt Thrower",
+    "Repeater Bolt Thrower"
+   ],
+   "es": [
+    "Fuego Rápido",
+    "Máquinas de Guerra Lanzavirotes",
+    "Lanzavirotes de Repetición"
+   ]
+  },
+  {
+   "paginas": [
+    224
+   ],
+   "en": [
+    "Bombardment",
+    "Stone Thrower"
+   ],
+   "es": [
+    "Catapultas"
+   ]
+  },
+  {
+   "paginas": [
+    225
+   ],
+   "en": [
+    "Indirect Fire",
+    "Stone Thrower Misfire Table"
+   ],
+   "es": [
+    "Fuego Indirecto"
+   ]
+  },
+  {
+   "paginas": [
+    226
+   ],
+   "en": [
+    "Cannon Fire",
+    "Great Cannon"
+   ],
+   "es": [
+    "Disparo de Cañón",
+    "Gran Cañón"
+   ]
+  },
+  {
+   "paginas": [
+    228
+   ],
+   "en": [
+    "Multi-barrelled",
+    "Mortars",
+    "Organ Guns"
+   ],
+   "es": [
+    "Cañón Órgano",
+    "Morteros",
+    "Multicañón"
+   ]
+  },
+  {
+   "paginas": [
+    229
+   ],
+   "en": [
+    "Misfire Tables Black Powder Misfire Table",
+    "Fire Throwers"
+   ],
+   "es": [
+    "Lanzallamas",
+    "Tabla de Problemas de Armas de Pólvora"
+   ]
+  },
+  {
+   "paginas": [
+    268
+   ],
+   "en": [
+    "Placing Terrain",
+    "Size"
+   ],
+   "es": [
+    "Colocación de la Escenografía",
+    "El Tamaño de las Cosas"
+   ]
+  },
+  {
+   "paginas": [
+    269
+   ],
+   "en": [
+    "Dangerous Terrain",
+    "Difficult Terrain",
+    "Open Ground"
+   ],
+   "es": [
+    "Terreno (Categorías) Campo Abierto",
+    "Terreno Difícil",
+    "Terreno Peligroso"
+   ]
+  },
+  {
+   "paginas": [
+    270
+   ],
+   "en": [
+    "Arboreal Gloom",
+    "High Linear Obstacles",
+    "Impassable Terrain",
+    "Low Linear Obstacles",
+    "Woods",
+    "Woodland Boundaries"
+   ],
+   "es": [
+    "Límites del Bosque",
+    "Penumbra Arbórea",
+    "Bosques",
+    "Obstáculos Lineales Altos",
+    "Obstáculos Lineales Bajos",
+    "Terreno Impasable"
+   ]
+  },
+  {
+   "paginas": [
+    271
+   ],
+   "en": [
+    "Beyond the Crest",
+    "Terrain (Categories) Battlefield Decoration",
+    "Combining Terrain Categories",
+    "Hills",
+    "Vantage Point"
+   ],
+   "es": [
+    "Más Allá de la Cima",
+    "Posición Elevada",
+    "Colinas",
+    "Combinar Categorías de Escenografía",
+    "Decoración del Campo de Batalla"
+   ]
+  },
+  {
+   "paginas": [
+    272
+   ],
+   "en": [
+    "Proximity",
+    "Occupancy",
+    "Placement",
+    "Proximity"
+   ],
+   "es": [
+    "Colocación de los Elementos de Escenografía Especial",
+    "Ocupación",
+    "Proximidad"
+   ]
+  },
+  {
+   "paginas": [
+    273
+   ],
+   "en": [
+    "A Tingle in the Air",
+    "Locus of Power",
+    "Special Features Arcane Monolith",
+    "Monument of Glory"
+   ],
+   "es": [
+    "Monolito Arcano",
+    "Monumento de Gloria",
+    "Foco de Poder",
+    "Sensación en el Aire"
+   ]
+  },
+  {
+   "paginas": [
+    277
+   ],
+   "en": [
+    "Grand Army",
+    "Theme Army"
+   ],
+   "es": [
+    "Ejército de Infamia",
+    "Lista General"
+   ]
+  },
+  {
+   "paginas": [
+    279
+   ],
+   "en": [
+    "Mercenaries",
+    "Misbehaving Mercenaries"
+   ],
+   "es": [
+    "Mercenarios"
+   ]
+  },
+  {
+   "paginas": [
+    280,
+    281
+   ],
+   "en": [
+    "Allied Contingents",
+    "Army Lists Allied Contingents"
+   ],
+   "es": [
+    "Libro de Ejército Contingentes Aliados"
+   ]
+  },
+  {
+   "paginas": [
+    282,
+    283
+   ],
+   "en": [
+    "Detachments",
+    "Regimental Units"
+   ],
+   "es": [
+    "Destacamentos",
+    "Unidades Principales"
+   ]
+  },
+  {
+   "paginas": [
+    283
+   ],
+   "en": [
+    "Regimental Deployment",
+    "Regimental Leadership",
+    "Regimental Psychology",
+    "Supporting Actions"
+   ],
+   "es": [
+    "Despliegue Conjunto",
+    "Liderazgo Compartido",
+    "Psicología Compartida"
+   ]
+  },
+  {
+   "paginas": [
+    285
+   ],
+   "en": [
+    "Deployment Alternating Units",
+    "Reserves",
+    "Size of Battlefield"
+   ],
+   "es": [
+    "Despliegue Reservas",
+    "Unidades Alternas",
+    "Tamaño del Campo de Batalla"
+   ]
+  },
+  {
+   "paginas": [
+    286
+   ],
+   "en": [
+    "Victory Points Dead or Fled",
+    "King is Dead, The",
+    "Trophies of War"
+   ],
+   "es": [
+    "Morir o Huir",
+    "Rey ha Muerto, El",
+    "Trofeos de Guerra"
+   ]
+  },
+  {
+   "paginas": [
+    341
+   ],
+   "en": [
+    "Magic Standards",
+    "Talismans"
+   ],
+   "es": [
+    "Estandartes Mágicos",
+    "Talismanes"
+   ]
+  }
+ ]
+}

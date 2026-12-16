@@ -1,0 +1,273 @@
+# Formato: en | es1; es2; ... | tipo | F | contexto1; contexto2 | flags
+# F: C = traducción de la comunidad (se comprueba por código; si falla baja a P), J = uso_jugadores, P = propuesta
+# flags: D = descartar, A = ambiguo, E = añadir el nombre inglés como forma, n = no añadirlo
+# ---------------- bloque 18
+Ambushers | emboscadores; emboscador | regla_especial | C | |
+Armour Bane (X) | perforacorazas; perforante; perforar armaduras | regla_especial | C | |
+Armoured Hide (X) | pellejo duro; piel escamosa; piel dura | regla_especial | C | |
+Breath Weapon | arma de aliento; ataque de aliento; aliento | regla_especial | C | |
+Chariot Runners | auxiliares de carros; auxiliares de carro; corredores de carro | regla_especial | C | |
+Close Order | formación cerrada | formacion | C | |
+Counter Charge | contracarga | regla_especial | C | |
+Cumbersome | aparatoso | regla_especial | C | regla aparatoso; arma aparatosa |
+Detachment | destacamento; destacamentos | regla_especial | C | regla destacamento; unidad de destacamento |
+Dragged Along | arrastrado | regla_especial | C | regla arrastrado; arrastrado por la unidad |
+Drilled | entrenado; entrenada | regla_especial | C | regla entrenado; unidad entrenada |
+Ethereal | etéreo; etérea | regla_especial | C | |
+Evasive | evasivo | regla_especial | C | |
+Extra Attacks (+X) | ataques adicionales; ataques extra; ataque adicional | regla_especial | C | |
+Fast Cavalry | caballería rápida | regla_especial | C | |
+Fear | miedo; causa miedo | regla_especial | C | causar miedo; causa miedo; chequeo de miedo; inmune al miedo |
+Feigned Flight | huida simulada; retirada fingida | regla_especial | C | |
+Fight In Extra Rank | lucha con una fila extra; luchar con una fila extra; fila extra | regla_especial | C | |
+Fire & Flee | disparar y huir | regla_especial | C | |
+First Charge | primera carga | regla_especial | C | |
+Flaming Attacks | ataques flamígeros; ataque flamígero; ataques de fuego | regla_especial | C | |
+Flammable | inflamable | regla_especial | C | |
+Fly (X) | volar; vuelo; volador | regla_especial | C | regla volar; unidad voladora; movimiento de vuelo; puede volar |
+Frenzy | furia asesina; frenesí | regla_especial | C | |
+Furious Charge | carga devastadora; carga furiosa | regla_especial | C | |
+Hatred (X) | odio | regla_especial | C | regla odio; tiene odio; odio a |
+Horde | horda | regla_especial | C | regla horda; formación de horda |
+Howdah | howdah | regla_especial | C | |
+Ignores Cover | ignora cobertura; ignorar cobertura | regla_especial | C | |
+Immune To Psychology | inmune a la psicología; inmunidad a la psicología | regla_especial | C | |
+Impact Hits (X) | impactos por carga; impactos de carga | regla_especial | C | |
+Impetuous | impetuosos; impetuoso | regla_especial | C | |
+Killing Blow | golpe letal | regla_especial | C | |
+Large Target | objetivo grande | regla_especial | C | |
+Levies | levas; leva | regla_especial | C | |
+Loner | solitario | regla_especial | C | regla solitario; personaje solitario |
+Magic Resistance (-X) | resistencia a la magia; resistencia mágica | regla_especial | C | |
+Magical Attacks | ataques mágicos; ataque mágico | regla_especial | C | |
+Mercenaries | mercenarios; mercenario | regla_especial | C | |
+Monster Handlers | cuidadores de monstruos; cuidador de monstruos; adiestradores | regla_especial | C | |
+Monster Slayer | cazamonstruos; matamonstruos | regla_especial | C | |
+Motley Crew | armamento variado | regla_especial | C | |
+Move & Shoot | mover y disparar | regla_especial | C | |
+Move Or Shoot | mover o disparar | regla_especial | C | |
+Move Through Cover | mover a través de cobertura | regla_especial | C | |
+Multiple Shots (X) | disparos múltiples | regla_especial | C | |
+Multiple Wounds (X) | heridas múltiples | regla_especial | C | |
+Open Order | formación abierta | formacion | C | |
+Poisoned Attacks | ataques envenenados; ataque envenenado; veneno | regla_especial | C | ataques envenenados; arma envenenada |
+Ponderous | pesado | regla_especial | C | regla pesado; unidad pesada |
+Quick Shot | disparo rápido | regla_especial | C | |
+Rallying Cry | grito de guerra | regla_especial | C | |
+Random Attacks | ataques aleatorios | regla_especial | C | |
+Random Movement | movimiento aleatorio | regla_especial | C | |
+Regeneration (X) | regeneración | regla_especial | C | |
+Regimental Unit | unidad regimental; unidad principal | regla_especial | C | |
+Requires Two Hands | requiere ambas manos; a dos manos | regla_especial | C | |
+Reserve Move | movimiento de reserva | regla_especial | C | |
+Scouts | exploradores; explorador | regla_especial | C | |
+Shieldwall | muro de escudos | regla_especial | C | |
+# ---------------- bloque 19
+Skirmishers | hostigadores; hostigador | regla_especial | C | |
+Stomp Attacks (X) | golpetazo; ataques de golpetazo; pisotón | regla_especial | C | |
+Strike First | golpea primero; golpear primero; siempre ataca primero | regla_especial | C | |
+Strike Last | golpea último; golpear último; siempre ataca último | regla_especial | C | |
+Stubborn | tozudo; tozudez | regla_especial | C | |
+Stupidity | estupidez | regla_especial | C | |
+Swiftstride | zancada veloz | regla_especial | C | |
+Terror | terror; causa terror | regla_especial | C | causa terror; causar terror; chequeo de terror |
+Timmm-berrr! | ¡árbol vaaa!; árbol vaaa; timber | regla_especial | C | |
+Unbreakable | indesmoralizable; indesmoralizables | regla_especial | C | |
+Universal Special Rules | reglas especiales universales; regla especial universal | regla | C | |
+Unstable | inestable | regla_especial | C | regla inestable; unidad inestable |
+Vanguard | vanguardia | regla_especial | C | regla vanguardia; movimiento de vanguardia |
+Veteran | veteranos; veterano | regla_especial | C | |
+Volley Fire | andanada; fuego en andanada | regla_especial | C | |
+Warband | partida de guerra | regla_especial | C | |
+Warp-spawned | nacidos de la disformidad | regla_especial | C | |
+What Are Special Rules? | ¿qué son las reglas especiales? | otro | C | | D
+What Special Rules Does It Have? | ¿qué reglas especiales tiene? | otro | P | | D
+# ---------------- bloque 05
+Accidental Contact | contacto accidental | movimiento | C | |
+Accidental Contact During A Charge | contacto accidental durante una carga | movimiento | C | |
+Adopting & Changing Formation | adoptar y cambiar una formación; cambiar de formación | formacion | C | |
+Basic Movement | movimiento básico | movimiento | C | |
+Charge Moves | movimientos de carga; movimiento de carga | movimiento | C | |
+Close Order Formation | formación cerrada | formacion | C | |
+Compulsory Moves | movimientos obligatorios; movimiento obligatorio | movimiento | C | |
+Declare Charges & Charge Reactions | declarar cargas y reacciones a las cargas; reacción a la carga; declarar una carga; reacciones a la carga | movimiento | C | |
+Flank & Rear Charges | cargas por flanco y retaguardia; carga por el flanco; carga por la retaguardia | movimiento | C | |
+Flee! | huir; huida | movimiento | C | huir como reacción a la carga; unidad que huye; movimiento de huida; dirección de la huida |
+Formation Types | tipos de formación | formacion | C | |
+Give Ground & Fall Back In Good Order | ceder terreno y retroceder en buen orden; ceder terreno; retroceder en buen orden | combate | C | |
+Highly Manoeuvrable | altamente maniobrable | formacion | C | |
+Line Of Sight | línea de visión; LDV | regla | C | |
+Manoeuvres | maniobras; maniobra | movimiento | C | |
+Marching Column | disposición de marcha; columna de marcha | formacion | C | |
+Oddball Stuff (Movement) | situaciones inusuales (movimiento) | otro | C | | D
+Open Order Formation | formación abierta | formacion | C | |
+Remaining Moves | resto de movimientos; movimientos restantes | movimiento | C | |
+Skirmish Formation | formación de hostigadores; formación dispersa | formacion | C | |
+Terrain & Movement | terreno y movimiento | movimiento | C | |
+The 1" Rule | regla de 1"; regla de la pulgada | regla | C | |
+The Charge Move | movimiento de carga | movimiento | C | |
+The Movement Phase Sequence | secuencia de la fase de movimiento | fase | C | |
+Unusual Situations (Charging) | situaciones inusuales (cargas) | otro | C | | D
+# ---------------- bloque 02
+Break Test | chequeo de desmoralización; desmoralización; chequeo de huida | combate | C | |
+Calculate Combat Result | calcular el resultado del combate; resultado del combate; resolución del combate | combate | C | |
+Challenges | desafíos; desafío; reto | combate | C | lanzar un desafío; aceptar un desafío; rechazar un desafío |
+Champions | campeones; campeón | combate | C | campeón de unidad; campeón de la unidad |
+Character Models | miniatura de personajes; personaje; personajes | tipo_tropa | C | |
+Characters & Formations | personajes y formaciones | regla | C | |
+Characters & Troop Type | personajes y tipo de tropa | regla | C | |
+Characters & Units | personajes y unidades; personaje en una unidad; unirse a una unidad | regla | C | |
+Choose & Fight Combat | elegir combate y luchar | combate | C | |
+Choose Combat & Determine Who Can Fight | elegir combate y determinar quién puede luchar | combate | C | |
+Combat Results & Multiple Units In Combat | resultados del combate y múltiples unidades en combate | combate | C | |
+Common Causes Of Panic | causas comunes de pánico | regla | C | |
+Fast Dice Rolling | tirada de dados rápida; lanzamiento rápido de dados | regla | C | |
+Follow Up & Pursuit | presionar y perseguir; persecución; presionar | combate | C | |
+Lone Characters | personajes solitarios; personaje solitario | regla | C | |
+Loser Gives Ground | perdedor cede terreno; ceder terreno | combate | C | |
+Mounted Characters | personajes montados; personaje montado | regla | C | |
+Multiple Units In Combat | múltiples unidades en combate | combate | C | |
+Multiple Wound Models | miniaturas con múltiples heridas; miniatura con varias heridas | regla | C | |
+Musicians | músicos; músico | regla | C | |
+Oddball Stuff (Combat) | situaciones inusuales (combate) | otro | C | | D
+Panic Tests | chequeos de pánico; chequeo de pánico; pánico | regla | C | |
+Position Within The Unit | posición dentro de la unidad | regla | C | |
+Pursuit Into A Fresh Enemy | perseguir hasta una nueva unidad enemiga; persecución contra una nueva unidad | combate | C | |
+Remove Casualties | retirar las bajas; retirar bajas | regla | C | |
+Removing Casualties From Units | retirar bajas de unidades | regla | C | |
+Roll To Hit | tirar para impactar; tirada para impactar | regla | C | |
+Roll To Wound | tirar para herir; tirada para herir | regla | C | |
+Roll To Wound & Make Armour Saves | tirar para herir y realizar salvaciones por armadura; salvación por armadura; tirada de salvación por armadura | regla | C | |
+Single Wound Models | miniaturas con una sola herida | regla | C | |
+Standard Bearers | portaestandartes; portaestandarte | regla | C | |
+Terrain & Combat | escenografía y combate | combate | C | |
+The Battle Standard | estandarte de batalla; portaestandarte de batalla; BSB | regla | C | |
+The Combat Phase Sequence | secuencia de la fase de combate | fase | C | |
+The General | general | regla | C | el general del ejército; liderazgo del general; aura de mando |
+What’s In A Title? | ¿qué hay detrás del título? | otro | C | | D
+# ---------------- bloque 01
+Attacks (A) | ataques; ataque | atributo | C | atributo de ataques; número de ataques |
+Ballistic Skill (BS) | habilidad de proyectiles; HP | atributo | C | |
+Categories Of Troop Type | categorías de tipos de tropa; tipos de tropa; tipo de tropa | tipo_tropa | C | |
+Characteristic Tests | chequeos de atributo; chequeo de atributo | regla | C | |
+Characteristics Of Zero | atributos de valor 0; atributos de cero; atributo a cero | regla | C | |
+Characteristics Profile | perfil de atributos; perfil de la miniatura | atributo | C |  |
+Heavy Cavalry | caballería pesada | tipo_tropa | C | |
+Heavy Chariot Rules | reglas de los carros pesados | tipo_tropa | C | |
+Heavy Chariots | carros pesados; carro pesado | tipo_tropa | C | |
+Initiative (I) | iniciativa | atributo | C | atributo de iniciativa; chequeo de iniciativa |
+Leadership (Ld) | liderazgo | atributo | C | chequeo de liderazgo; atributo de liderazgo; valor de liderazgo |
+Light Cavalry | caballería ligera | tipo_tropa | C | |
+Light Chariots | carros ligeros; carro ligero | tipo_tropa | C | |
+Monstrous Cavalry | caballería monstruosa | tipo_tropa | C | |
+Monstrous Infantry | infantería monstruosa | tipo_tropa | C | |
+Movement (M) | movimiento | atributo | C | atributo de movimiento; valor de movimiento |
+Other Model Information | otra información de las miniaturas | otro | C | | D
+Regular Infantry | infantería regular | tipo_tropa | C | |
+Split Profiles | perfiles combinados; perfil combinado | regla | C | |
+Strength (S) | fuerza | atributo | C | atributo de fuerza; fuerza del ataque; fuerza del impacto |
+Toughness (T) | resistencia | atributo | C | atributo de resistencia; resistencia de la miniatura |
+Troop Type Table | tabla de tipos de tropas; tabla de tipos de tropa | tipo_tropa | C | |
+Troop Type Tables | tablas de tipos de tropa | tipo_tropa | C | |
+Unit Strength | potencia de unidad | regla | C | |
+Weapon Skill (WS) | habilidad de armas; HA; habilidad con armas | atributo | C | |
+Wounds (W) | heridas; herida | atributo | C | atributo de heridas; número de heridas; heridas en el perfil |
+# ---------------- bloque 03
+7+ To Hit | 7+ para impactar; impactar a 7+ | disparo | C | |
+Basing War Machines | peanas de las máquinas de guerra | otro | C | |
+Black Powder Misfire Table | tabla de problemas de armas de pólvora; tabla de problemas; tabla de fallos | disparo | C | |
+Bolt Throwers | lanzavirotes | equipo | C | |
+Cannon | cañón; cañones | equipo | C | |
+Choose Unit & Declare Target | elegir unidad y declarar objetivo; declarar objetivo | disparo | C | |
+Fire Throwers | lanzallamas | equipo | C | |
+Mortars | morteros; mortero | equipo | C | |
+Oddball Stuff (Shooting) | situaciones inusuales (disparo) | otro | C | | D
+Organ Guns | cañón órgano; cañones órgano | equipo | C | |
+Remove Casualties & Make Panic Tests | retirar las bajas y realizar chequeos de pánico; realizar chequeos de pánico | disparo | C | |
+Repeater Bolt Thrower Special Rules | lanzavirotes de repetición | equipo | C | |
+Stone Thrower Misfire Table | tabla de problemas de la catapulta | disparo | C | |
+Stone Throwers | catapultas; catapulta; lanzapiedras | equipo | C | |
+The Shooting Phase Sequence | secuencia de la fase de disparo | fase | C | |
+# ---------------- bloque 20
+A Game Of Rounds & Turns | rondas y turnos; ronda de juego | regla | P | | D
+Aftermath | resultado de la batalla; final de la partida | otro | P | | Dc
+Allied Contingents | contingentes aliados; contingente aliado; ejército aliado | regla | C |  |
+Arcane Monolith | monolito arcano | escenario | C | |
+Army Lists | libro de ejército; lista de ejército | regla | C | |
+Calling The Brayherd | llamada de la manada | otro | P | | D
+Categories Of Terrain | categorías de terreno | regla | C | |
+Champions Of Chaos | campeones del caos; campeón del caos; champions of chaos | unidad | J | |
+Characters Joining A Lance | personajes que se unen a una lanza; personaje en formación de lanza | formacion | P | |
+Choose Scenario | elige un escenario; elegir escenario | escenario | C | |
+Combat Phase | fase de combate | fase | C | |
+Command | subfase de mando; mando | fase | C | subfase de mando; fase de mando |
+Conjuration | subfase de conjuración; conjuración; subfase de magia | fase | C | |
+Controlling A Special Feature | controlar un elemento de escenografía especial; control de escenografía especial | escenario | P | |
+Creeds & Tenets | credos y preceptos | otro | P | | D
+Dark Ruins | ruinas oscuras | escenario | C | |
+Deploy Armies | despliega los ejércitos; desplegar los ejércitos | escenario | C | |
+Deployment | despliegue | escenario | C | |
+Detachment Special Rules | reglas especiales de destacamentos | regla | C | |
+Dice | dados; dado; D6 | regla | C | tirada de dados; repetir la tirada; dados de artillería |
+First Turn | primer turno | regla | C | |
+Forming The Lance | formar la lanza; formación de lanza; formación en cuña | formacion | P | |
+Game Length | duración de la partida | escenario | C | |
+How Much Terrain? | ¿cuánta escenografía? | otro | C | | D
+Measurement | medir; medición; medidas | regla | C | medir distancias; medir antes de declarar |
+Monument Of Glory | monumento de gloria | escenario | C | |
+Movement Phase | fase de movimiento | fase | C | |
+Moving Through Units | mover a través de unidades | movimiento | C | |
+Muster Your Forces! | reúne tus fuerzas | otro | P | | D
+Number Of Units | número de unidades | regla | C | |
+Percentages | porcentajes | regla | C | |
+Pitched Battles | batallas campales; batalla campal | escenario | C | |
+Placing Terrain | colocación de la escenografía; colocar escenografía | escenario | C | |
+Points Values & Size Of Game | valor en puntos y tamaño de la partida; valor en puntos; tamaño de la partida | regla | C | |
+Prepare For Battle | prepárate para la batalla | otro | P | | D
+Rally Fleeing Units | reagrupar unidades que huyen; reagrupar; reagruparse | fase | C | |
+Regimental Units & Detachments | unidades principales y destacamentos | regla | C | |
+Set Up The Battlefield | prepara el campo de batalla; preparar el campo de batalla | escenario | C | |
+Setting Up Your Battlefield | preparando tu campo de batalla | escenario | C | |
+Shooting Phase | fase de disparo | fase | C | |
+Sigmar’s Empire | imperio de sigmar | otro | P | | D
+Special Features | escenografía especial; elemento de escenografía especial | escenario | C | |
+Start Of Turn | inicio del turno | fase | C | |
+Strategy Phase | fase de estrategia | fase | C | |
+Take-backs & Changing One’s Mind | recapacitar y cambiar de opinión | regla | C | |
+Templates | plantillas; plantilla | regla | C | |
+The Armies Of State | ejércitos estatales | otro | P | | D
+The Beasts Of The Forest | bestias del bosque | otro | C | | D
+The Deepwood Host | hueste del bosque profundo | otro | P | | D
+The Elves Of Ulthuan | elfos de ulthuan | otro | P | | D
+The Empire Of Man | imperio del hombre; imperio; the empire | otro | J | |
+The Forest Realm | reino del bosque | otro | P | | D
+The Green Menace | amenaza verde | otro | C | | D
+The Horde Rises | la horda se alza | otro | P | | D
+The Hordes Of Chaos | hordas del caos | otro | C | | D
+The Hosts Of Ulthuan | huestes de ulthuan | otro | P | | D
+The Land Of Chivalry | tierra de la caballería | otro | C | | D
+The Land Of The Dead | tierra de los muertos | otro | P | | D
+# ---------------- bloque 21
+The Legions Of Khemri | legiones de khemri | otro | P | | D
+The Mountain Clans | clanes de las montañas | otro | P | | D
+The Mountain Realm | reino de las montañas | otro | P | | D
+The Muster List | lista de ejército; lista del ejército | regla | C |  |
+The Rulers Of The Dead | señores de los muertos | otro | P | | D
+The Strategy Phase Sequence | secuencia de la fase de estrategia | fase | C | |
+The Turn Sequence | secuencia del turno | fase | C | |
+To Battle! | ¡a la batalla! | otro | P | | D
+Tower | torre | escenario | C | controlar una torre; torre de escenografía especial |
+Turn Summary | resumen del turno | fase | C | |
+Victory Points | puntos de victoria; PV | escenario | C | |
+Waaagh! | ¡waaagh!; waaagh | regla_especial | C | | n
+Warbosses | kaudillos; kaudillo; jefe de guerra; warboss | unidad | J | |
+“In Service Of The Lady…” | al servicio de la dama | otro | P | | D
+# ---------------- bloque 04
+Bound Spells | hechizos vinculados; hechizo vinculado | magia | C | |
+Casting Spells | lanzamiento de hechizos; lanzar hechizos; lanzar un hechizo | magia | C | |
+Dispel | dispersar hechizos; dispersar; dispersión | magia | C | dispersar un hechizo; tirada de dispersión |
+Outclassed In The Art & Unbinding | superado en poder y dispersión absoluta; dispersión absoluta | magia | C | |
+Spell Categories | categorías de hechizos | magia | C | |
+Spell Resolution | resolución de hechizos | magia | C | |
+Spells & Spell Generation | hechizos y generación de hechizos; generación de hechizos | magia | C | |
+Wizards | hechiceros; hechicero; mago | magia | C | |

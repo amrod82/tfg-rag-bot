@@ -1,0 +1,249 @@
+# Formato: en | es1; es2; ... | tipo | F | contexto1; contexto2 | flags
+# ---------------- bloque 24 (Beastmen Brayherds)
+Beastmen Chieftains | caudillos hombres bestia; caudillo hombre bestia; jefe hombre bestia | unidad | P | |
+Beastmen Shamans | chamanes hombres bestia; chamán hombre bestia | unidad | J | |
+Bestigor Herds | bestigors; manada de bestigors | unidad | J | |
+Centigor Chieftains | caudillos centigor; caudillo centigor | unidad | P | |
+Centigor Herds | centigors; manada de centigors | unidad | J | |
+Chaos Giant | gigante del caos | unidad | J | |
+Chaos Warhounds | mastines del caos | unidad | J | |
+Chariot | carro; carros | tipo_tropa | C | tipo de tropa carro; carro pesado; carro ligero | n
+Cockatrice | cocatriz | unidad | J | |
+Cygor | cygor | unidad | J | |
+Dragon Ogre Shaggoth | shaggoth; ogro dragón shaggoth | unidad | J | |
+Dragon Ogres | ogros dragón; ogro dragón | unidad | J | |
+Ghorgon | ghorgon | unidad | J | |
+Gor Herds | gors; manada de gors | unidad | J | |
+Grand Army Composition List | lista general; lista de composición del ejército | regla | C | | n
+Harpies | arpías | unidad | J | |
+Jabberslythe | jabberslythe | unidad | J | |
+Minotaur Champions | campeones minotauros; campeón minotauro | unidad | P | |
+Minotaur Herds | minotauros; manada de minotauros | unidad | J | |
+Monster | monstruo; monstruos | tipo_tropa | C | tipo de tropa monstruo; monstruo montado | n
+Pick Up And | agarrar y...; coger y... | regla_especial | P | |
+Razorgor Chariots | carros de razorgor | unidad | P | |
+Razorgor Herds | razorgors; manada de razorgors | unidad | J | |
+Storm Call | llamar a la tormenta | hechizo | C | llamar a la tormenta del ogro dragón; hechizo vinculado llamar a la tormenta |
+Tuskgor Chariots | carros de tuskgor; carros de colmilludos | unidad | J | |
+Ungor Herds | ungors; manada de ungors | unidad | J | |
+# ---------------- bloque 25 (Dwarfen Mountain Holds)
+Anvil Of Doom | yunque rúnico; yunque de la perdición | unidad | J | |
+Dwarf Engineers | ingenieros enanos; ingeniero enano | unidad | J | |
+Dwarf Lords | señores enanos; señor enano | unidad | J | |
+Dwarf Runesmiths | herreros rúnicos; herrero rúnico | unidad | J | |
+Flame Cannon | cañón lanzallamas | unidad | J | |
+Grudge Throwers | lanzapiedras del rencor; lanzador del rencor | unidad | P | |
+Gyrobombers | girobombarderos; girobombardero | unidad | J | |
+Gyrocopters | girocópteros; girocóptero | unidad | J | |
+Hammerers | martilladores | unidad | J | |
+Infantry Dwarf Warriors | guerreros enanos | unidad | J | |
+Ironbreakers | rompehierros | unidad | J | |
+Irondrakes | dracohierros | unidad | J | |
+Longbeards | barbaslargas | unidad | J | |
+Miners | mineros; mineros enanos | unidad | J | mineros enanos |
+Oathstone | piedra del juramento | equipo | J | |
+Quarrellers & Thunderers | ballesteros y atronadores; ballesteros enanos; atronadores | unidad | J | |
+Rangers | montaraces; montaraces enanos | unidad | J | montaraces enanos |
+Rune Of Haste & Urgency | runa de prisa y urgencia | objeto_magico | P | |
+Rune Of Hearth & Home | runa del hogar | objeto_magico | P | |
+Rune Of Oath & Steel | runa del juramento y el acero | objeto_magico | P | |
+Rune Of Wrath & Ruin | runa de ira y ruina | objeto_magico | P | |
+Runes Of Protection | runas de protección | objeto_magico | P | |
+Shieldbearers | portadores de escudo | unidad | P | |
+Slayers | matadores; matadores enanos | unidad | J | |
+Slayers Of Legend | matadores legendarios | unidad | P | |
+War Machine | máquina de guerra; máquinas de guerra | tipo_tropa | C | | n
+# ---------------- bloque 26 (High Elf Realms)
+Barded Elven Steed | corcel élfico con barda | unidad | P | |
+Character Handmaidens Of The Everqueen | doncellas de la reina eterna; doncella de la reina eterna | unidad | J | |
+Dragon Mages | magos dragón; mago dragón | unidad | J | |
+Dragon Princes | príncipes dragón; príncipes dragón de caledor | unidad | J | |
+Dragons Of Ulthuan | dragones de ulthuan | unidad | P | |
+Eagle-Claw Bolt Throwers | lanzavirotes garra de águila | unidad | J | |
+Ellyrian Reavers | batidores de ellyria; batidores ellyrianos | unidad | J | |
+Elven Steed | corcel élfico | unidad | J | |
+Flamespyre Phoenix | fénix de llamas; fénix flamígero | unidad | P | |
+Frostheart Phoenix | fénix corazón de hielo | unidad | J | |
+Great Eagles | grandes águilas; gran águila | unidad | J | |
+Griffon | grifo | unidad | J | montado en grifo; grifo como montura |
+High Elf Lords | señores altos elfos; príncipe alto elfo | unidad | P | |
+High Elf Mages | magos altos elfos; mago alto elfo | unidad | J | |
+Horn Of Isha | cuerno de isha | equipo | P | |
+Lion Chariot Of Chrace | carro de leones de cracia | unidad | J | |
+Lothern Sea Guard | guardia del mar de lothern | unidad | J | |
+Lothern Skycutters | surcacielos de lothern | unidad | P | |
+Phoenix Guard | guardia del fénix | unidad | J | |
+Shadow Warriors | guerreros sombríos | unidad | J | |
+Silver Helms | yelmos plateados | unidad | J | |
+Sisters Of Avelorn | hermanas de avelorn | unidad | J | |
+Swordmasters Of Hoeth | maestros de la espada de hoeth; maestros de la espada | unidad | J | |
+Tiranoc Chariots | carros de tiranoc | unidad | J | |
+Ulthuan Militia | milicia de ulthuan; lanceros altos elfos; arqueros altos elfos | unidad | P | |
+Wake Of Fire | estela de fuego | regla_especial | P | |
+White Lions Of Chrace | leones blancos de cracia; leones blancos | unidad | J | |
+# ---------------- bloque 27 (Kingdom of Bretonnia)
+Barded Pegasus | pegaso con barda | unidad | P | |
+Battle Pilgrims & Grail Reliquae | peregrinos del grial y reliquia del grial; reliquia del grial; peregrinos del grial | unidad | J | |
+Blessed Triptych | tríptico bendito | equipo | P | |
+Bretonnian Warhorse | caballo de guerra bretoniano | unidad | J | |
+Character Character Mounts | monturas de personaje | unidad | P | |
+Field Trebuchet | trebuchet; trebuchet de campaña | unidad | J | |
+Grail Knights | caballeros del grial | unidad | J | |
+Handmaidens Of The Lady | doncellas de la dama | unidad | P | |
+Hippogryph | hipogrifo | unidad | J | |
+Knights Errant | caballeros noveles | unidad | J | |
+Knights Of The Realm On Foot | caballeros del reino a pie | unidad | P | |
+Lords Of Bretonnia | señores de bretonia; señor bretoniano | unidad | P | |
+Men-At-Arms | hombres de armas | unidad | J | |
+Mounted Knights Of The Realm | caballeros del reino | unidad | J | |
+Mounted Yeomen | jinetes villanos | unidad | J | |
+Peasant Bowmen | arqueros campesinos; arqueros bretonianos | unidad | J | |
+Pegasus Knights | caballeros pegaso | unidad | J | |
+Questing Knights | caballeros andantes | unidad | J | |
+Royal Pegasus | pegaso real | unidad | J | |
+Sergeants-At-Arms | sargentos de armas | unidad | P | |
+Squires | escuderos | unidad | P | |
+Unicorn | unicornio | unidad | J | |
+Warhorse | caballo de guerra | unidad | J | |
+# ---------------- bloque 28 (Orc & Goblin Tribes)
+Arachnarok Spiders | arañas arachnarok; arachnarok | unidad | J | |
+Black Orc Bosses | jefes orcos negros; kaudillo orco negro | unidad | J | |
+Black Orc Mobs | orcos negros | unidad | J | |
+Doom Diver Catapults | lanzagoblins; catapulta de goblins voladores | unidad | J | |
+Fanatics | fanáticos; fanáticos goblin nocturno | unidad | J | |
+Giant Cave Squig | garrapato gigante de las cavernas; garrapato gigante | unidad | P | |
+Giants | gigantes; gigante | unidad | J | gigante orco; gigante del caos |
+Gigantic Spider | araña gigantesca | unidad | P | | c
+Goblin Bolt Throwas | lanzavirotes goblin | unidad | J | |
+Goblin Bosses | jefes goblin; jefe goblin | unidad | J | |
+Goblin Mobs | goblins; turba de goblins | unidad | J | turba de goblins; regimiento de goblins |
+Goblin Rock Lobbers | lanzapiedroz goblin; lanzapiedras goblin | unidad | J | |
+Goblin Shamans | chamanes goblin; chamán goblin | unidad | J | |
+Goblin Spider Rider Mobs | jinetes de araña goblin; jinetes de araña | unidad | J | |
+Goblin Wolf Chariots | carros de lobos goblin; carro de lobos | unidad | J | |
+Goblin Wolf Rider Mobs | jinetes de lobo goblin; jinetes de lobo | unidad | J | |
+Mangler Squigs | garrapatos machacadores | unidad | P | |
+Nasty Skulkers | acechadores malvados | unidad | P | |
+Night Goblin Bosses | jefes goblin nocturno; jefe goblin nocturno | unidad | J | |
+Night Goblin Mobs | goblins nocturnos | unidad | J | |
+Night Goblin Shamans | chamanes goblin nocturno; chamán goblin nocturno | unidad | J | |
+Night Goblin Squig Herds | manadas de garrapatos; pastores de garrapatos | unidad | J | |
+Night Goblin Squig Hopper Mobs | garrapatos saltarines; jinetes de garrapato saltarín | unidad | J | |
+Orc Boar Boy Mobs | jinetes de jabalí orcos; jinetes de jabalí | unidad | J | |
+Orc Boar Chariots | carros de jabalíes orcos; carro de jabalíes | unidad | J | |
+Orc Bosses | jefes orcos; kaudillo orco | unidad | J | |
+Orc Bullies | matones orcos | unidad | P | |
+Orc Mobs | orcos; turba de orcos | unidad | J | turba de orcos; regimiento de orcos; chicoz orcos |
+Orc Shamans | chamanes orcos; chamán orco | unidad | J | |
+Release the Fanatics! | ¡soltad a los fanáticos!; soltar los fanáticos | regla_especial | P | |
+Snotling Mobs | snotlings | unidad | J | |
+Snotling Pump Wagons | carros lanzasnotlings; carro bomba snotling | unidad | P | |
+Troll Mobs | trolls; trol | unidad | J | turba de trolls; trolls orcos |
+War Boar | jabalí de guerra | unidad | J | |
+# ---------------- bloque 29 (The Empire of Man)
+Barded Warhorse | caballo de guerra con barda | unidad | P | |
+Character Witch Hunters | cazadores de brujas; cazador de brujas | unidad | J | |
+Commanders Of The Empire | comandantes del imperio; general del imperio; capitán del imperio | unidad | P | |
+Demigryph | semigrifo | unidad | J | |
+Demigryph Knights | caballeros semigrifo | unidad | J | |
+Empire Archers | arqueros del imperio | unidad | J | |
+Empire Greatswords | grandes espaderos | unidad | J | |
+Empire Knights | caballeros del imperio | unidad | J | |
+Empire State Troops | tropas estatales del imperio; tropas estatales | unidad | J | |
+Empire Steam Tanks | tanque de vapor; tanques de vapor | unidad | J | |
+Empire Warhorse | caballo de guerra del imperio | unidad | P | |
+Empire Wizards | magos del imperio; mago del imperio | unidad | J | |
+Engineers | ingenieros; ingeniero | unidad | J | ingeniero del imperio; maestro ingeniero |
+Flagellants | flagelantes | unidad | J | |
+Free Company Militia | milicia de compañías libres; compañía libre | unidad | J | |
+Great Cannon | gran cañón | unidad | C | |
+Griffons | grifos | unidad | J | montado en grifo; grifos del imperio |
+Helblaster Volley Guns | cañón de salvas helblaster; cañón de salvas | unidad | J | |
+Helstorm Rocket Batteries | batería de cohetes helstorm; batería de cohetes | unidad | J | |
+Inner Circle Knights | caballeros del círculo interior | unidad | J | |
+Masters Of The Knightly Orders | maestres de las órdenes de caballería; gran maestre | unidad | P | |
+Outriders | batidores | unidad | J | |
+Pegasus | pegaso | unidad | J | |
+Pistoliers | pistoleros | unidad | J | |
+Prayers Of Sigmar | plegarias de sigmar | magia | P | |
+Prayers Of Ulric | plegarias de ulric | magia | P | |
+State Missile Troops | tropas de proyectiles estatales; ballesteros y arcabuceros | unidad | P | |
+Steam Gun | cañón de vapor | equipo | P | |
+Suffer Not | no permitirás | regla_especial | P | |
+War Altar Of Sigmar | altar de guerra de sigmar | unidad | J | |
+Warrior Priests Of Sigmar | sacerdotes guerreros de sigmar; sacerdote guerrero de sigmar | unidad | J | |
+Warrior Priests Of Ulric | sacerdotes guerreros de ulric; sacerdote guerrero de ulric | unidad | J | |
+# ---------------- bloque 30 (Tomb Kings of Khemri)
+Carrion | carroñeros; buitres carroñeros | unidad | J | buitres carroñeros; unidad de carroñeros |
+Casket Of Souls | arca de las almas | unidad | J | |
+Khemrian Warsphinx | esfinge de guerra de khemri; esfinge de guerra | unidad | J | |
+Liche Priests | sacerdotes funerarios; sacerdote funerario; sacerdote liche | unidad | J | |
+Light Of Death | luz de la muerte | hechizo | P | |
+Light Of Protection | luz de protección | hechizo | P | |
+Monarchs Of Nehekhara | monarcas de nehekhara; rey funerario; príncipe funerario | unidad | P | |
+Necrolith Bone Dragon | dragón de hueso necrolito | unidad | P | |
+Necrolith Colossus | coloso necrolito | unidad | J | |
+Necropolis Knights | caballeros de la necrópolis | unidad | J | |
+Necrosphinx | necroesfinge | unidad | J | |
+Necrotect | necrotecto | unidad | J | |
+Royal Heralds | heraldos reales; heraldo real | unidad | J | |
+Screaming Skull Catapult | catapulta de cráneos gritones | unidad | J | |
+Sepulchral Stalkers | acechadores sepulcrales | unidad | J | |
+Skeletal Steed | corcel esquelético | unidad | J | |
+Skeleton Archers | arqueros esqueletos | unidad | J | |
+Skeleton Chariot | carro esquelético | unidad | J | |
+Skeleton Chariots | carros esqueléticos; carros de guerra esqueléticos | unidad | J | |
+Skeleton Horse Archers | arqueros a caballo esqueletos | unidad | J | |
+Skeleton Horsemen | jinetes esqueletos | unidad | J | |
+Skeleton Skirmishers | hostigadores esqueletos | unidad | P | |
+Skeleton Warriors | guerreros esqueletos | unidad | J | |
+Tomb Guard | guardia de la tumba | unidad | J | |
+Tomb Scorpion | escorpión de la tumba | unidad | J | |
+Tomb Swarms | enjambres de la tumba | unidad | J | |
+Ushabti | ushabti | unidad | J | |
+# ---------------- bloque 31 (Warriors of Chaos)
+Chaos Chariots | carros del caos | unidad | J | |
+Chaos Dragon | dragón del caos | unidad | J | |
+Chaos Knights | caballeros del caos | unidad | J | |
+Chaos Marauders | bárbaros del caos; merodeadores del caos | unidad | J | |
+Chaos Ogres | ogros del caos | unidad | J | |
+Chaos Spawn | engendro del caos | unidad | J | |
+Chaos Steed | corcel del caos | unidad | J | |
+Chaos Trolls | trolls del caos | unidad | J | |
+Chaos Warhound Handler | cuidador de mastines del caos | unidad | P | |
+Chaos Warriors | guerreros del caos | unidad | J | |
+Chimera | quimera | unidad | J | quimera del caos; montado en quimera |
+Chosen Chaos Knights | caballeros elegidos del caos | unidad | J | |
+Chosen Chaos Warriors | guerreros elegidos del caos; elegidos | unidad | J | |
+Daemon Princes | príncipes demonio; príncipe demonio | unidad | J | |
+Daemonic Mount | montura demoníaca | unidad | J | |
+Forsaken | renegados | unidad | P | unidad de renegados |
+Gorebeast Chariots | carros de bestia sangrienta | unidad | P | |
+Hellcannon Monster | cañón infernal | unidad | J | |
+Manticore | mantícora | unidad | J | |
+Marauder Horsemen | jinetes bárbaros; jinetes merodeadores | unidad | J | |
+Sorcerers Of Chaos | hechiceros del caos; hechicero del caos | unidad | J | |
+# ---------------- bloque 32 (Wood Elf Realms)
+Branchwraiths | espíritus de las ramas; dríade rama | unidad | P | |
+Character Waystalkers | acechadores del camino | unidad | P | |
+Deepwood Coven | aquelarre del bosque profundo | regla_especial | P | |
+Dryads | dríades | unidad | J | |
+Eternal Guard | guardia eterna | unidad | J | |
+Forest Dragons | dragones del bosque | unidad | J | |
+Glade Riders | jinetes del claro | unidad | J | |
+Great Stag | gran ciervo | unidad | J | |
+Shadowdancers | danzantes sombríos | unidad | J | |
+Sisters Of The Thorn | hermanas de la espina | unidad | J | |
+The Arrow Of Kurnous | flecha de kurnous | regla_especial | P | |
+Tree Kin | parientes arbóreos; hombres árbol menores | unidad | J | |
+Treemen | hombres árbol; hombre árbol | unidad | J | |
+Treemen Ancients | hombre árbol ancestral; anciano hombre árbol | unidad | J | |
+Wardancers | danzantes guerreros | unidad | J | |
+Warhawk | halcón de guerra | unidad | J | |
+Warhawk Riders | jinetes halcón de guerra; jinetes de halcón de guerra | unidad | J | |
+Waywatchers | vigías del camino | unidad | J | |
+Wild Riders | jinetes salvajes | unidad | J | |
+Wildwood Rangers | montaraces del bosque salvaje | unidad | P | |
+Wood Elf Archers | arqueros elfos silvanos; guardianes del claro | unidad | J | |
+Wood Elf Mages | magos elfos silvanos; hechicera elfa silvana | unidad | J | |
+Wood Elf Nobles | nobles elfos silvanos; señor elfo silvano | unidad | J | |

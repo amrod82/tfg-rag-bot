@@ -1,0 +1,32 @@
+bloque_01.txt  Atributos y tipos de tropa — 26 términos
+bloque_02.txt  Combate, personajes y psicología — 36 términos
+bloque_03.txt  Disparo, armas y máquinas de guerra — 18 términos
+bloque_04.txt  Magia (reglas generales) — 8 términos
+bloque_05.txt  Movimiento, cargas y formaciones — 25 términos
+bloque_06.txt  Objetos, equipo y dones (1/2) — 60 términos
+bloque_07.txt  Objetos, equipo y dones (2/2) — 16 términos
+bloque_08.txt  Otras reglas citadas en los perfiles de unidad (1/2) — 60 términos
+bloque_09.txt  Otras reglas citadas en los perfiles de unidad (2/2) — 31 términos
+bloque_10.txt  Reglas especiales de ejército · Beastmen Brayherds — 13 términos
+bloque_11.txt  Reglas especiales de ejército · Dwarfen Mountain Holds — 6 términos
+bloque_12.txt  Reglas especiales de ejército · High Elf — 10 términos
+bloque_13.txt  Reglas especiales de ejército · Kingdom Of Bretonnia — 4 términos
+bloque_14.txt  Reglas especiales de ejército · Orc & Goblin Tribes — 10 términos
+bloque_15.txt  Reglas especiales de ejército · Tomb Kings Of Khemri — 9 términos
+bloque_16.txt  Reglas especiales de ejército · Warriors Of Chaos — 5 términos
+bloque_17.txt  Reglas especiales de ejército · Wood Elf Realms — 5 términos
+bloque_18.txt  Reglas especiales universales (1/2) — 60 términos
+bloque_19.txt  Reglas especiales universales (2/2) — 19 términos
+bloque_20.txt  Reglas generales, fases, escenarios y ejércitos (1/2) — 60 términos
+bloque_21.txt  Reglas generales, fases, escenarios y ejércitos (2/2) — 14 términos
+bloque_22.txt  Saberes de la magia y hechizos (1/2) — 60 términos
+bloque_23.txt  Saberes de la magia y hechizos (2/2) — 19 términos
+bloque_24.txt  Unidades · Beastmen Brayherds — 26 términos
+bloque_25.txt  Unidades · Dwarfen Mountain Holds — 30 términos
+bloque_26.txt  Unidades · High Elf Realms — 31 términos
+bloque_27.txt  Unidades · Kingdom Of Bretonnia — 26 términos
+bloque_28.txt  Unidades · Orc & Goblin Tribes — 40 términos
+bloque_29.txt  Unidades · The Empire Of Man — 36 términos
+bloque_30.txt  Unidades · Tomb Kings Of Khemri — 31 términos
+bloque_31.txt  Unidades · Warriors Of Chaos — 26 términos
+bloque_32.txt  Unidades · Wood Elf Realms — 28 términos

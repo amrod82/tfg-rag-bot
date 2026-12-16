@@ -1,0 +1,27 @@
+# Atributos y tipos de tropa — 26 términos
+Attacks (A)
+Ballistic Skill (BS)
+Categories Of Troop Type
+Characteristic Tests
+Characteristics Of Zero
+Characteristics Profile
+Heavy Cavalry
+Heavy Chariot Rules
+Heavy Chariots
+Initiative (I)
+Leadership (Ld)
+Light Cavalry
+Light Chariots
+Monstrous Cavalry
+Monstrous Infantry
+Movement (M)
+Other Model Information
+Regular Infantry
+Split Profiles
+Strength (S)
+Toughness (T)
+Troop Type Table
+Troop Type Tables
+Unit Strength
+Weapon Skill (WS)
+Wounds (W)

@@ -1,0 +1,319 @@
+# Formato: en | es1; es2; ... | tipo | F | contexto1; contexto2 | flags
+# (en los bloques 06-17 y 22-32 build.py añade el nombre inglés en minúsculas como última forma)
+# ---------------- bloque 22
+Acquiescence (Mark of Slaanesh) | aquiescencia | hechizo | P | |
+Arcane Urgency | urgencia arcana | hechizo | C | |
+Bad Moon Rizin’ | alzamiento de la luna malvada; luna malvada; luna mala | hechizo | C | |
+Battle Lust | ansia de batalla | hechizo | C | |
+Blue Fire (Mark of Tzeentch) | fuego azul | hechizo | P | |
+Brain Bursta | revientacerebroz; revientacerebros | hechizo | P | |
+Burning Gaze | mirada ardiente | hechizo | P | |
+Column Of Crystal | columna de cristal | hechizo | C | |
+Confounding Convocation | convocación desconcertante | hechizo | C | |
+Corporeal Unmaking | desintegración | hechizo | C | hechizo desintegración; desintegración de alta magia |
+Courage Of Aenarion | coraje de aenarion; valor de aenarion | hechizo | P | |
+Curse Of Arrow Attraction | maldición de la atracción de flechas | hechizo | C | |
+Curse Of Cowardly Flight | maldición de la huida cobarde | hechizo | C | |
+Curse Of Years | maldición de los años | hechizo | C | |
+Daemonic Familiars | lacayos demoníacos; familiares demoníacos | hechizo | C | |
+Daemonic Vessel | recipiente demoníaco | hechizo | C | |
+Daemonic Vigour | vigor demoníaco | hechizo | C | |
+Deathly Cabal | cábala mortal | hechizo | C | |
+Devolve | involución; involucionar | hechizo | P | |
+Djaf’s Incantation Of Cursed Blades | encantamiento de djaf de las hojas malditas; encantamiento de las hojas malditas | hechizo | P | |
+Doombolt (Signature Spell) | rayo funesto | hechizo | C | |
+Drain Magic (Signature Spell) | disipación de magia; drenar magia | hechizo | C | |
+Earthen Ramparts | murallas de tierra | hechizo | C | |
+Evil Sun Shinin’ | deztello del zol malvado; destello del sol malvado; sol malvado | hechizo | C | |
+Fiery Convocation | convocación ardiente | hechizo | C | |
+Fireball | bola de fuego | hechizo | C | |
+Fist Of Gork (Or Mork) (Signature Spell) | puño de gorko (o morko); puño de gorko; puño de gork | hechizo | C | | E
+Flaming Sword | espada llameante | hechizo | C | |
+Fleshy Abundance (Mark of Nurgle) | abundancia carnal | hechizo | P | |
+Flock Of Doom | bandada funesta; bandada de la perdición | hechizo | P | |
+Foot Of Gork (Or Mork) | pie de gorko (o morko); pie de gorko; pie de gork | hechizo | C | |
+Forest Walker | caminante del bosque | hechizo | P | |
+Fury Of Khaine | furia de khaine | hechizo | C | |
+Gathering Darkness | reuniendo la oscuridad | hechizo | C | |
+Gaze of Gork | mirada de gorko; mirada de gork | hechizo | P | |
+Glittering Robe (Signature Spell) | túnica brillante | hechizo | C | |
+Hammerhand (Signature Spell) | manomartillo; mano de martillo | hechizo | C | |
+Hand Of Khaine | mano de khaine | hechizo | P | |
+Hand Of Mork (Or Gork) | mano de morko (o gorko); mano de morko; mano de mork | hechizo | C | |
+Infernal Gateway | portal infernal | hechizo | C | |
+Itchy Nuisance | picor molesto; piojoz pikantez | hechizo | P | |
+Khsar’s Incantation Of The Desert Wind | encantamiento de khsar del viento del desierto; encantamiento del viento del desierto | hechizo | P | |
+Mantle of Ghorok | manto de ghorok | hechizo | P | |
+Miasmic Mirage | espejismo miasmático | hechizo | C | |
+Mind Razor | navaja mental | hechizo | C | |
+Mork’s Curse | maldición de morko; maldición de mork | hechizo | P | |
+Oaken Shield | escudo de roble | hechizo | C | |
+Phantasmagoria | fantasmagoría | hechizo | C | hechizo fantasmagoría |
+Pillar Of Fire | pilar de fuego | hechizo | C | |
+Plague Of Rust | plaga de óxido | hechizo | C | |
+Shield Of Saphery | escudo de saphery | hechizo | C | |
+Shimmering Dragon | dragón resplandeciente | hechizo | C | |
+Soul Eater | devorador de almas | hechizo | C | |
+Spectral Doppelganger | doble espectral | hechizo | C | |
+Spectral Steed | corcel espectral | hechizo | C | |
+Spirit Leech | sorber el espíritu | hechizo | C | |
+Spiritual Vortex | vórtice espiritual | hechizo | C | |
+Steed Of Shadows | corcel de sombras | hechizo | C | |
+Storm Call (Signature Spell) | llamar a la tormenta | hechizo | C | |
+Stream Of Corruption | torrente de corrupción | hechizo | C | |
+# ---------------- bloque 23
+Summon Elemental Spirit | invocar espíritu elemental | hechizo | C | |
+Tempest | tempestad | hechizo | C | hechizo tempestad; tempestad de alta magia |
+The Dwellers Below (Signature Spell) | los que habitan bajo tierra | hechizo | C | |
+The Lady’s Gift | don de la dama; regalo de la dama | hechizo | P | |
+The Lady’s Wrath | ira de la dama | hechizo | P | |
+The Summoning (Signature Spell) | la invocación; invocación | hechizo | C | hechizo la invocación; invocación de demonología |
+Travel Mystical Pathway | viajar por la senda mística | hechizo | C | |
+Tree Singing | canto de los árboles; cantar a los árboles | hechizo | P | |
+Unquiet Spirits | espíritus inquietos | hechizo | C | |
+Usekhp’s Incantation Of Desiccation | encantamiento de usekhp de la desecación; encantamiento de desecación | hechizo | P | |
+Vaul’s Unmaking | deshacimiento de vaul; destrucción de vaul | hechizo | P | |
+Viletide | marea vil | hechizo | P | |
+Vindictive Glare | mirada azezina; mirada asesina | hechizo | C | |
+Vortex Of Chaos | vórtice del caos | hechizo | C | |
+Walk Between Worlds | caminar entre dos mundos; caminar entre mundos | hechizo | C | |
+Wind Blast | vendaval | hechizo | C | hechizo vendaval; vendaval de elementalismo |
+Winds of Chaos (Mark of Chaos Undivided) | vientos del caos | hechizo | P | |
+Word Of Pain | palabra de dolor | hechizo | C | |
+’Ere We Go! | ¡¡¡¡allá vamoz!!!!; allá vamoz; allá vamos | hechizo | C | |
+# ---------------- bloque 06
+A Befuddlement Of Mischiefs | desconcierto de diabluras | objeto_magico | P | |
+A Blight Of Terrors | plaga de terrores | objeto_magico | P | |
+A Lamentation Of Despairs | lamento de desesperanzas | objeto_magico | P | |
+A Murder Of Spites | bandada de rencores | objeto_magico | P | |
+A Muster Of Malevolents | hueste de malévolos | objeto_magico | P | |
+A Resplendence Of Luminescents | resplandor de luminiscentes | objeto_magico | P | |
+Acid Ichor | icor ácido | objeto_magico | P | |
+An Annoyance Of Netlings | molestia de enredaderas | objeto_magico | P | |
+Anointed Of Asuryan | ungido de asuryan | objeto_magico | P | |
+Armour | armadura | equipo | C | valor de armadura; tipo de armadura; armadura ligera; armadura pesada | n
+Armour Runes | runas de armadura | objeto_magico | P | |
+Asrai Longbow | arco largo asrai | equipo | P | |
+Aura of Pain | aura de dolor | objeto_magico | P | |
+Blood Of Caledor | sangre de caledor | objeto_magico | P | |
+Bow Of Avelorn | arco de avelorn | objeto_magico | P | |
+Ceremonial Halberd | alabarda ceremonial | equipo | P | |
+Chracian Great Blade | gran hoja de cracia; gran hacha de cracia | equipo | P | |
+Chracian Hunter | cazador de cracia | objeto_magico | P | |
+Combat Weapons | armas de combate; arma de combate | equipo | C | | n
+Crown of Horns | corona de cuernos | objeto_magico | P | |
+Daemon-flesh | carne demoníaca | objeto_magico | P | |
+Dark Majesty | majestad oscura | objeto_magico | P | |
+Diabolic Splendour | esplendor diabólico | objeto_magico | P | |
+Enchanted Arrows | flechas encantadas | objeto_magico | P | | c
+Enchanting Aura | aura encantadora | objeto_magico | P | |
+Engineering Runes | runas de ingeniería | objeto_magico | P | |
+Extra Arm | brazo extra; brazo adicional | objeto_magico | P | |
+Gnarled Hide | piel nudosa | objeto_magico | P | | c
+Gouge-tusks | colmillos desgarradores | objeto_magico | P | |
+Grenade Launching Blunderbuss | trabuco lanzagranadas | equipo | P | |
+Hochland Long Rifle | rifle largo de hochland | equipo | J | |
+Loremaster | maestro del saber | objeto_magico | P | |
+Many-limbed Fiend | engendro de muchos miembros | objeto_magico | P | |
+Master of Mortals | señor de los mortales | objeto_magico | P | |
+Missile Weapons | armas de proyectiles; arma de proyectiles | equipo | C | | n
+Muscular Monstrosity | monstruosidad musculosa | objeto_magico | P | |
+Pelt of Midnight | piel de medianoche | objeto_magico | P | |
+Pigeon Bomb Table | tabla de palomas bomba | equipo | P | |
+Pigeon Bombs | palomas bomba | equipo | P | |
+Poisonous Slime | baba venenosa | objeto_magico | P | |
+Pure Of Heart | puro de corazón | objeto_magico | P | |
+Rune Magic | magia rúnica | magia | C |  |
+Rune of the Beast Ascendant | runa de la bestia ascendente | objeto_magico | P | |
+Sea Guard | guardia del mar | objeto_magico | P | |
+Shadow Stalker | acechador de las sombras | objeto_magico | P | |
+Slug-skin | piel de babosa | objeto_magico | P | |
+Standard Runes | runas de estandarte | objeto_magico | P | |
+Sword Of Hoeth | espada de hoeth | objeto_magico | P | |
+Talismanic Runes | runas talismánicas | objeto_magico | P | |
+The Grail Vow | voto del grial | regla_especial | J | |
+The Knight’s Vow | voto del caballero | regla_especial | J | |
+The Questing Vow | voto de la búsqueda; voto del caballero andante | regla_especial | J | |
+Thrusting Spear | lanza (infantería); lanza de infantería | equipo | C | |
+Uncanny Senses | sentidos sobrenaturales | objeto_magico | P | |
+Unusual Armour | armaduras no convencionales | equipo | C | | n
+Using Magic Items | uso de los objetos mágicos; objetos mágicos | objeto_magico | C | | n
+Virtue Of Audacity | virtud de la audacia | objeto_magico | P | |
+Virtue Of Confidence | virtud de la confianza | objeto_magico | P | |
+Virtue Of Discipline | virtud de la disciplina | objeto_magico | P | |
+Virtue Of Duty | virtud del deber | objeto_magico | P | |
+# ---------------- bloque 07
+Virtue Of Empathy | virtud de la empatía | objeto_magico | P | |
+Virtue Of Heroism | virtud del heroísmo | objeto_magico | P | |
+Virtue Of Knightly Temper | virtud del temple caballeresco | objeto_magico | P | |
+Virtue Of Noble Disdain | virtud del noble desdén | objeto_magico | P | |
+Virtue Of Purity | virtud de la pureza | objeto_magico | P | |
+Virtue Of Stoicism | virtud del estoicismo | objeto_magico | P | |
+Virtue Of The Ideal | virtud del ideal | objeto_magico | P | |
+Virtue Of The Impetuous Knight | virtud del caballero impetuoso | objeto_magico | P | |
+Virtue Of The Joust | virtud de la justa | objeto_magico | P | |
+Virtue Of The Penitent | virtud del penitente | objeto_magico | P | |
+Warden Of Saphery | guardián de saphery | objeto_magico | P | |
+Weapon Profiles | perfiles de armas; perfil de arma | equipo | C | | n
+Weapon Runes | runas de arma | objeto_magico | P | |
+What’s In A Name? | ¿qué hay en el nombre? | otro | C | | Dn
+Wizards & Armour | hechiceros y armadura; hechiceros y armaduras | regla | C | | n
+Wollopa’s One Hit Wunda | maravilla de un golpe de wollopa | objeto_magico | P | |
+# ---------------- bloque 08
+Ancestral Grudge | rencor ancestral | regla_especial | P | |
+Ancestral Shield | escudo ancestral | regla_especial | P | |
+Arise! | ¡alzaos! | regla_especial | P | |
+Artillery Master | maestro de artillería | regla_especial | P | |
+Aura of the Lady | aura de la dama | regla_especial | P | |
+Banner of the King | estandarte del rey | regla_especial | P | |
+Beguiling Aura | aura seductora | regla_especial | P | |
+Bestial Charge | carga bestial | regla_especial | P | |
+Bombing Run | pasada de bombardeo; bombardeo | regla_especial | P | |
+Brayhorn | cuerno de la manada | regla_especial | P | |
+Braystaff | báculo de la manada | regla_especial | P | |
+Caged Fury | furia enjaulada | regla_especial | P | |
+Chracian Warriors | guerreros de cracia | regla_especial | P | |
+Cloud of Dust | nube de polvo | regla_especial | P | |
+Clouds of Soot & Smoke | nubes de hollín y humo | regla_especial | P | |
+Covenant of Power | pacto de poder | regla_especial | P | |
+Crown of Antlers | corona de astas | regla_especial | P | |
+Dances of Loec | danzas de loec | regla_especial | J | |
+Daughters of Eternity | hijas de la eternidad | regla_especial | P | |
+Deflect Shots | desviar disparos | regla_especial | P | |
+Dispersed Formation | formación dispersa | formacion | P | | c
+Dive Bomb | ataque en picado | regla_especial | P | |
+Doom Diver | goblin volador; doom diver | regla_especial | J | |
+Entrenchment | atrincheramiento | regla_especial | P | |
+Eternal Taskmaster | capataz eterno | regla_especial | P | |
+Fanatical Zeal | celo fanático | regla_especial | P | |
+Feel No Pain | no sentir dolor | regla_especial | P | |
+Forgefire | fuego de forja | regla_especial | P | |
+From Beneath the Sands | desde debajo de las arenas; bajo las arenas | regla_especial | P | |
+From the Ashes | de las cenizas; renacer de las cenizas | regla_especial | P | |
+Ghostsight | visión fantasmal | regla_especial | P | |
+Grinding Wheels | ruedas moledoras | regla_especial | P | |
+Guardians of the Wildwood | guardianes del bosque salvaje | regla_especial | P | |
+Hawk-eyed Archer | arquero de ojo de halcón | regla_especial | P | |
+Holy Fervour | fervor sagrado | regla_especial | P | |
+Immovable Object | objeto inamovible | regla_especial | P | |
+Inner Circle | círculo interior | regla_especial | J | |
+Ithilmar Armour | armadura de ithilmar | equipo | J | |
+Ithilmar Barding | barda de ithilmar | equipo | J | |
+Ker-splat | ¡chof!; ker-splat | regla_especial | P | |
+King’s Guard | guardia del rey | regla_especial | P | |
+Living Saints | santos vivientes | regla_especial | P | |
+Lore of Athel Loren | saber de athel loren | magia | J | |
+Lore of Beasts | saber de las bestias | magia | J | |
+Lore of Chaos | saber del caos | magia | J | |
+Lore of Gork | saber de gorko; saber de gork | magia | J | |
+Lore of Mork | saber de morko; saber de mork | magia | J | |
+Lore of Nehekhara | saber de nehekhara | magia | J | |
+Lore of Saphery | saber de saphery | magia | J | |
+Lore of the Lady | saber de la dama | magia | J | |
+Maddening Aura | aura enloquecedora | regla_especial | P | |
+Magic Resistance | resistencia a la magia; resistencia mágica | regla_especial | C | |
+Mark of Chaos | marca del caos | regla_especial | J | |
+Master of Ballistics | maestro de balística | regla_especial | P | |
+Master of Battle | maestro de la batalla | regla_especial | P | |
+Mob Rule | ley de la turba | regla_especial | P | |
+My Will Be Done | hágase mi voluntad | regla_especial | P | |
+Naval Discipline | disciplina naval | regla_especial | P | |
+Ogre Charge | carga ogra; carga de ogro | regla_especial | P | |
+Peasant’s Duty | deber del campesino | regla_especial | P | |
+# ---------------- bloque 09
+Rampant Mutation | mutación desenfrenada | regla_especial | P | |
+Royal Guard | guardia real | regla_especial | P | |
+Runes of Warding | runas de salvaguarda | regla_especial | P | |
+Shield of the Lady | escudo de la dama | regla_especial | P | |
+Skulking Menace | amenaza acechante | regla_especial | P | |
+Slaughterer’s Call | llamada del carnicero | regla_especial | P | |
+Slayer of Daemons | matador de demonios | regla_especial | P | |
+Sons of Caledor | hijos de caledor | regla_especial | P | |
+Soul-eater | devorador de almas | regla_especial | P | regla devorador de almas; devorador de almas del dragón | c
+Spiked Ball & Chains | bola y cadena con pinchos; bola con cadena | regla_especial | P | |
+Spurting Bile Blood | sangre biliosa a chorros | regla_especial | P | |
+Squigs Go Wild | garrapatos desbocados | regla_especial | P | |
+Steam Power | potencia de vapor; energía de vapor | regla_especial | P | |
+Stoic Defenders | defensores estoicos | regla_especial | P | |
+Stony Stare | mirada pétrea | regla_especial | P | |
+Strike the Runes | golpear las runas | regla_especial | P | |
+Swallow Whole | tragar entero | regla_especial | P | |
+Sworn Protector | protector juramentado | regla_especial | P | |
+Symbol of Might | símbolo de poder | regla_especial | P | |
+Temperamental | temperamental | regla_especial | P | regla temperamental; máquina temperamental |
+Troubadour of Loec | trovador de loec | regla_especial | P | |
+Two-headed Dragon | dragón bicéfalo; dragón de dos cabezas | regla_especial | P | |
+Unbound Spirits | espíritus liberados | regla_especial | P | |
+Unstoppable Assault | asalto imparable | regla_especial | P | |
+Venerable | venerable | regla_especial | P | regla venerable |
+Vortex of Souls | vórtice de almas | regla_especial | P | |
+Warriors of Nagarythe | guerreros de nagarythe | regla_especial | P | |
+Warriors of the White Tower | guerreros de la torre blanca | regla_especial | P | |
+Wilful Beast | bestia obstinada | regla_especial | P | |
+Witch Bane | azote de brujas | regla_especial | P | |
+Witness to Destiny | testigo del destino | regla_especial | P | |
+# ---------------- bloque 10
+Blood Greed | ansia de sangre | regla_especial | P | |
+Blood Rage | furia sanguinaria | regla_especial | P | |
+Bull-gors | toros gor; bull-gors | regla_especial | P | |
+Drunken | borracho; ebrio | regla_especial | P | regla borracho; tabla de borrachera |
+Drunken Table | tabla de borrachera | regla_especial | P | |
+Ensorcelled Weapons | armas hechizadas | regla_especial | P | |
+Foe Render | desgarraenemigos | regla_especial | P | |
+Gaze of the Gods | mirada de los dioses | regla_especial | P | |
+Gaze of the Gods Table | tabla de la mirada de los dioses | regla_especial | P | |
+Mark of Chaos Undivided | marca del caos indiviso; caos indiviso | regla_especial | J | |
+Primal Fury | furia primigenia | regla_especial | P | |
+Razor Tusks | colmillos afilados | regla_especial | P | |
+The Quickening Storm | tormenta inminente | regla_especial | P | |
+# ---------------- bloque 11
+Deathblow | golpe mortal; golpe de la muerte | regla_especial | P | golpe mortal de los matadores; regla golpe mortal | c
+Dwarf Crafted | artesanía enana; forjado por enanos | regla_especial | P | |
+Gromril Armour | armadura de gromril | equipo | J | |
+Gromril Weapons | armas de gromril | equipo | J | |
+Resolute | resuelto; resolutos | regla_especial | P | regla resuelto |
+Rune Lore | saber rúnico | magia | P | |
+# ---------------- bloque 12
+Arrows Of Isha | flechas de isha | regla_especial | P | |
+Blessings Of Asuryan | bendiciones de asuryan | regla_especial | P | |
+Dragon Armour | armadura de dragón | equipo | J | |
+Elven Reflexes | reflejos élficos | regla_especial | P | |
+Ithilmar Armour/Ithilmar Barding | armadura de ithilmar; barda de ithilmar | equipo | J | |
+Ithilmar Weapons | armas de ithilmar | equipo | J | |
+Lileath’s Blessing | bendición de lileath | regla_especial | P | |
+Lion Cloak | capa de león; piel de león | equipo | J | |
+Martial Prowess | destreza marcial | regla_especial | P | |
+Valour Of Ages | valor de las eras; valor ancestral | regla_especial | P | |
+# ---------------- bloque 13
+Blessings Of The Lady | bendición de la dama; bendiciones de la dama | regla_especial | J | |
+Finest Warhorses | mejores caballos de guerra; mejores corceles | regla_especial | P | |
+Lance Formation | formación de lanza; formación en cuña | formacion | J | |
+Peasantry | campesinado; campesinos | regla_especial | P | regla campesinado; unidades de campesinos |
+# ---------------- bloque 14
+Big ’Uns | grandotez; big 'uns | regla_especial | J | |
+Choppas | rebanadoraz; rebanadoras | regla_especial | J | |
+Da Boyz | loz chicoz; da boyz | regla_especial | P | |
+Fear of Elves | miedo a los elfos | regla_especial | P | |
+Ignore Goblin Panic | ignorar el pánico goblin | regla_especial | P | |
+Ignore Panic | ignorar el pánico | regla_especial | P | |
+Quell Impetuosity | sofocar la impetuosidad; reprimir la impetuosidad | regla_especial | P | |
+Tusker Charge | carga de colmilludos; carga de jabalíes | regla_especial | P | |
+Warpaint | pintura de guerra | regla_especial | J | |
+# ---------------- bloque 15
+Arrows of Asaph | flechas de asaph | regla_especial | P | |
+Cleaving Blow | golpe hendiente; tajo | regla_especial | P | regla golpe hendiente; khopesh golpe hendiente |
+Curse of the Necropolis | maldición de la necrópolis | regla_especial | P | |
+Dry as Dust | seco como el polvo | regla_especial | P | |
+Indomitable (X) | indomable | regla_especial | P | |
+Khopesh | khopesh | equipo | J | |
+Nehekharan Phalanx | falange nehekharana | regla_especial | P | |
+Nehekharan Undead | no muertos de nehekhara; no muertos nehekharanos | regla_especial | P | |
+Resurrecting the Fallen | resucitar a los caídos | regla_especial | P | |
+# ---------------- bloque 16
+Chaos Armour (X) | armadura del caos | equipo | J | |
+Marks Of Chaos | marcas del caos | regla_especial | J | |
+# ---------------- bloque 17
+Talismanic Tattoos | tatuajes talismánicos | regla_especial | P | |
+Tree Spirit | espíritu arbóreo; espíritu del bosque | regla_especial | P | |
+Tree Whack | porrazo de árbol; golpe de árbol | regla_especial | P | |
+Woodland Ambush | emboscada forestal; emboscada en el bosque | regla_especial | P | |
