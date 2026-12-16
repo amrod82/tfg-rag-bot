@@ -3,7 +3,7 @@
 output_*.txt
 
 # Se incluye todo lo necesario para generar el glosario de términos de Warhammer: The Old World,
-# salvo el texto de la traducción de la comunidad, que no es nuestro y no se redistribuye.
+# también el texto de la traducción de la comunidad (WARHAMMER TOW v5.pdf.txt).
 !/data/glosario/
 
 # Restos de Windows al copiar ficheros desde el explorador

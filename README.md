@@ -1,6 +1,6 @@
 # tfg-rag-bot
 
-Asistente de reglas de juegos, usaremos de ejemplo *Warhammer: The Old World*, basado en RAG local: los PDF de reglas se
+Asistente de reglas de juegos, configurado por defecto para Warhammer: The Old World, basado en RAG local. Los PDF de reglas se
 fragmentan, se indexan en Qdrant con embeddings `BAAI/bge-m3` y un LLM servido por Ollama
 responde citando las páginas. Se usa desde la línea de comandos o como bot de Telegram.
 
@@ -18,10 +18,10 @@ pregunta → traducción al inglés (LLM + glosario)
 - Docker con el plugin `compose` (Qdrant y, opcionalmente, Ollama).
 - GPU NVIDIA con CUDA para los embeddings y el reranker (`dispositivo: cuda` en
   `config/rag.yaml`). Sin GPU, cambia `dispositivo` a `cpu` en `embeddings` y `reranker`.
-- Un servidor Ollama con el LLM (en local o en otra máquina, ver el paso 4).
-- Los PDF de reglas. **No se incluyen en el repositorio** porque tienen copyright.
+- Un servidor Ollama con el LLM, ya sea en local o en otra máquina (paso 4).
+- Los PDF de reglas. No se incluyen en el repositorio porque tienen copyright.
 - El glosario español → inglés `data/glosario/glosario.yaml`, obligatorio para el corpus `tow`.
-  Viene en el repositorio; para regenerarlo hace falta además la traducción de la comunidad (paso 5).
+  Viene en el repositorio, junto con todo lo necesario para regenerarlo (paso 5).
 
 ## 2. Instalación
 
@@ -38,14 +38,14 @@ source .venv/bin/activate
 | Solo ingesta y sus tests | `pip install -e ".[dev]"` (y `pytest tests/test_ingest_*.py`) |
 | Proyecto completo y todos los tests | `pip install -e ".[dev,rag]"` |
 
-La instalación debe ser editable (`-e`): el código localiza `data/` y `config/` a partir de
+La instalación debe ser editable, `-e`, el código localiza `data/` y `config/` a partir de
 su propia ubicación en `src/`. Los comandos se lanzan desde la raíz del repositorio.
 
 Sin GPU, instala antes torch para CPU:
 `pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`
 
 Los modelos `BAAI/bge-m3` y `BAAI/bge-reranker-v2-m3` se descargan de Hugging Face la
-primera vez que se usan (unos 4,5 GB en `~/.cache/huggingface`).
+primera vez que se usan, tienen un peso aproximado de unos 4,5 GB en `~/.cache/huggingface`.
 
 ## 3. Secretos y variables de entorno
 
@@ -161,6 +161,10 @@ El RAG solo usa las entradas `traduccion_comunidad` y `uso_jugadores` que no son
 (`rag/glosario.py`).
 
 #### Regenerarlo
+
+Todo lo necesario está en `data/glosario/`, incluida la traducción de la comunidad, así que se
+regenera desde un clon limpio:
+
 ```bash
 python data/glosario/build.py        # escribe data/glosario/glosario.yaml
 python data/glosario/verificar.py    # lo comprueba; con --corregir baja a "propuesta" lo que no está en el txt
@@ -172,7 +176,7 @@ python data/glosario/verificar.py    # lo comprueba; con --corregir baja a "prop
 | `fuente/*.txt` | Las propuestas de Gemini, una línea por término. |
 | `pares_encabezados.json` | Pares inglés → español de los encabezados de los dos reglamentos. |
 | `instrucciones_gem.md`, `pares_indice.json` | Las instrucciones y uno de los ficheros de conocimiento que se dieron a Gemini. |
-| `WARHAMMER TOW v5.pdf.txt` | La traducción de la comunidad. **No se incluye.** |
+| `WARHAMMER TOW v5.pdf.txt` | El texto completo de la traducción de la comunidad, el otro fichero de conocimiento de Gemini. `build.py` y `verificar.py` comprueban contra él las entradas `traduccion_comunidad`. |
 
 ## 6. Ingesta: de PDF a fragmentos
 
@@ -261,6 +265,8 @@ Las citas de `/fuentes` se guardan en memoria por chat y se pierden al reiniciar
 En un servidor Linux, el bot puede arrancar con el sistema y reiniciarse solo si falla. La unidad
 `deploy/tfg-bot.service` es una plantilla sin usuario ni ruta: los marcadores `@USUARIO@` y
 `@REPO@` se rellenan al instalarla.
+La instalación completa en un servidor desde cero (driver, Docker, GPU, datos y servicio) está en
+[deploy/README.md](deploy/README.md).
 
 Antes, ejecuta una vez `tfg-ask` con el usuario que va a correr el bot. Así se descargan bge-m3
 y el reranker en su `~/.cache/huggingface`, porque la unidad arranca sin conectarse a Hugging Face
