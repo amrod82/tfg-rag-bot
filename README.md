@@ -256,6 +256,31 @@ español.
 
 Las citas de `/fuentes` se guardan en memoria por chat y se pierden al reiniciar el bot.
 
+### Bot como servicio (systemd)
+
+En un servidor Linux, el bot puede arrancar con el sistema y reiniciarse solo si falla. La unidad
+`deploy/tfg-bot.service` es una plantilla sin usuario ni ruta: los marcadores `@USUARIO@` y
+`@REPO@` se rellenan al instalarla.
+
+Antes, ejecuta una vez `tfg-ask` con el usuario que va a correr el bot. Así se descargan bge-m3
+y el reranker en su `~/.cache/huggingface`, porque la unidad arranca sin conectarse a Hugging Face
+(`HF_HUB_OFFLINE=1`). Después, desde la raíz del repositorio y con ese mismo usuario (no como root):
+
+```bash
+sed -e "s|@USUARIO@|$(id -un)|g" -e "s|@REPO@|$(pwd)|g" deploy/tfg-bot.service \
+    | sudo tee /etc/systemd/system/tfg-bot.service > /dev/null
+sudo systemd-analyze verify /etc/systemd/system/tfg-bot.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now tfg-bot
+journalctl -u tfg-bot -f          # espera a "Modelos cargados" y "Bot en ejecución"
+```
+
+La unidad espera a que respondan Docker, Ollama y Qdrant. Usa `CORPUS=tow` y se reinicia a los
+10 s si el proceso cae. El `.env` lo carga el propio bot desde la raíz del repositorio. Para
+cambiar el corpus u otra variable sin editar el fichero instalado, ejecuta `sudo systemctl edit tfg-bot`, añade
+`[Service]` y `Environment=CORPUS=mansiones`, y reinicia con `sudo systemctl restart tfg-bot`. Si
+mueves el repositorio o cambias de usuario, repite la instalación.
+
 ## 9. Tests
 
 ```bash

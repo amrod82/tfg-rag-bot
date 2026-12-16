@@ -1,0 +1,43 @@
+# Unidad systemd del bot de Telegram (plantilla).
+#
+# No se copia tal cual. Al instalarla se sustituyen dos marcadores (entre arrobas): USUARIO, el
+# usuario que ejecuta el bot, y REPO, la ruta absoluta del repositorio. Así la unidad no depende
+# de ningún usuario ni carpeta concretos. La orden de instalación está en el README
+# ("Bot como servicio").
+#
+# Para cambiar algo sin tocar el fichero instalado, por ejemplo el corpus:
+#   sudo systemctl edit tfg-bot     y añadir   [Service]  Environment=CORPUS=mansiones
+
+[Unit]
+Description=Asistente de reglas TFG (bot de Telegram con RAG)
+Documentation=https://github.com/amrod82/tfg-rag-bot
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+# Si falla 5 veces en 5 minutos, deja de reintentar (evita un bucle infinito).
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+# Sin Group=: se usa el grupo principal del usuario. HOME es el suyo, y con él ~/.cache/huggingface.
+User=@USUARIO@
+WorkingDirectory=@REPO@
+Environment=CORPUS=tow
+Environment=PYTHONUNBUFFERED=1
+# Los modelos ya están en ~/.cache/huggingface: no consultar Hugging Face al arrancar.
+Environment=HF_HUB_OFFLINE=1
+# Espera a que Ollama y Qdrant respondan (tras un reinicio, Docker tarda unos segundos).
+ExecStartPre=/usr/bin/curl -sS -o /dev/null --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
+ExecStartPre=/usr/bin/curl -sS -o /dev/null --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:6333/
+ExecStart="@REPO@/.venv/bin/tfg-bot"
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=300
+# Endurecimiento básico: sin escalar privilegios y con /usr y /etc de solo lectura.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
