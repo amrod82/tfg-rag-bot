@@ -262,7 +262,7 @@ versiona. Hay que copiar solo las entradas, una única vez.
 
 | Origen (WSL) | Destino (servidor) |
 |---|---|
-| `data/pdf/*.pdf` (9 PDF, nombres exactos del [README principal](../README.md) §5) | `data/pdf/` |
+| `data/pdf/*.pdf` (9 PDF, nombres exactos del [README principal](../../README.md) §5) | `data/pdf/` |
 | `data/mansiones/pdf/*.pdf` (2 PDF, opcional) | `data/mansiones/pdf/` |
 
 ### El glosario
