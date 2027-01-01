@@ -2,7 +2,8 @@
 
 Asistente de reglas de juegos, configurado por defecto para Warhammer: The Old World, basado en RAG local. Los PDF de reglas se
 fragmentan, se indexan en Qdrant con embeddings `BAAI/bge-m3` y un LLM servido por Ollama
-responde citando las páginas. Se usa desde la línea de comandos o como bot de Telegram.
+responde citando las páginas. Se usa desde la línea de comandos o como bot de Telegram,
+instalado con un venv o todo en Docker con una sola orden ([deploy/docker](deploy/docker/README.md)).
 
 ```
 PDF → tfg-ingest (explore · extract · verify · chunk) → data/fragmentos
@@ -15,7 +16,8 @@ pregunta → traducción al inglés (LLM + glosario)
 ## 1. Requisitos
 
 - Linux o WSL2 con Python 3.11 o superior.
-- Docker con el plugin `compose` (Qdrant y, opcionalmente, Ollama).
+- Docker con el plugin `compose` (Qdrant y, opcionalmente, Ollama, o todo el sistema:
+  [deploy/docker](deploy/docker/README.md)).
 - GPU NVIDIA con CUDA para los embeddings y el reranker (`dispositivo: cuda` en
   `config/rag.yaml`). Sin GPU, cambia `dispositivo` a `cpu` en `embeddings` y `reranker`.
 - Un servidor Ollama con el LLM, ya sea en local o en otra máquina (paso 4).
@@ -59,6 +61,7 @@ cp .env.example .env
 | `TELEGRAM_BOT_TOKEN` | Token del bot que da @BotFather (solo para el bot). |
 | `TELEGRAM_USUARIOS_PERMITIDOS` | IDs numéricos de usuario separados por comas. Vacío = nadie. |
 | `TELEGRAM_GRUPOS_PERMITIDOS` | IDs de grupo (empiezan por `-100`). Vacío = ningún grupo. |
+| `COMPOSE_FILE` | Compose que usa `docker compose` sin `-f`: `docker-compose.dev.yml`, entorno de desarrollo, solo Qdrant y Ollama; es el de `.env.example`, o `docker-compose.prod.yml`, entorno de producción, todo en Docker, ver [deploy/docker](deploy/docker/README.md). |
 
 Estas variables, opcionales, se exportan en la shell y tienen prioridad sobre `config/rag.yaml`:
 
@@ -69,6 +72,10 @@ Estas variables, opcionales, se exportan en la shell y tienen prioridad sobre `c
 | `CORPUS` | juego activo, `config/corpus/<CORPUS>.yaml` (por defecto `tow`) |
 
 ## 4. Servicios: Qdrant y Ollama
+
+En desarrollo se usa `docker-compose.dev.yml`, que solo tiene Qdrant y Ollama. Las órdenes de
+este apartado lo encuentran por `COMPOSE_FILE` en el `.env` (apartado 3); sin esa línea, añade
+`-f docker-compose.dev.yml` detrás de `docker compose`.
 
 Qdrant (escucha solo en `127.0.0.1:6333`, datos en el volumen `qdrant_data`):
 
@@ -286,6 +293,13 @@ La unidad espera a que respondan Docker, Ollama y Qdrant. Usa `CORPUS=tow` y se 
 cambiar el corpus u otra variable sin editar el fichero instalado, ejecuta `sudo systemctl edit tfg-bot`, añade
 `[Service]` y `Environment=CORPUS=mansiones`, y reinicia con `sudo systemctl restart tfg-bot`. Si
 mueves el repositorio o cambias de usuario, repite la instalación.
+
+### Todo en Docker
+
+Alternativa sin venv ni systemd, pero con `COMPOSE_FILE=docker-compose.prod.yml` en el `.env`,
+`docker compose up -d` levanta Ollama y Qdrant, pasa los tests, descarga el LLM, hace la ingesta
+y el indexado si hacen falta y arranca el bot. Manual: [deploy/docker/README.md](deploy/docker/README.md).
+No se usa a la vez que el servicio systemd, ya que serían dos bots con el mismo token y daría en error al iniciar.
 
 ## 9. Tests
 

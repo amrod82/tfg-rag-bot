@@ -223,6 +223,7 @@ En la siguiente tabla mostramos el resumen de lo que necesita la aplicación:
 | `TELEGRAM_BOT_TOKEN` | el token de @BotFather |
 | `TELEGRAM_USUARIOS_PERMITIDOS` | tus IDs de usuario, separados por comas |
 | `TELEGRAM_GRUPOS_PERMITIDOS` | IDs de grupo (`-100...`) o vacío |
+| `COMPOSE_FILE` | `docker-compose.dev.yml` aquí el bot va en el venv y en Docker solo Qdrant y Ollama |
 
 No hace falta `OLLAMA_HOST` ni `QDRANT_URL`: los valores por defecto (`127.0.0.1:11434` y
 `127.0.0.1:6333`) ya son los de este servidor.
@@ -276,7 +277,7 @@ El glosario viene en el repositorio (paso 5), con sus scripts y la traducción d
 en español las propuso Gemini 4 Neon, a partir del reglamento oficial en inglés y de una
 traducción no oficial de la comunidad. `build.py` las contrasta con esa traducción. El RAG solo
 usa las entradas `traduccion_comunidad` y `uso_jugadores` que no son ambiguas. El detalle está en
-el [README principal](../README.md) §5.
+el [README principal](../../README.md) §5.
 
 **Prueba de replicabilidad del glosario (opcional).** Se hace desde el clon, sin copiar nada. Si
 `git status` muestra cambios en `glosario.yaml`, el glosario no se ha reproducido igual; para volver
