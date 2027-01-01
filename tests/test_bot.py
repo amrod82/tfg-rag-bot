@@ -161,7 +161,16 @@ def test_preguntar_flujo_completo(update, contexto, config, registro, rag):
     assert rag.responder == [(PREGUNTA, config, "es")]
     assert rag.guardados == [registro] and registro["canal"] == "telegram"
     assert rag.formateados == [(registro["resultado"], bot.MAX_TEXTO_CITA)]
-    update.message.reply_text.assert_awaited_once_with("Respuesta formateada")
+    update.message.reply_text.assert_awaited_once_with("Respuesta formateada", do_quote=True)
+    assert set(registro["bot"]["tiempos"]) == {"escribiendo", "responder", "envio"}
+    assert registro["bot"]["recibido"] <= registro["bot"]["enviado"]
+
+
+def test_preguntar_guarda_el_registro_aunque_falle_el_envio(update, contexto, registro, rag):
+    update.message.reply_text.side_effect = RuntimeError("sin red")
+    with pytest.raises(RuntimeError):
+        asyncio.run(bot.preguntar(update, contexto))
+    assert rag.guardados == [registro] and "envio" in registro["bot"]["tiempos"]
 
 
 @pytest.mark.parametrize("language_code, idioma", [

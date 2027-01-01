@@ -6,6 +6,7 @@ Uso: python -m bot.bot   (necesita TELEGRAM_BOT_TOKEN en .env)
 import asyncio
 import logging
 import os
+import time
 
 from dotenv import load_dotenv
 from ollama import ResponseError
@@ -17,7 +18,7 @@ from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes, Messa
 from embeddings.config import cargar_config_rag
 from ingest.utils import configurar_logging
 from rag.formato import formatear_salida
-from rag.servicio import guardar_registro, responder
+from rag.servicio import guardar_registro, responder, etapa
 from rag.recuperacion import cargar_modelo, cargar_reranker
 from ingest.corpus import corpus_activo
 from rag.formato import formatear_cita
@@ -168,6 +169,9 @@ async def preguntar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if update.message is None or not update.message.text:
         return
 
+    recibido = time.time()
+    tiempos_bot: dict[str, float] = {}
+
     config = cargar_config_rag()
     pregunta = update.message.text
 
@@ -176,11 +180,13 @@ async def preguntar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     logger.info("Pregunta de %s: %s", usuario, pregunta)
     idioma = "en" if es_ingles(u.language_code) else "es"
 
-    await update.message.chat.send_action(ChatAction.TYPING)
+    with etapa(tiempos_bot, "escribiendo"):
+        await update.message.chat.send_action(ChatAction.TYPING)
 
     # responder() es síncrono y tarda segundos: en un hilo, para no bloquear el bucle del bot.
     try:
-        mensaje = await asyncio.to_thread(responder, pregunta, config, idioma)
+        with etapa(tiempos_bot, "responder"):
+            mensaje = await asyncio.to_thread(responder, pregunta, config, idioma)
     except (ConnectionError, ResponseError) as e:       # Ollama caído, túnel cerrado o modelo no descargado
         logger.error("Ollama no responde en %s: %s", config.llm.host, e)
         await update.message.reply_text("El modelo de lenguaje no está disponible ahora mismo. Inténtalo en unos minutos.")
@@ -194,13 +200,19 @@ async def preguntar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     logger.info("Respondida en %.1f s (rerank %.2f s, LLM %.1f s)",
                 t["total"], t.get("rerank", 0), t.get("llm", 0))
     mensaje["canal"] = "telegram"
-    guardar_registro(mensaje)
 
     context.chat_data["ultimas_citas"] = mensaje["resultado"]["citas"]
 
     texto = recortar(formatear_salida(mensaje["resultado"], max_texto_cita=MAX_TEXTO_CITA))
 
-    await update.message.reply_text(texto)
+    try:
+        with etapa(tiempos_bot, "envio"):
+            await update.message.reply_text(texto, do_quote=True)
+    finally:
+        mensaje["bot"] = {"recibido": round(recibido, 3),
+                        "enviado": round(time.time(), 3),
+                        "tiempos": tiempos_bot}
+        guardar_registro(mensaje)
 
 
 async def manejar_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
