@@ -263,17 +263,17 @@ Las citas de `/fuentes` se guardan en memoria por chat y se pierden al reiniciar
 ### Bot como servicio (systemd)
 
 En un servidor Linux, el bot puede arrancar con el sistema y reiniciarse solo si falla. La unidad
-`deploy/tfg-bot.service` es una plantilla sin usuario ni ruta: los marcadores `@USUARIO@` y
+`deploy/service/tfg-bot.service` es una plantilla sin usuario ni ruta: los marcadores `@USUARIO@` y
 `@REPO@` se rellenan al instalarla.
 La instalación completa en un servidor desde cero (driver, Docker, GPU, datos y servicio) está en
-[deploy/README.md](deploy/README.md).
+[deploy/service/README.md](deploy/service/README.md).
 
 Antes, ejecuta una vez `tfg-ask` con el usuario que va a correr el bot. Así se descargan bge-m3
 y el reranker en su `~/.cache/huggingface`, porque la unidad arranca sin conectarse a Hugging Face
 (`HF_HUB_OFFLINE=1`). Después, desde la raíz del repositorio y con ese mismo usuario (no como root):
 
 ```bash
-sed -e "s|@USUARIO@|$(id -un)|g" -e "s|@REPO@|$(pwd)|g" deploy/tfg-bot.service \
+sed -e "s|@USUARIO@|$(id -un)|g" -e "s|@REPO@|$(pwd)|g" deploy/service/tfg-bot.service \
     | sudo tee /etc/systemd/system/tfg-bot.service > /dev/null
 sudo systemd-analyze verify /etc/systemd/system/tfg-bot.service
 sudo systemctl daemon-reload

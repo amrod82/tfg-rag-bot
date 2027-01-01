@@ -359,7 +359,7 @@ python -m eval.recuperacion --conjunto todos --rerank
 
 ## 12. El bot como servicio (systemd)
 
-La unidad está versionada en `deploy/tfg-bot.service`. Es una plantilla sin usuario ni ruta:
+La unidad está versionada en `deploy/service/tfg-bot.service`. Es una plantilla sin usuario ni ruta:
 `@USUARIO@` y `@REPO@` se rellenan al instalarla, así que sirve para cualquier usuario y carpeta.
 
 ```ini
@@ -422,7 +422,7 @@ Instalar y arrancar:
 
 Ejecutamos los comandos desde la raíz del repositorio con el usuario del bot, no como root. Esperamos a que journalctl muestre los mensajes "Modelos cargados" y "Bot en ejecución":
 ```bash
-sed -e "s|@USUARIO@|$(id -un)|g" -e "s|@REPO@|$(pwd)|g" deploy/tfg-bot.service \
+sed -e "s|@USUARIO@|$(id -un)|g" -e "s|@REPO@|$(pwd)|g" deploy/service/tfg-bot.service \
     | sudo tee /etc/systemd/system/tfg-bot.service > /dev/null
 sudo systemd-analyze verify /etc/systemd/system/tfg-bot.service
 sudo systemctl daemon-reload
